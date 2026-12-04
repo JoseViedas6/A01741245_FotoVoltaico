@@ -244,6 +244,44 @@ section{padding:78px 0;scroll-margin-top:88px}
 @media(prefers-reduced-motion:reduce){.helio-face img{animation:none}.q-model,.q-sun,.q-bar-track i{transition:none}}
 @media print{body>*:not(.q-report){display:none!important}.q-report{display:block!important;background:#fff;color:#172536;padding:12mm;font:12px Poppins,Arial,sans-serif}.q-report h1,.q-report h2{color:#0B1F3A}.q-report table{width:100%;border-collapse:collapse;margin:10px 0}.q-report th,.q-report td{border:1px solid #CCD6E1;padding:7px;text-align:left}.q-report .q-print-head{display:flex;align-items:center;gap:15px;border-bottom:4px solid #F5A623;padding-bottom:12px}.q-report img{width:76px;height:76px}.q-report p{font-size:12px}}
 
+
+/* Experiencia solar · A01741245 */
+body.quote-routing-ready:not(.quote-view) #cotizador{display:none}
+body.quote-routing-ready.quote-view main>section:not(#cotizador){display:none}
+body.quote-view #cotizador{padding-top:32px}
+body.quote-view .q-layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
+body.quote-view .q-side{grid-template-columns:1fr}
+.solar-back{display:inline-flex;align-items:center;gap:8px;color:#2473B8;font-size:13px;font-weight:700;text-decoration:none;margin-bottom:20px}
+.solar-mode{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.solar-mode button,.solar-play,.solar-presets button{font:600 12px Poppins,Arial,sans-serif;padding:8px 12px;background:#233e59;border:1px solid #456079;border-radius:9px;color:#e5f2ff;cursor:pointer}
+.solar-mode button[aria-pressed=true],.solar-play{background:#F5A623;color:#0B1F3A;border-color:#F5A623}
+.solar-picture{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:16/9;background:#183450;isolation:isolate}
+.solar-picture img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .18s linear}
+.solar-grade{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;transition:background .18s linear}
+.solar-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0;transition:opacity .18s linear;background:radial-gradient(ellipse at var(--light-x,80%) 0%,#ffd99f 0%,transparent 48%)}
+.solar-picture-label{position:absolute;bottom:10px;left:10px;right:10px;display:flex;align-items:end;justify-content:space-between;gap:8px;color:white;font-size:11px}
+.solar-picture-label span{background:#08182bd9;border:1px solid #ffffff35;border-radius:9px;padding:6px 9px}
+.solar-clock-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 8px}
+.solar-clock-time{font:700 28px Montserrat,sans-serif;color:white;letter-spacing:-.7px}
+.solar-clock-phase{display:block;font-size:11px;color:#b7ccdf}
+.solar-clock label{display:block;color:#c4d9e9;font-size:12px;margin-bottom:4px}
+.solar-clock input[type=range]{width:100%;accent-color:#F5A623;cursor:pointer}
+.solar-presets{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap;margin:5px 0 12px}
+.solar-presets button{padding:5px 8px;font-size:10px}
+.solar-clock-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.solar-clock-stats div{padding:9px;background:#ffffff0c;border:1px solid #ffffff24;border-radius:10px;min-width:0}
+.solar-clock-stats small{display:block;color:#afc6d9;font-size:10px}
+.solar-clock-stats b{font:700 15px Montserrat,sans-serif;color:#fff;display:block;margin-top:4px;overflow-wrap:anywhere}
+.solar-graph{width:100%;margin:12px 0 0;display:block}
+.solar-note{font-size:11px!important;line-height:1.55;color:#a9c3d9!important;margin:8px 0 0!important}
+.solar-note a{color:#f5cc86}
+.solar-hidden[hidden],#q-scene[hidden]{display:none!important}
+#helioSource{font-size:10px;color:#2473B8;display:block;margin:-4px 0 8px}
+#helioSource[hidden]{display:none}
+.helio-topic{font-size:10px!important;color:#2473B8!important;font-weight:700;display:block;margin-top:5px;text-transform:uppercase;letter-spacing:.06em}
+@media(max-width:920px){body.quote-view .q-layout{grid-template-columns:1fr}}
+@media(max-width:630px){.solar-clock-stats b{font-size:13px}.solar-clock-stats small{font-size:9px}.solar-clock-time{font-size:24px}.solar-presets button{font-size:9px;padding:6px}.solar-mode button{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){.solar-picture img,.solar-grade,.solar-light{transition:none}}
 </style>
 </head>
 <body>
@@ -299,7 +337,7 @@ section{padding:78px 0;scroll-margin-top:88px}
 
 <section id="cotizador" aria-labelledby="q-heading">
  <div class="container">
-  <div class="section-head"><div class="eyebrow">Herramienta de precotización · A01741245</div><h2 id="q-heading">Calcula tu sistema solar con Helio.</h2><p>Elige entre casa, negocio o aula, ajusta el consumo y observa una escena 3D que responde a tus datos. Los cálculos son preliminares; faltan los componentes comerciales que tú nos indicarás.</p></div>
+  <a class="solar-back" href="#inicio">← Volver al inicio</a><div class="section-head"><div class="eyebrow">Herramienta de precotización · A01741245</div><h2 id="q-heading">Calcula tu sistema solar con Helio.</h2><p>Elige tu inmueble, ajusta el consumo y explora cómo cambia la energía solar durante el día. Obtén una propuesta preliminar adaptada a tus parámetros.</p></div>
   <div class="q-layout">
    <div class="q-card">
     <div class="q-topline"><strong id="q-stepname" style="font-size:13px;color:#0B1F3A">Paso 1 de 4</strong><span class="q-status">Tus datos se procesan en este navegador</span></div>
@@ -349,8 +387,10 @@ section{padding:78px 0;scroll-margin-top:88px}
    </div>
    <div class="q-side">
     <div class="q-scene-card">
-      <h3>Explora tu instalación en 3D</h3><p>Arrastra sobre la escena para girar el modelo. Cambia el tipo de proyecto, el área o las horas solares pico y observa la respuesta.</p>
-      <div class="q-scene" id="q-scene" data-kind="casa" aria-label="Escena tridimensional interactiva de un techo con módulos solares">
+      <h3>Tu instalación a lo largo del día</h3><p>Explora la iluminación y la generación solar conforme avanza la hora simulada. Conserva el modelo 3D para revisar la representación de los módulos.</p>
+<div class="solar-mode" role="group" aria-label="Vista del proyecto"><button type="button" id="solar-real-mode" aria-pressed="true">Escena realista</button><button type="button" id="solar-model-mode" aria-pressed="false">Modelo 3D</button></div>
+<div id="solar-real" class="solar-hidden"><div class="solar-picture"><img id="solar-scene-image" src="./escena-casa.svg" alt="Visualización arquitectónica de una casa con paneles solares" width="1280" height="720"><div class="solar-grade" id="solar-grade"></div><div class="solar-light" id="solar-light"></div><div class="solar-picture-label"><span id="solar-place">Casa residencial</span><span id="solar-photo-phase">Mediodía</span></div></div><p class="solar-note">Escena conceptual generada por IA. La iluminación es una animación visual, no una simulación física de sombras; los paneles de la imagen no corresponden necesariamente a la cantidad calculada.</p></div>
+      <div class="q-scene" hidden id="q-scene" data-kind="casa" aria-label="Escena tridimensional interactiva de un techo con módulos solares">
         <div class="q-grid-floor"></div><div class="q-sun" id="q-sun"></div>
         <div class="q-world"><div class="q-model" id="q-model">
           <div class="q-walls-front"></div><div class="q-walls-side"></div>
@@ -358,6 +398,14 @@ section{padding:78px 0;scroll-margin-top:88px}
         </div></div>
         <div class="q-scene-pill" id="q-scene-caption">Casa · sistema de referencia</div><div class="q-scene-help">Arrastra para girar</div>
       </div>
+      <div class="solar-clock" id="solar-clock">
+<div class="solar-clock-top"><div><div class="solar-clock-time" id="solar-time">12:00</div><small class="solar-clock-phase" id="solar-phase">Mediodía · hora simulada</small></div><button class="solar-play" id="solar-play" type="button" aria-pressed="false">▶ Reproducir día</button></div>
+<label for="solar-range">Desliza para explorar las 24 horas</label><input type="range" id="solar-range" min="0" max="24" step="0.0833333333" value="12">
+<div class="solar-presets" role="group" aria-label="Momentos del día"><button type="button" data-solartime="6">Amanecer</button><button type="button" data-solartime="12">Mediodía</button><button type="button" data-solartime="17">Atardecer</button><button type="button" data-solartime="21">Noche</button></div>
+<div class="solar-clock-stats"><div><small>Irradiancia</small><b id="solar-irr">—</b></div><div><small>Potencia estimada</small><b id="solar-power">—</b></div><div><small>Energía acumulada</small><b id="solar-energy">—</b></div></div>
+<svg class="solar-graph" viewBox="0 0 360 116" role="img" aria-label="Curva ilustrativa de irradiancia a lo largo del día"><defs><linearGradient id="solarGraphFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#F5A623" stop-opacity=".45"/><stop offset="100%" stop-color="#F5A623" stop-opacity=".02"/></linearGradient></defs><g stroke="#ffffff24" stroke-width="1"><path d="M28 14H350 M28 50H350 M28 86H350"/></g><g fill="#b7ccdf" font-size="9" font-family="Poppins,Arial"><text x="0" y="17">1000</text><text x="8" y="53">500</text><text x="17" y="89">0</text><text x="28" y="107">00h</text><text x="103" y="107">06h</text><text x="182" y="107">12h</text><text x="262" y="107">18h</text><text x="333" y="107">24h</text></g><path id="solar-area" fill="url(#solarGraphFill)"/><path id="solar-line" fill="none" stroke="#F5A623" stroke-width="2.5" stroke-linejoin="round"/><path id="solar-marker" stroke="#edf7ff" stroke-dasharray="3 3" stroke-width="1.5"/><circle id="solar-dot" fill="#fff" r="4" stroke="#F5A623" stroke-width="2"/></svg>
+<p class="solar-note" id="solar-explanation">La curva representa un día idealizado de 6 a 18 h. Las horas solares pico equivalen a la energía solar acumulada a 1,000 W/m², no a horas de reloj. <a href="https://www.energy.gov/cmei/systems/solar-radiation-basics" target="_blank" rel="noopener noreferrer">Fundamento técnico</a>.</p>
+</div>
     </div>
     <div class="q-result-card" aria-live="polite">
       <h3>Resultados actualizados</h3><p>Estimaciones con los parámetros que selecciones, no una cotización comercial definitiva.</p>
@@ -429,7 +477,7 @@ section{padding:78px 0;scroll-margin-top:88px}
 
 
 <aside id="helioGuide" data-collapsed="false" aria-label="Helio, guía durante el recorrido">
- <div class="helio-msg" id="helioMessage" role="status"><strong>Helio · tu asesor solar</strong><p id="helioTip">¡Bienvenido! Soy Helio. Si deseas una propuesta para casa, negocio o aula, empecemos con tu consumo.</p><div class="helio-actions"><button id="helioQuote" type="button">Ir al cotizador</button><button id="helioClose" type="button">Ocultar consejos</button></div></div>
+ <div class="helio-msg" id="helioMessage" role="status"><strong>Helio · tu asesor solar</strong><small class="helio-topic" id="helioTopic">Tu guía solar</small><p id="helioTip">¡Bienvenido! Soy Helio. Si deseas una propuesta para casa, negocio o aula, empecemos con tu consumo.</p><a id="helioSource" href="#" target="_blank" rel="noopener noreferrer" hidden>Consultar fuente</a><div class="helio-actions"><button id="helioNext" type="button">Otro dato</button><button id="helioQuote" type="button">Ir al cotizador</button><button id="helioClose" type="button">Ocultar consejos</button></div></div>
  <button type="button" class="helio-face" id="helioToggle" aria-label="Ocultar o mostrar a Helio" aria-expanded="true"><img src="helio-mascot.svg" alt="Helio, mascota con forma de panel solar"></button>
 </aside>
 <div id="q-print-report" class="q-report" aria-label="Propuesta técnico-comercial para imprimir">
@@ -495,6 +543,7 @@ function update(){const m=model();$('irrVal').textContent=m.G+' W/m²';$('angVal
 [irr,ang,temp,shade].forEach(e=>e.addEventListener('input',update));pres.forEach(b=>b.addEventListener('click',()=>{ang.value=b.dataset.a;shade.value=b.dataset.s;irr.value=b.dataset.i;temp.value=b.dataset.t;update()}));window.addEventListener('resize',()=>{resize();update()});resize();update();loop();
 </script>
 
+<script src="./solar-cycle.js?v=1"></script>
 <script>
 (function(){
 "use strict";
@@ -508,10 +557,10 @@ proceso:"El proceso es analizar tu consumo, dimensionar, seleccionar equipos com
 alcance:"Antes de instalar, una persona especializada debe revisar las especificaciones eléctricas, la seguridad y la viabilidad."
 };
 var mascot=qs("helioGuide"),tip=qs("helioTip"),toggle=qs("helioToggle");
-function say(message){if(tip)tip.textContent=message}
+function say(message){if(tip)tip.textContent=message;window.dispatchEvent(new Event("helio:context"));}
 qs("helioToggle").addEventListener("click",function(){var v=mascot.dataset.collapsed!=="true";mascot.dataset.collapsed=String(v);toggle.setAttribute("aria-expanded",String(!v))});
 qs("helioClose").addEventListener("click",function(){mascot.dataset.collapsed="true";toggle.setAttribute("aria-expanded","false")});
-qs("helioQuote").addEventListener("click",function(){mascot.dataset.collapsed="false";toggle.setAttribute("aria-expanded","true");qs("cotizador").scrollIntoView({behavior:"smooth"});say(sections.cotizador)});
+qs("helioQuote").addEventListener("click",function(){mascot.dataset.collapsed="false";toggle.setAttribute("aria-expanded","true");location.hash="cotizador";say(sections.cotizador)});
 if("IntersectionObserver" in window){
  var obs=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting&&e.target.id&&sections[e.target.id])say(sections[e.target.id])})},{rootMargin:"-18% 0px -60% 0px",threshold:0});
  document.querySelectorAll("main section[id]").forEach(function(el){obs.observe(el)});
@@ -583,6 +632,7 @@ function calculate(){
 }
 function refresh(){
  var r=calculate();
+ window.dispatchEvent(new CustomEvent("solar:quote",{detail:{kind:state.kind,result:r}}));
  if(!r){["q-panelsout","q-kwpout","q-generation","q-coverout","q-investout","q-saving","q-payback"].forEach(function(id){label(id,"—")});qs("q-panels").innerHTML="";return}
  label("q-panelsout",fmt(r.count,0)+(r.count<r.needed?" / "+r.needed+" necesarios":""));
  label("q-kwpout",fmt(r.power,2)+" kWp");
