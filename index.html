@@ -282,6 +282,91 @@ body.quote-view .q-side{grid-template-columns:1fr}
 @media(max-width:920px){body.quote-view .q-layout{grid-template-columns:1fr}}
 @media(max-width:630px){.solar-clock-stats b{font-size:13px}.solar-clock-stats small{font-size:9px}.solar-clock-time{font-size:24px}.solar-presets button{font-size:9px;padding:6px}.solar-mode button{padding:7px 9px}}
 @media(prefers-reduced-motion:reduce){.solar-picture img,.solar-grade,.solar-light{transition:none}}
+
+/* Explorador solar v2 — escenarios inmersivos y controles amplios */
+body.quote-view #cotizador>.container{max-width:1280px;width:min(94%,1280px)}
+body.quote-view #cotizador{padding-top:22px}
+body.quote-view #cotizador .section-head{margin-bottom:22px}
+body.quote-view .q-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"scene scene" "form results";gap:24px;align-items:start}
+body.quote-view .q-side{display:contents}
+body.quote-view .q-card{grid-area:form;min-width:0;scroll-margin-top:110px}
+body.quote-view .q-scene-card{grid-area:scene;min-width:0;padding:26px}
+body.quote-view .q-result-card{grid-area:results;min-width:0;padding:24px}
+.solar-scene-head{display:flex;align-items:start;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:14px}
+.solar-kicker{font-size:11px;font-weight:700;letter-spacing:.13em;color:#F5A623;text-transform:uppercase;display:block;margin-bottom:7px}
+.q-scene-card .solar-scene-head h3{font-size:clamp(22px,2.5vw,32px);line-height:1.18;margin:0}
+.q-scene-card .solar-scene-head p{font-size:13px;max-width:680px;margin:7px 0 0}
+.solar-head-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.solar-head-actions button,.solar-tools button,.solar-tools select{color:#e8f4ff;border:1px solid #52728f;border-radius:9px;background:#173653;padding:10px 12px;font:600 12px Poppins,Arial,sans-serif;cursor:pointer}
+.solar-head-actions .solar-jump{background:#F5A623;color:#0B1F3A;border-color:#F5A623}
+.solar-projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0 4px}
+.solar-projects button{display:flex;align-items:center;gap:10px;min-width:0;text-align:left;background:#17314d;border:1px solid #355576;border-radius:13px;color:#e8f4ff;padding:13px 15px;cursor:pointer;font:600 14px Poppins,Arial,sans-serif;transition:background .2s,border-color .2s}
+.solar-projects button:hover,.solar-presets button:hover{background:#2b5377}
+.solar-projects button[aria-pressed=true]{background:#284f72;border-color:#F5A623;box-shadow:inset 0 0 0 1px #F5A62377}
+.solar-projects svg{width:25px;height:25px;flex:0 0 auto;stroke:#F5A623;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.solar-projects button span{min-width:0}
+.solar-projects small{display:block;color:#adc5d9;font-weight:400;font-size:11px}
+.solar-reset-note{font-size:11px!important;margin:6px 0 14px!important}
+.solar-mode{gap:9px;margin:12px 0 12px;align-items:center}
+.solar-mode button{font-size:13px;padding:10px 16px}
+.solar-mode .solar-expand{margin-left:auto;background:#173653;color:#e5f2ff;border-color:#52728f}
+.solar-picture{width:100%;height:auto;max-height:none;aspect-ratio:16/9;border-radius:17px;background:#17314d;isolation:isolate;position:relative}
+.solar-picture img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:filter .15s linear,opacity .2s linear}
+.solar-picture #solar-night-image{opacity:0;pointer-events:none}
+.solar-grade,.solar-light{z-index:2;pointer-events:none}
+.solar-picture-label{z-index:3;left:16px;right:16px;bottom:16px;font-size:13px}
+.solar-picture-label span{padding:9px 12px;background:#0b1f3ad9;border-radius:9px;backdrop-filter:blur(5px)}
+.solar-photo-time{position:absolute;z-index:3;top:16px;right:16px;display:flex;align-items:center;gap:8px;border:1px solid #ffffff38;background:#0b1f3ace;color:white;padding:10px 14px;border-radius:12px;font:700 clamp(20px,3vw,32px) Montserrat,sans-serif;backdrop-filter:blur(5px)}
+.solar-photo-time small{font:500 11px Poppins,sans-serif;color:#c3d8ea;display:block}
+.solar-photo-time svg{width:27px;height:27px;stroke:#F5A623;fill:none;stroke-width:1.8}
+.solar-clock{margin-top:18px}
+.solar-clock-top{margin:12px 0 10px;gap:12px;flex-wrap:wrap}
+.solar-clock-time{font-size:38px}
+.solar-clock-phase{font-size:13px}
+.solar-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.solar-tools .solar-play{background:#F5A623;color:#0B1F3A;border:1px solid #F5A623;padding:12px 18px;font-size:13px}
+.solar-tools select{max-width:145px}
+.solar-clock label{font-size:13px;margin-bottom:10px}
+.solar-clock input[type=range]{height:29px;margin:0;display:block;width:100%;accent-color:#F5A623}
+.solar-ticks{display:flex;justify-content:space-between;color:#b7ccdf;font-size:11px;margin:3px 0 10px}
+.solar-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.solar-presets button{display:flex;justify-content:center;align-items:center;gap:7px;padding:11px 8px;font-size:12px}
+.solar-presets button[aria-pressed=true]{background:#345374;border-color:#F5A623;color:#fff}
+.solar-presets svg{width:19px;height:19px;stroke:#F5A623;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.solar-clock-stats{gap:12px}
+.solar-clock-stats div{padding:16px;border-radius:13px}
+.solar-clock-stats small{font-size:12px}
+.solar-clock-stats b{font-size:clamp(18px,2.5vw,26px)}
+.solar-statusline{display:flex;align-items:flex-start;gap:10px;border:1px solid #ffffff25;background:#ffffff08;border-radius:12px;padding:12px 14px;margin:14px 0;color:#ceddeb;font-size:13px;line-height:1.5}
+.solar-statusline i{display:block;width:9px;height:9px;border-radius:50%;background:#F5A623;flex:0 0 auto;margin-top:5px;box-shadow:0 0 10px #F5A62370}
+.solar-statusline.is-night i{background:#9dabc2;box-shadow:none}
+.solar-chart-wrapper{border:1px solid #ffffff24;border-radius:16px;background:#101f32;padding:18px 20px;margin-top:15px}
+.solar-chart-heading{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap}
+.solar-chart-heading strong{font:700 16px Montserrat,sans-serif;color:#fff}
+.solar-chart-heading small{color:#b7ccdf;font-size:11px}
+.solar-graph{width:100%;max-height:275px;aspect-ratio:360/116;margin:10px auto 0;cursor:crosshair}
+.solar-graph:focus-visible{outline:2px solid #F5A623;outline-offset:4px}
+.solar-graph text{font-size:8px}
+.solar-note{font-size:12px!important;max-width:100%;margin-top:10px!important}
+#q-scene{height:clamp(320px,48vw,560px)}
+#q-scene .q-model{scale:1.55}
+.solar-picture:fullscreen{border-radius:0;aspect-ratio:auto;width:100vw;height:100vh;background:#071325}
+.solar-picture:fullscreen img{object-fit:contain}
+.solar-picture.is-expanded{position:fixed;inset:0;z-index:1000;border-radius:0;height:100dvh;width:100vw;background:#071325;aspect-ratio:auto}
+.solar-picture .solar-close-expanded{display:none;position:absolute;top:16px;left:16px;z-index:5;border:1px solid #ffffff60;background:#0b1f3aeb;color:#fff;border-radius:9px;padding:9px 14px;font:600 13px Poppins,sans-serif;cursor:pointer}
+.solar-picture.is-expanded .solar-close-expanded,.solar-picture:fullscreen .solar-close-expanded{display:block}
+body.solar-lock{overflow:hidden}
+@media(max-width:780px){body.quote-view .q-layout{grid-template-columns:1fr;grid-template-areas:"scene" "form" "results";gap:16px}body.quote-view .q-scene-card{padding:18px}.solar-projects{gap:7px}.solar-projects button{padding:11px 8px;gap:6px;font-size:12px}.solar-projects svg{width:20px;height:20px}.solar-projects small{display:none}.solar-clock-stats div{padding:12px}.solar-graph{max-height:none}.solar-mode button{padding:9px 10px;font-size:11px}.solar-picture-label{left:9px;right:9px;bottom:9px;font-size:11px}.solar-picture-label span{padding:6px 8px}.solar-photo-time{top:9px;right:9px;padding:7px 9px}.solar-photo-time svg{width:20px;height:20px}.solar-photo-time small{font-size:9px}.solar-presets button{padding:9px 5px;gap:5px;font-size:10px}.solar-presets svg{width:15px;height:15px}.solar-chart-wrapper{padding:15px}.solar-clock-time{font-size:31px}#q-scene .q-model{scale:1.15}}
+@media(max-width:420px){body.quote-view .q-scene-card{padding:13px}.solar-head-actions button{font-size:11px;padding:9px}.solar-projects button{padding:9px 4px;justify-content:center;font-size:11px}.solar-projects svg{width:17px;height:17px}.solar-clock-stats small{font-size:10px}.solar-clock-stats b{font-size:16px}.solar-clock-stats div{padding:9px}.solar-presets{gap:4px}.solar-presets button{font-size:9px}.solar-presets svg{display:none}.solar-mode{gap:5px}.solar-mode .solar-expand{margin-left:0}.solar-tools .solar-play{padding:10px;font-size:11px}.solar-tools button,.solar-tools select{padding:9px;font-size:11px}.solar-chart-wrapper{padding:10px}}
+@media(prefers-reduced-motion:reduce){.solar-picture img,.solar-grade,.solar-light,.solar-projects button{transition:none}}
+.solar-full-controls{display:none;position:absolute;z-index:5;bottom:70px;left:50%;transform:translateX(-50%);gap:8px;white-space:nowrap}
+.solar-picture.is-expanded .solar-full-controls,.solar-picture:fullscreen .solar-full-controls{display:flex}
+.solar-full-controls button{background:#0b1f3aeb;color:white;border:1px solid #ffffff66;cursor:pointer;border-radius:9px;padding:10px 14px;font:600 12px Poppins,sans-serif}
+.solar-full-controls button:nth-child(2){background:#F5A623;color:#0B1F3A;border-color:#F5A623}
+.solar-mode button[hidden]{display:none!important}
+.solar-full-controls{display:flex;bottom:16px}
+.solar-picture.is-expanded .solar-full-controls,.solar-picture:fullscreen .solar-full-controls{bottom:70px}
+@media(max-width:700px){.solar-full-controls{display:none}.solar-picture.is-expanded .solar-full-controls,.solar-picture:fullscreen .solar-full-controls{display:flex}}
 </style>
 </head>
 <body>
@@ -339,7 +424,7 @@ body.quote-view .q-side{grid-template-columns:1fr}
  <div class="container">
   <a class="solar-back" href="#inicio">← Volver al inicio</a><div class="section-head"><div class="eyebrow">Herramienta de precotización · A01741245</div><h2 id="q-heading">Calcula tu sistema solar con Helio.</h2><p>Elige tu inmueble, ajusta el consumo y explora cómo cambia la energía solar durante el día. Obtén una propuesta preliminar adaptada a tus parámetros.</p></div>
   <div class="q-layout">
-   <div class="q-card">
+   <div class="q-card" id="q-form" tabindex="-1">
     <div class="q-topline"><strong id="q-stepname" style="font-size:13px;color:#0B1F3A">Paso 1 de 4</strong><span class="q-status">Tus datos se procesan en este navegador</span></div>
     <div class="q-progress" aria-hidden="true"><span id="q-progressfill"></span></div>
     <h3 id="q-steptitle" class="q-steps-heading">¿Dónde instalarías los paneles?</h3>
@@ -387,9 +472,11 @@ body.quote-view .q-side{grid-template-columns:1fr}
    </div>
    <div class="q-side">
     <div class="q-scene-card">
-      <h3>Tu instalación a lo largo del día</h3><p>Explora la iluminación y la generación solar conforme avanza la hora simulada. Conserva el modelo 3D para revisar la representación de los módulos.</p>
-<div class="solar-mode" role="group" aria-label="Vista del proyecto"><button type="button" id="solar-real-mode" aria-pressed="true">Escena realista</button><button type="button" id="solar-model-mode" aria-pressed="false">Modelo 3D</button></div>
-<div id="solar-real" class="solar-hidden"><div class="solar-picture"><img id="solar-scene-image" src="./escena-casa.svg" alt="Visualización arquitectónica de una casa con paneles solares" width="1280" height="720"><div class="solar-grade" id="solar-grade"></div><div class="solar-light" id="solar-light"></div><div class="solar-picture-label"><span id="solar-place">Casa residencial</span><span id="solar-photo-phase">Mediodía</span></div></div><p class="solar-note">Escena conceptual generada por IA. La iluminación es una animación visual, no una simulación física de sombras; los paneles de la imagen no corresponden necesariamente a la cantidad calculada.</p></div>
+      <div class="solar-scene-head"><div><span class="solar-kicker">Experiencia interactiva · 24 horas</span><h3>El sol cambia. Tu energía también.</h3><p>Elige un entorno y recorre un día completo para descubrir cuándo genera electricidad tu instalación.</p></div><div class="solar-head-actions"><button type="button" id="solar-helio">Consejos de Helio</button><button type="button" class="solar-jump" id="solar-toquote">Ajustar mi cotización ↓</button></div></div>
+<div class="solar-projects" role="group" aria-label="Selecciona el entorno de la instalación"><button type="button" data-solar-kind="casa" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10H3zM9 21v-7h6v7"/></svg><span>Hogar<small>Residencial</small></span></button><button type="button" data-solar-kind="negocio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 10l2-6h16l2 6M8 21v-6h8v6M7 10v2m5-2v2m5-2v2"/></svg><span>Negocio<small>Comercial</small></span></button><button type="button" data-solar-kind="aula" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M2 21h20M9 21v-6h6v6M7 10h1m4-1h1m4 1h1"/></svg><span>Escuela<small>Educativo</small></span></button></div>
+<p class="solar-reset-note">Al cambiar de entorno, se cargan los valores iniciales de demostración del nuevo proyecto.</p>
+<div class="solar-mode" role="group" aria-label="Vista del proyecto"><button type="button" id="solar-real-mode" aria-pressed="true">Escena realista</button><button type="button" id="solar-model-mode" aria-pressed="false">Modelo 3D</button><button type="button" id="solar-expand" class="solar-expand">⛶ Ampliar escena</button></div>
+<div id="solar-real" class="solar-hidden"><div class="solar-picture" id="solar-picture"><img id="solar-scene-image" src="./escena-casa.svg" alt="Visualización arquitectónica de una casa con paneles solares" width="1280" height="720"><img id="solar-night-image" src="./escena-casa-noche.svg" alt="" aria-hidden="true" width="1280" height="720"><div class="solar-grade" id="solar-grade"></div><div class="solar-light" id="solar-light"></div><div class="solar-photo-time" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><span id="solar-photo-time">12:00</span><small>Hora simulada</small></div></div><div class="solar-picture-label"><span id="solar-place">Casa residencial</span><span id="solar-photo-phase">Mediodía</span></div><div class="solar-full-controls" aria-label="Controles de la vista ampliada"><button id="solar-fullprev" type="button" aria-label="Retroceder una hora">−1 h</button><button id="solar-fullplay" type="button">▶ Reproducir</button><button id="solar-fullnext" type="button" aria-label="Avanzar una hora">+1 h</button></div><button type="button" class="solar-close-expanded" id="solar-close-expanded">✕ Cerrar vista ampliada</button></div><p class="solar-note">Visualización arquitectónica ilustrativa generada por IA, con escenas diurnas y nocturnas. La transición es artística; no representa sombras físicas ni la cantidad exacta de módulos.</p></div>
       <div class="q-scene" hidden id="q-scene" data-kind="casa" aria-label="Escena tridimensional interactiva de un techo con módulos solares">
         <div class="q-grid-floor"></div><div class="q-sun" id="q-sun"></div>
         <div class="q-world"><div class="q-model" id="q-model">
@@ -399,12 +486,12 @@ body.quote-view .q-side{grid-template-columns:1fr}
         <div class="q-scene-pill" id="q-scene-caption">Casa · sistema de referencia</div><div class="q-scene-help">Arrastra para girar</div>
       </div>
       <div class="solar-clock" id="solar-clock">
-<div class="solar-clock-top"><div><div class="solar-clock-time" id="solar-time">12:00</div><small class="solar-clock-phase" id="solar-phase">Mediodía · hora simulada</small></div><button class="solar-play" id="solar-play" type="button" aria-pressed="false">▶ Reproducir día</button></div>
-<label for="solar-range">Desliza para explorar las 24 horas</label><input type="range" id="solar-range" min="0" max="24" step="0.0833333333" value="12">
-<div class="solar-presets" role="group" aria-label="Momentos del día"><button type="button" data-solartime="6">Amanecer</button><button type="button" data-solartime="12">Mediodía</button><button type="button" data-solartime="17">Atardecer</button><button type="button" data-solartime="21">Noche</button></div>
+<div class="solar-clock-top"><div><div class="solar-clock-time" id="solar-time">12:00</div><small class="solar-clock-phase" id="solar-phase">Mediodía · hora simulada</small></div><div class="solar-tools"><button class="solar-play" id="solar-play" type="button" aria-pressed="false">▶ Reproducir día</button><button id="solar-reset" type="button" aria-label="Reiniciar a medianoche">↺ Reiniciar</button><select id="solar-speed" aria-label="Velocidad de reproducción"><option value="1">Velocidad ×1</option><option value="2">Velocidad ×2</option><option value="4">Velocidad ×4</option></select></div></div>
+<label for="solar-range">Control del tiempo · mueve el marcador o elige un momento</label><input type="range" id="solar-range" min="0" max="24" step="0.0833333333" value="12"><div class="solar-ticks" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+<div class="solar-presets" role="group" aria-label="Momentos del día"><button type="button" data-solartime="6" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M5 21h14M7 17a5 5 0 0 1 10 0M12 3v5m-3-2 3-3 3 3"/></svg>Amanecer</button><button type="button" data-solartime="12" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Mediodía</button><button type="button" data-solartime="17.5" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M5 21h14M7 17a5 5 0 0 1 10 0M12 3v5m-3-3 3 3 3-3"/></svg>Atardecer</button><button type="button" data-solartime="21" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8 8 0 0 1-11-11A9 9 0 1 0 20 15z"/></svg>Noche</button></div>
 <div class="solar-clock-stats"><div><small>Irradiancia</small><b id="solar-irr">—</b></div><div><small>Potencia estimada</small><b id="solar-power">—</b></div><div><small>Energía acumulada</small><b id="solar-energy">—</b></div></div>
-<svg class="solar-graph" viewBox="0 0 360 116" role="img" aria-label="Curva ilustrativa de irradiancia a lo largo del día"><defs><linearGradient id="solarGraphFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#F5A623" stop-opacity=".45"/><stop offset="100%" stop-color="#F5A623" stop-opacity=".02"/></linearGradient></defs><g stroke="#ffffff24" stroke-width="1"><path d="M28 14H350 M28 50H350 M28 86H350"/></g><g fill="#b7ccdf" font-size="9" font-family="Poppins,Arial"><text x="0" y="17">1000</text><text x="8" y="53">500</text><text x="17" y="89">0</text><text x="28" y="107">00h</text><text x="103" y="107">06h</text><text x="182" y="107">12h</text><text x="262" y="107">18h</text><text x="333" y="107">24h</text></g><path id="solar-area" fill="url(#solarGraphFill)"/><path id="solar-line" fill="none" stroke="#F5A623" stroke-width="2.5" stroke-linejoin="round"/><path id="solar-marker" stroke="#edf7ff" stroke-dasharray="3 3" stroke-width="1.5"/><circle id="solar-dot" fill="#fff" r="4" stroke="#F5A623" stroke-width="2"/></svg>
-<p class="solar-note" id="solar-explanation">La curva representa un día idealizado de 6 a 18 h. Las horas solares pico equivalen a la energía solar acumulada a 1,000 W/m², no a horas de reloj. <a href="https://www.energy.gov/cmei/systems/solar-radiation-basics" target="_blank" rel="noopener noreferrer">Fundamento técnico</a>.</p>
+<div class="solar-statusline" id="solar-statusline"><i></i><span id="solar-state-note">En las horas centrales se alcanza una mayor irradiancia en este día idealizado.</span></div><div class="solar-chart-wrapper"><div class="solar-chart-heading"><strong>Curva de irradiancia del día</strong><small>Haz clic en la gráfica para explorar esa hora · W/m²</small></div><svg id="solar-graph" class="solar-graph" viewBox="0 0 360 116" role="slider" aria-label="Hora en la curva de irradiancia" aria-valuemin="0" aria-valuemax="24" aria-valuenow="12" tabindex="0"><defs><linearGradient id="solarGraphFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#F5A623" stop-opacity=".45"/><stop offset="100%" stop-color="#F5A623" stop-opacity=".02"/></linearGradient></defs><g stroke="#ffffff24" stroke-width="1"><path d="M28 14H350 M28 50H350 M28 86H350"/></g><g fill="#b7ccdf" font-size="9" font-family="Poppins,Arial"><text x="0" y="17">1000</text><text x="8" y="53">500</text><text x="17" y="89">0</text><text x="28" y="107">00h</text><text x="103" y="107">06h</text><text x="182" y="107">12h</text><text x="262" y="107">18h</text><text x="333" y="107">24h</text></g><path id="solar-area" fill="url(#solarGraphFill)"/><path id="solar-line" fill="none" stroke="#F5A623" stroke-width="2.5" stroke-linejoin="round"/><path id="solar-marker" stroke="#edf7ff" stroke-dasharray="3 3" stroke-width="1.5"/><circle id="solar-dot" fill="#fff" r="4" stroke="#F5A623" stroke-width="2"/></svg>
+<p class="solar-note" id="solar-explanation">La curva representa un día idealizado de 6 a 18 h. Las horas solares pico equivalen a la energía solar acumulada a 1,000 W/m², no a horas de reloj. <a href="https://www.energy.gov/cmei/systems/solar-radiation-basics" target="_blank" rel="noopener noreferrer">Fundamento técnico</a>.</p></div>
 </div>
     </div>
     <div class="q-result-card" aria-live="polite">
@@ -543,7 +630,7 @@ function update(){const m=model();$('irrVal').textContent=m.G+' W/m²';$('angVal
 [irr,ang,temp,shade].forEach(e=>e.addEventListener('input',update));pres.forEach(b=>b.addEventListener('click',()=>{ang.value=b.dataset.a;shade.value=b.dataset.s;irr.value=b.dataset.i;temp.value=b.dataset.t;update()}));window.addEventListener('resize',()=>{resize();update()});resize();update();loop();
 </script>
 
-<script src="./solar-cycle.js?v=1"></script>
+<script src="./solar-cycle-v2.js"></script>
 <script>
 (function(){
 "use strict";
