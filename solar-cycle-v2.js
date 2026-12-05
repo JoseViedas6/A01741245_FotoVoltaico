@@ -84,7 +84,7 @@ function drawRoof(){
   }
  });
  $("st-scene-badge").dataset.after=String(stage==="after");
- out("st-scene-text",stage==="before"?"ANTES · Sin paneles":count+" módulos en propuesta"+(drawn<count?" · "+drawn+" visibles":""));
+ out("st-scene-text",stage==="before"?"ANTES · Sin paneles":count+" módulos en escenario"+(drawn<count?" · "+drawn+" visibles":""));
  $("q-scene").dataset.stage=stage;
  photo.alt=names[kind][0]+(stage==="before"?" sin paneles solares":" con visualización del sistema solar propuesto");
 }
@@ -111,6 +111,12 @@ function displayFlow(daytime){
  const p=result&&SolarScenario.at(result.scenario,time),active=stage==="after",b=active&&result&&result.storage,inv=active&&result&&result.electrical;
  const load=p?p.load:0,pv=active&&p?p.pv:0,direct=active&&p?p.direct:0,grid=p?(active?p.grid:p.load):0,charge=b&&p?p.charge:0,discharge=b&&p?p.discharge:0,excess=active&&p?p.excess:0;
  const kw=v=>num(Math.max(0,v),2)+" kW",kwh=v=>num(Math.max(0,v),2)+" kWh";
+ const total=direct+discharge+grid;const pct=(v)=>total>0?Math.max(0,100*v/total):0;
+ ["solar","storage","grid"].forEach((key,i)=>{$("q-mix-"+key).style.width=pct([direct,discharge,grid][i])+"%"});
+ out("q-mix-sol-text",num(pct(direct),1)+"%");out("q-mix-bat-text",num(pct(discharge),1)+"%");out("q-mix-grid-text",num(pct(grid),1)+"%");
+ out("q-mix-moment",$("solar-time").textContent+" · hora simulada");
+ out("q-mix-tip",!p?"Captura tus datos para conocer el origen de la energía.":!active?"Antes, toda la electricidad se compra a la red.":total===0?"En esta hora no hay consumo en el modelo.":discharge>0?"Parte del consumo se cubre con energía que el modelo guardó antes.":direct>0?"Una parte de la demanda se abastece directamente del sol; la red complementa si hace falta.":"Sin generación solar útil o energía almacenada, la red cubre la demanda.");
+
  $("st-panel-overlay").style.filter="brightness("+(.64+.36*daytime).toFixed(3)+") saturate("+(.78+.22*daytime).toFixed(3)+")";
  out("st-flow-mode",stage==="before"?"Antes · red":b?"Después · almacenamiento virtual":inv&&inv.failures?"Después · inversor no validado":"Después · solar + red");
  out("st-live-pv",p?kw(pv):"—");out("st-live-panels",active&&result?result.count+" · "+result.m.w+" W c/u":"Sin módulos");
@@ -183,6 +189,7 @@ slider.addEventListener("input",()=>seek(Number(slider.value)));
 document.querySelectorAll("[data-solartime]").forEach(b=>b.addEventListener("click",()=>seek(Number(b.dataset.solartime))));
 graphEl.addEventListener("click",e=>{const p=graphEl.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const matrix=graphEl.getScreenCTM();if(matrix)seek(Math.round(clamp((p.matrixTransform(matrix.inverse()).x-28)/322*24,0,24)*12)/12);});
 graphEl.addEventListener("keydown",e=>{if(["ArrowRight","ArrowLeft","Home","End"].includes(e.key)){e.preventDefault();seek(e.key==="Home"?0:e.key==="End"?24:time+(e.key==="ArrowRight"?.25:-.25));}});
+$("q-guided-scene").addEventListener("toggle",()=>{if(!$("q-guided-scene").open)stop();});
 night.addEventListener("load",update);night.addEventListener("error",update);
 function changeMode(useReal){real.hidden=!useReal;model.hidden=useReal;$("solar-real-mode").setAttribute("aria-pressed",String(useReal));$("solar-model-mode").setAttribute("aria-pressed",String(!useReal));$("solar-expand").hidden=!useReal;}
 function expandFallback(){picture.classList.add("is-expanded");document.body.classList.add("solar-lock");$("solar-close-expanded").focus();}
