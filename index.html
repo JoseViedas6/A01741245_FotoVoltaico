@@ -367,14 +367,58 @@ body.solar-lock{overflow:hidden}
 .solar-full-controls{display:flex;bottom:16px}
 .solar-picture.is-expanded .solar-full-controls,.solar-picture:fullscreen .solar-full-controls{bottom:70px}
 @media(max-width:700px){.solar-full-controls{display:none}.solar-picture.is-expanded .solar-full-controls,.solar-picture:fullscreen .solar-full-controls{display:flex}}
+
+/* Navegación y controles táctiles para pantallas reducidas. */
+.menu-toggle{display:none;background:#fff;border:1px solid #ccddea;border-radius:10px;padding:10px;min-width:44px;min-height:44px;cursor:pointer}
+.menu-toggle span{display:block;width:21px;height:2px;margin:4px auto;background:#0b1f3a}
+.nav-actions{display:flex;gap:9px}
+.q-field label,.q-status,.q-description,.q-note{font-size:max(14px,0.875rem)}
+.q-field small,.q-choice small,.solar-note,.solar-reset-note,.solar-clock-stats small{font-size:max(12px,0.75rem)!important}
+.q-field input,.q-field select,.q-loadtable input{font-size:16px;min-height:44px}
+.q-choice strong{font-size:14px}
+.q-choice,.q-lightbtn,.q-controls button,.solar-tools button,.solar-tools select,.solar-mode button,.solar-presets button,.solar-projects button,.solar-head-actions button,.helio-actions button,.preset{min-height:44px}
+.q-alert:not([hidden]){display:block}
+@media(max-width:900px){
+ .nav{position:relative;flex-wrap:wrap}
+ .menu-toggle{display:block;margin-left:auto}
+ .navlinks{display:none;position:absolute;top:100%;left:0;right:0;z-index:30;background:#fff;padding:12px 18px;box-shadow:0 12px 25px #0b1f3a30;border-radius:0 0 14px 14px}
+ .navlinks.is-open{display:grid;gap:0}
+ .navlinks a{display:block;padding:14px 8px;min-height:44px}
+ .nav-actions{margin-left:0}
+}
+@media(max-width:630px){
+ .nav-actions .btn:not(.gold){display:none}
+ .q-choice-grid{grid-template-columns:1fr;gap:8px}
+ .q-choice{display:flex;align-items:center;min-height:56px;gap:12px;text-align:left;padding:9px 14px}
+ .q-choice .q-emoji{margin:0;flex:0 0 30px}
+ .q-choice small{margin:0 0 0 auto}
+ .q-table-wrap{overflow:visible}
+ .q-loadtable{min-width:0;display:block}
+ .q-loadtable thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .q-loadtable tbody{display:grid;gap:10px}
+ .q-loadtable tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;border:1px solid #d9e4ee;border-radius:12px}
+ .q-loadtable th{grid-column:1/-1;background:transparent;padding:0;font-size:15px}
+ .q-loadtable td{min-width:0;padding:0;border:0}
+ .q-loadtable td::before{content:attr(data-label);display:block;font-size:12px;color:#536e86;margin-bottom:4px}
+ .q-loadtable input{min-width:0;padding:8px;width:100%}
+ .q-controls button{flex:1}
+ .solar-projects button{font-size:13px}
+ .solar-presets{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .solar-presets button{font-size:13px}
+ .solar-clock-stats{grid-template-columns:1fr 1fr}
+ .solar-clock-stats div:last-child{grid-column:1/-1}
+ .q-bar-row{grid-template-columns:92px minmax(0,1fr) 75px;font-size:12px}
+}
+@media(max-width:375px){.brand{font-size:13px}.nav-actions .btn{font-size:11px;padding:8px}.q-choice small{font-size:12px}.solar-projects svg{display:none}}
 </style>
 </head>
 <body>
 <header class="topbar">
   <div class="container nav">
     <a class="brand" href="#inicio"><img src="a01741245-logo.svg" alt=""><span>A01741245<small>SOLUCIONES FOTOVOLTAICAS</small></span></a>
-    <nav class="navlinks"><a href="#soluciones">Soluciones</a><a href="#cotizador">Cotizador</a><a href="#simulador">Simulador</a><a href="#proceso">Proceso</a><a href="#alcance">Alcance</a></nav>
-    <div style="display:flex;gap:9px"><a class="btn gold" href="#cotizador">Cotizar sistema</a><a class="btn" href="#soluciones">Conocer soluciones</a></div>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="site-navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="navlinks" id="site-navigation" aria-label="Navegación principal"><a href="#soluciones">Soluciones</a><a href="#cotizador">Cotizador</a><a href="#simulador">Simulador</a><a href="#proceso">Proceso</a><a href="#alcance">Alcance</a></nav>
+    <div class="nav-actions"><a class="btn gold" href="#cotizador">Cotizar sistema</a><a class="btn" href="#soluciones">Conocer soluciones</a></div>
   </div>
 </header>
 
@@ -579,6 +623,28 @@ body.solar-lock{overflow:hidden}
 
 <script>
 (() => {
+  const menu = document.getElementById('menu-toggle');
+  const navigation = document.getElementById('site-navigation');
+  const mobile = window.matchMedia('(max-width: 900px)');
+  function closeMenu() {
+    menu.setAttribute('aria-expanded', 'false');
+    menu.setAttribute('aria-label', 'Abrir menú');
+    navigation.classList.remove('is-open');
+  }
+  menu.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
+    menu.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    navigation.classList.toggle('is-open', open);
+  });
+  navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') { closeMenu(); menu.focus(); }
+  });
+  mobile.addEventListener('change', closeMenu);
+  document.addEventListener('click', event => {
+    if (!navigation.contains(event.target) && !menu.contains(event.target)) closeMenu();
+  });
   const hero = document.getElementById('inicio');
   const phrases = [...hero.querySelectorAll('.hero-phrase')];
   const controls = document.getElementById('hero-rotation');
@@ -679,8 +745,8 @@ function setKind(kind){
 function renderLoads(){
  var body=qs("q-loadrows");
  body.innerHTML="";
- sampleLoads.forEach(function(r,i){var tr=document.createElement("tr"),head=document.createElement("td");head.textContent=r[0];tr.appendChild(head);
-  [1,2,3].forEach(function(j){var td=document.createElement("td"),inp=document.createElement("input");inp.type="number";inp.min="0";inp.required=true;inp.step=j===1?"1":"any";if(j===3)inp.max="24";inp.value=r[j];inp.setAttribute("aria-label",r[0]+", "+["","cantidad","potencia en W","horas al día"][j]);inp.dataset.row=String(i);inp.dataset.col=String(j);inp.addEventListener("input",function(){renderInventory();refresh()});td.appendChild(inp);tr.appendChild(td)});body.appendChild(tr)});
+ sampleLoads.forEach(function(r,i){var tr=document.createElement("tr"),head=document.createElement("td");head.textContent=r[0];head.scope="row";tr.appendChild(head);
+  [1,2,3].forEach(function(j){var td=document.createElement("td"),inp=document.createElement("input");inp.type="number";inp.min="0";inp.required=true;inp.step=j===1?"1":"any";if(j===3)inp.max="24";inp.value=r[j];inp.setAttribute("aria-label",r[0]+", "+["","cantidad","potencia en W","horas al día"][j]);td.dataset.label=["","Cantidad","Potencia (W)","Horas/día"][j];inp.dataset.row=String(i);inp.dataset.col=String(j);inp.addEventListener("input",function(){renderInventory();refresh()});td.appendChild(inp);tr.appendChild(td)});body.appendChild(tr)});
  renderInventory();
 }
 function inventoryKwh(){
