@@ -85,6 +85,17 @@ function drawRoof(){
  });
  $("st-scene-badge").dataset.after=String(stage==="after");
  out("st-scene-text",stage==="before"?"ANTES · Sin paneles":count+" módulos en escenario"+(drawn<count?" · "+drawn+" visibles":""));
+ ["q-impact-overlay","q-mobile-overlay"].forEach(id=>{
+  const target=$(id);if(!target)return;
+  target.replaceChildren();
+  // Copy the exact roof geometry used by the main simulator, renaming clip ids.
+  for(const node of g.children){
+   const clone=node.cloneNode(true);
+   if(clone.hasAttribute("id"))clone.setAttribute("id",id+"-"+clone.getAttribute("id"));
+   if(clone.hasAttribute("clip-path"))clone.setAttribute("clip-path",clone.getAttribute("clip-path").replace("url(#","url(#"+id+"-"));
+   target.append(clone);
+  }
+ });
  $("q-scene").dataset.stage=stage;
  photo.alt=names[kind][0]+(stage==="before"?" sin paneles solares":" con visualización del sistema solar propuesto");
 }
@@ -104,9 +115,19 @@ function updateComparison(){
  }
  out("st-guide",quoteStep<3?"Comienza con tu propiedad actual: toda la energía proviene de la red. Al elegir tu propuesta se desbloquea «Después».":stage==="before"?"Estás viendo la situación actual, sin modificar tu consumo. Alterna a «Después» para visualizar los paneles y el funcionamiento de tu propuesta.":"Así funcionaría tu propuesta en el escenario simulado. Mueve el reloj: observa los flujos de energía y compara el recibo.");
  drawRoof();
+ document.querySelectorAll("[data-preview-stage]").forEach(button=>{
+  const mode=button.dataset.previewStage;
+  button.disabled=mode==="after"&&!available;
+  button.setAttribute("aria-pressed",String(mode===stage));
+ });
+ const caption=stage==="before"?"ANTES · Sin paneles":(result&&result.count?("DESPUÉS · "+result.count+" módulos propuestos"):"DESPUÉS · Sin módulos");
+ ["q-impact-stage","q-mobile-stage"].forEach(id=>{if($(id))out(id,caption)});
+ ["q-impact-picture","q-mobile-picture"].forEach(id=>{if($(id))$(id).alt=names[kind][0]+(stage==="before"?" antes de instalar paneles":" con escenario solar ilustrativo");});
+ if($("q-impact-preview-note"))out("q-impact-preview-note",available?"Cambia entre antes y después sin perder el paso actual. Imagen ilustrativa.":"La vista de tu inmueble se mantiene mientras capturas tus datos.");
 }
 function chooseStage(s){if(s==="after"&&$("st-after").disabled)return;stage=s;updateComparison();update();}
 $("st-before").addEventListener("click",()=>chooseStage("before"));$("st-after").addEventListener("click",()=>chooseStage("after"));
+document.querySelectorAll("[data-preview-stage]").forEach(button=>button.addEventListener("click",()=>chooseStage(button.dataset.previewStage)));
 function displayFlow(daytime){
  const p=result&&SolarScenario.at(result.scenario,time),active=stage==="after",b=active&&result&&result.storage,inv=active&&result&&result.electrical;
  const load=p?p.load:0,pv=active&&p?p.pv:0,direct=active&&p?p.direct:0,grid=p?(active?p.grid:p.load):0,charge=b&&p?p.charge:0,discharge=b&&p?p.discharge:0,excess=active&&p?p.excess:0;

@@ -689,6 +689,29 @@ body.quote-view #cotizador .q-guided{grid-template-columns:minmax(0,1.34fr) minm
 #cotizador #q-mix-tip{font-size:11px;line-height:1.5;margin:10px 0 0;color:#c7dced}
 @media(max-width:850px){#cotizador .q-mobile-impact{display:block;background:#eef5fb;border-radius:12px;padding:12px;margin-top:16px}#cotizador .q-mobile-impact>span{font-size:9px;font-weight:800;letter-spacing:.08em;color:#2473B8}#cotizador .q-mobile-impact>div{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:7px}#cotizador .q-mobile-impact small{font-size:12px;color:#385470}#cotizador .q-mobile-impact strong{font:700 17px Montserrat,sans-serif;color:#0B1F3A;text-align:right;overflow-wrap:anywhere}#cotizador .q-mobile-impact p{font-size:11px;line-height:1.5;color:#385470;margin:7px 0 0}}
 @media(prefers-reduced-motion:reduce){#cotizador .q-mix-track i{transition:none}}
+</style><style>
+/* Persistent roof view: no scroll detour from the guided decision. */
+#cotizador .q-preview-picture{position:relative;overflow:hidden;border-radius:13px;aspect-ratio:16/9;background:#1c3c59}
+#cotizador .q-preview-picture img{display:block;width:100%;height:100%;object-fit:contain;margin:0}
+#cotizador .q-preview-picture svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#cotizador .q-impact .q-preview-picture{margin:12px 0 8px}
+#cotizador #q-impact-picture{margin:0;border-radius:0;height:100%;aspect-ratio:16/9}
+#cotizador .q-preview-badge{position:absolute;left:9px;bottom:9px;background:#0B1F3Aef;color:white;font:700 10px/1.3 Poppins,sans-serif;padding:6px 8px;border-radius:6px;max-width:calc(100% - 18px)}
+#cotizador .q-preview-switch{display:flex;gap:4px;padding:4px;background:#e6eef5;border-radius:10px}
+#cotizador .q-preview-switch button{flex:1;min-width:0;border:0;background:transparent;color:#0B1F3A;font:600 11px/1.2 Poppins,sans-serif;border-radius:7px;padding:9px 7px;cursor:pointer}
+#cotizador .q-preview-switch button[aria-pressed=true]{background:#F5A623;color:#0B1F3A}
+#cotizador .q-preview-switch button:disabled{opacity:.42;cursor:not-allowed}
+#cotizador .q-impact .q-preview-note{font-size:11px;color:#d5e6f6;margin:7px 0 11px;line-height:1.45}
+#cotizador .q-mobile-preview{display:none}
+@media(min-width:851px){body.quote-view #cotizador .q-impact{position:sticky;top:100px;align-self:start;max-height:calc(100dvh - 114px);overflow:auto;scrollbar-width:thin;scrollbar-color:#51728b transparent}
+}
+@media(max-width:850px){body.quote-view #cotizador .q-mobile-preview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:10px;position:sticky;top:84px;z-index:6;padding:8px;background:#F4F7FA;box-shadow:0 5px 12px #0b1f3a12;border:1px solid #dbe6ef;border-radius:12px;margin:10px 0}
+#cotizador .q-mobile-preview .q-preview-picture{width:100%;max-width:175px}
+#cotizador .q-mobile-preview-info strong{font:700 11px/1.35 Montserrat,sans-serif;display:block;color:#0B1F3A;overflow-wrap:anywhere}
+#cotizador .q-mobile-preview-info small{color:#587488;font:500 10px Poppins,sans-serif;display:block;margin:4px 0}
+#cotizador .q-mobile-preview .q-preview-switch button{padding:8px 5px;font-size:10px}
+#cotizador .q-impact .q-preview-picture,#cotizador .q-impact .q-preview-switch,#cotizador .q-impact .q-preview-note{display:none}}
+@media(max-width:350px){body.quote-view #cotizador .q-mobile-preview{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}}
 </style></head>
 <body>
 <header class="topbar">
@@ -746,7 +769,7 @@ body.quote-view #cotizador .q-guided{grid-template-columns:minmax(0,1.34fr) minm
     <h3 id="q-steptitle" class="q-steps-heading">¿Dónde instalarías los paneles?</h3>
     <p class="q-description" id="q-stepdesc">Selecciona un tipo de inmueble. El recorrido se adaptará a lo que necesitas.</p>
     <div class="q-guide-steps" id="q-guide-steps" aria-label="Etapas de cotización"><span data-stage-indicator="1">01 Inmueble</span><span data-stage-indicator="2">02 Consumo</span><span data-stage-indicator="3">03 Sistema</span><span data-stage-indicator="4">04 Propuesta</span></div>
-    <div class="q-substeps" id="q-substeps" hidden></div>
+    <div class="q-substeps" id="q-substeps" hidden></div><div class="q-mobile-preview" id="q-mobile-preview"><div class="q-preview-picture"><img id="q-mobile-picture" src="./antes-casa.webp" width="1280" height="720" alt="Escena ilustrativa del inmueble actual"><svg id="q-mobile-overlay" viewBox="0 0 1280 720" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg></div><div class="q-mobile-preview-info"><strong id="q-mobile-stage">ANTES · Sin paneles</strong><small>Tu inmueble</small><div class="q-preview-switch" role="group" aria-label="Comparar vista del inmueble"><button type="button" data-preview-stage="before" aria-pressed="true">Antes</button><button type="button" data-preview-stage="after" aria-pressed="false" disabled>Después</button></div></div></div>
     <p class="q-context" id="q-context"></p>
     <div class="q-view" data-qstep="1">
      <div class="q-choice-grid" role="group" aria-label="Tipo de proyecto">
@@ -943,7 +966,7 @@ body.quote-view #cotizador .q-guided{grid-template-columns:minmax(0,1.34fr) minm
     <div id="q-mobile-impact" class="q-mobile-impact"><span>IMPACTO DE ESTA ELECCIÓN</span><div><small id="q-mobile-label">—</small><strong id="q-mobile-value">—</strong></div><p id="q-mobile-tip"></p></div>
     <div class="q-controls"><button type="button" class="btn" id="q-back" style="background:#E9F2FA;color:#0B1F3A">Anterior</button><button type="button" class="btn gold" id="q-next">Siguiente paso</button></div>
    </div>
-   <aside class="q-impact" aria-labelledby="q-impact-title"><span class="q-impact-kicker">LO QUE ESTÁ CAMBIANDO</span><h3 id="q-impact-title">Tu espacio, tu energía</h3><p id="q-impact-desc">Elige un inmueble para empezar.</p><img id="q-impact-picture" src="./antes-casa.webp" alt="Escena ilustrativa del inmueble actual" width="1280" height="720"><div class="q-impact-metrics"><div><small id="q-impact-label1">Tu elección</small><strong id="q-impact-value1">Hogar</strong></div><div><small id="q-impact-label2">Lo siguiente</small><strong id="q-impact-value2">Consumo</strong></div></div><div class="q-impact-helio"><img src="./helio-mascot.svg" alt=""><div><strong>Helio te acompaña</strong><p id="q-impact-tip">Cada elección cambia la propuesta.</p></div></div><button class="q-impact-button" id="q-explore" type="button">Explorar el simulador de 24 horas ↓</button><p class="q-impact-disclaimer" id="q-impact-warning">Estimaciones educativas, no cotización definitiva.</p></aside>
+   <aside class="q-impact" aria-labelledby="q-impact-title"><span class="q-impact-kicker">LO QUE ESTÁ CAMBIANDO</span><h3 id="q-impact-title">Tu espacio, tu energía</h3><p id="q-impact-desc">Elige un inmueble para empezar.</p><div class="q-preview-picture"><img id="q-impact-picture" src="./antes-casa.webp" alt="Escena ilustrativa del inmueble actual" width="1280" height="720"><svg id="q-impact-overlay" viewBox="0 0 1280 720" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg><span class="q-preview-badge" id="q-impact-stage">ANTES · Sin paneles</span></div><div class="q-preview-switch" role="group" aria-label="Comparar vista del inmueble"><button type="button" data-preview-stage="before" aria-pressed="true">Antes</button><button type="button" data-preview-stage="after" aria-pressed="false" disabled>Después</button></div><p class="q-preview-note" id="q-impact-preview-note">La imagen sigue contigo mientras completas la cotización.</p><div class="q-impact-metrics"><div><small id="q-impact-label1">Tu elección</small><strong id="q-impact-value1">Hogar</strong></div><div><small id="q-impact-label2">Lo siguiente</small><strong id="q-impact-value2">Consumo</strong></div></div><div class="q-impact-helio"><img src="./helio-mascot.svg" alt=""><div><strong>Helio te acompaña</strong><p id="q-impact-tip">Cada elección cambia la propuesta.</p></div></div><button class="q-impact-button" id="q-explore" type="button">Explorar el simulador de 24 horas ↓</button><p class="q-impact-disclaimer" id="q-impact-warning">Estimaciones educativas, no cotización definitiva.</p></aside>
    <div class="q-side">
     <details class="q-guided-scene" id="q-guided-scene"><summary><span><strong>Simulador visual · antes y después</strong><small>Abre la escena, mueve el reloj y explora el impacto de tus elecciones.</small></span></summary><div class="q-scene-card">
       <div class="solar-scene-head"><div><span class="solar-kicker">Experiencia interactiva · 24 horas</span><h3>El sol cambia. Tu energía también.</h3><p>Compara tu inmueble actual con la propuesta solar personalizada. Recorre las 24 horas y observa cómo cambia el origen de tu electricidad.</p></div><div class="solar-head-actions"><button type="button" id="solar-helio">Consejos de Helio</button><button type="button" class="solar-jump" id="solar-toquote">Ajustar mi cotización ↓</button></div></div>
@@ -1201,7 +1224,7 @@ body.quote-view #cotizador .q-guided{grid-template-columns:minmax(0,1.34fr) minm
 <script src="./solar-lab.js"></script>
 
 <script src="./solar-scenario.js"></script>
-<script src="./solar-cycle-v2.js"></script>
+<script src="./solar-cycle-v2.js?v=continuidad-1"></script>
 <script>
 (function(){
 "use strict";
@@ -1624,7 +1647,7 @@ if("IntersectionObserver" in window){
   label("q-store-impact",b?"Hasta "+fmt(b.autonomy,1)+" h teóricas si está llena. La energía real disponible cambia durante el día.":"");
   qs("q-store-fill").style.height=b?(100*b.delivery/b.nominal)+"%":"0%";
   var loc={casa:["Hogar","antes-casa.webp"],negocio:["Negocio","antes-negocio.webp"],aula:["Escuela","antes-escuela.webp"]}[state.kind];
-  var picture=qs("q-impact-picture");if(picture.getAttribute("src")!=="./"+loc[1])picture.src="./"+loc[1];picture.alt="Escena ilustrativa de "+loc[0].toLowerCase()+" antes de instalar paneles";
+  ["q-impact-picture","q-mobile-picture"].forEach(function(id){var picture=qs(id);if(picture.getAttribute("src")!=="./"+loc[1])picture.src="./"+loc[1];});
   var content;
   if(step===1)content=["Tu espacio, tu energía","El tipo de inmueble cambia los ejemplos de consumo y el recorrido visual.","Inmueble elegido",loc[0],"Siguiente paso","Consumo","Esta imagen representa el entorno de tu proyecto. Después podrás comparar el antes y el después."];
   else if(step===2)content=["¿Cuánta energía necesitas?","Tu consumo determina la escala de la propuesta.","Consumo del mes",r?fmt(r.kwh,2)+" kWh":"—","Gasto previo estimado",r?money(r.before):"—","Si tienes un recibo bimestral, convierte su consumo a un promedio mensual antes de capturarlo."];
