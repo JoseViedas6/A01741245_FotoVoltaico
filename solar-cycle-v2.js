@@ -297,6 +297,109 @@ function route(){
  requestAnimationFrame(()=>{let dest=document.getElementById(hash.slice(1));if(dest&&location.hash)dest.scrollIntoView({behavior:"instant",block:"start"});});
 }
 window.addEventListener("hashchange",route);
+// A narrated-in-text, data-driven cinematic tour of the exact quotation.
+// Reuses the one scene rather than duplicating images, SVG IDs or the energy model.
+const cinemaChapters=[
+ {start:0,end:6,from:10.5,to:11.5,stage:"before",name:"Antes",zoom:1,origin:"50% 50%"},
+ {start:6,end:13,from:6,to:9,stage:"after",name:"Amanecer",zoom:1.04,origin:"50% 28%"},
+ {start:13,end:22,from:9,to:13.5,stage:"after",name:"Generación",zoom:1.07,origin:"50% 32%"},
+ {start:22,end:30,from:13.5,to:18,stage:"after",name:"Excedentes",zoom:1.035,origin:"65% 66%"},
+ {start:30,end:39,from:18,to:23.75,stage:"after",name:"Noche",zoom:1.015,origin:"50% 63%"},
+ {start:39,end:45,from:12,to:12,stage:"after",name:"Tu ahorro",zoom:1,origin:"50% 50%"}
+];
+const cinemaTotal=45,reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const cine=document.createElement("dialog");cine.id="solar-cinema-player";cine.className="cine-player";cine.setAttribute("aria-labelledby","cine-title");cine.dataset.playing="false";
+cine.innerHTML=`<div class="cine-head"><div><span class="cine-eyebrow">A01741245 · EXPERIENCIA SOLAR</span><h3 id="cine-title">Tu energía, de principio a fin</h3><p class="cine-close-hint">Recorrido interactivo de 45 segundos · sin audio</p></div><button type="button" class="cine-close" id="cine-close" aria-label="Cerrar recorrido">✕ Cerrar</button></div>
+<div class="cine-inner"><div id="cine-screen" class="cine-screen"><div class="cine-flash" aria-hidden="true"></div></div>
+<div class="cine-caption"><p class="cine-chapter" id="cine-chapter">01 / 06 · Antes</p><h4 id="cine-heading">Tu inmueble hoy</h4><p id="cine-story"></p><div class="cine-stat"><strong id="cine-value">—</strong><small id="cine-detail"></small></div><dl class="cine-mix"><div><dt>☀ Solar directa</dt><dd class="cine-sun" id="cine-pv">—</dd></div><div><dt>▰ Batería al consumo</dt><dd class="cine-bat" id="cine-battery">—</dd></div><div><dt>▦ Red</dt><dd class="cine-grid" id="cine-grid">—</dd></div></dl></div></div>
+<div class="cine-footer"><label class="cine-close-hint" for="cine-progress">Progreso del recorrido</label><input class="cine-timeline" type="range" id="cine-progress" min="0" max="45" step=".1" value="0"><div class="cine-control"><button type="button" class="cine-play" id="cine-play">▶ Reproducir</button><button type="button" id="cine-restart" aria-label="Volver al inicio del recorrido">↺ Reiniciar</button><span class="cine-time" id="cine-elapsed">0:00 / 0:45</span></div><div class="cine-steps" id="cine-steps" role="group" aria-label="Ir a un capítulo"></div><p class="cine-disclaimer">Día simulado con el consumo, el módulo, el inversor y el almacenamiento elegidos. El ahorro mensual es estimado. Imágenes ilustrativas; las líneas no representan cableado ni una instalación aprobada.</p></div>`;
+$("cotizador").append(cine);
+const cineScreen=$("cine-screen"),cineProgress=$("cine-progress"),cinePlay=$("cine-play"),cineSteps=$("cine-steps");
+let cineButtons=[],cineElapsed=0,cineChapter=-1,cineRAF=0,cineLast=0,cineDrawn=-100,cineSaved=null,cineTrigger=null;
+const cineFmt=t=>"0:"+String(Math.min(45,Math.floor(t))).padStart(2,"0");
+const cineKW=v=>num(Math.max(0,v),2)+" kW";
+function addCinemaButton(where){
+ const anchor=$(where);if(!anchor)return;
+ const button=document.createElement("button");button.type="button";button.className="cine-launch";button.hidden=true;
+ button.innerHTML='<span><strong>Ver mi propuesta en acción</strong><small>Recorrido animado · 45 s · antes y después</small></span><span class="cine-launch-icon" aria-hidden="true">▶</span>';
+ button.addEventListener("click",()=>openCinema(button));anchor.insertAdjacentElement("afterend",button);cineButtons.push(button);
+}
+["q-explore","cs-impact-explore","st-guide"].forEach(addCinemaButton);
+cinemaChapters.forEach((ch,i)=>{const b=document.createElement("button");b.type="button";b.textContent=(i+1)+". "+ch.name;b.addEventListener("click",()=>{pauseCinema();renderCinema(ch.start,true)});cineSteps.append(b)});
+function cinemaAvailable(){return quoteStep>=3&&!!result&&result.count>0&&!!result.scenario}
+function updateCinemaButtons(){cineButtons.forEach(b=>b.hidden=!cinemaAvailable())}
+function pauseCinema(){
+ if(cineRAF)cancelAnimationFrame(cineRAF);cineRAF=0;cineLast=0;cine.dataset.playing="false";
+ cinePlay.textContent=cineElapsed>=cinemaTotal?"▶ Repetir":"▶ Reproducir";cinePlay.setAttribute("aria-pressed","false");
+}
+function renderCinema(t,force=false){
+ if(!cineSaved||!result)return;
+ cineElapsed=clamp(t,0,cinemaTotal);
+ const i=cinemaChapters.findIndex((c,j)=>cineElapsed<c.end||j===cinemaChapters.length-1),ch=cinemaChapters[i],portion=clamp((cineElapsed-ch.start)/(ch.end-ch.start),0,1);
+ const changed=i!==cineChapter;
+ if(changed){
+  cineChapter=i;out("cine-chapter",String(i+1).padStart(2,"0")+" / 06 · "+ch.name.toUpperCase());
+  [...cineSteps.children].forEach((b,j)=>j===i?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current"));
+  cineScreen.style.setProperty("--cine-zoom",ch.zoom);cineScreen.style.setProperty("--cine-origin",ch.origin);
+  cineScreen.classList.remove("cine-cut");if(!reduced.matches){void cineScreen.offsetWidth;cineScreen.classList.add("cine-cut")}
+  if(stage!==ch.stage)chooseStage(ch.stage);
+ }
+ // Always use the exact same hourly model as the manual simulator.
+ goto(ch.from+(ch.to-ch.from)*portion);
+ const p=SolarScenario.at(result.scenario,time),r=result,b=stage==="after"&&r.storage,after=stage==="after";
+ const direct=after?p.direct:0,discharge=b?p.discharge:0,grid=after?p.grid:p.load;
+ out("cine-pv",cineKW(direct));out("cine-battery",cineKW(discharge));out("cine-grid",cineKW(grid));
+ let title="",story="",value="",detail="";
+ if(i===0){title="Antes: compras toda tu energía";story="Tu inmueble funciona con la red eléctrica. Aunque salga el sol, sin paneles no lo conviertes en electricidad.";value=cash(r.before);detail="Gasto energético mensual de referencia";}
+ else if(i===1){title="El sol comienza a trabajar";story="Los "+r.count+" módulos propuestos convierten la luz en electricidad continua. El inversor la transforma en corriente alterna para tus equipos.";value=num(r.power,3)+" kWp";detail="Potencia nominal de los módulos propuestos";}
+ else if(i===2){title="Aprovecha las horas de mayor sol";story=direct>.001?"Tus paneles cubren parte o toda la demanda. "+(grid>.001?"La red complementa lo que falta.":"En este intervalo no compras energía para el consumo."):"La potencia solar disponible depende del perfil de consumo y los parámetros que elegiste.";value=cineKW(p.pv);detail="Potencia solar equivalente en CA a esta hora";}
+ else if(i===3){title=b?"Guarda la energía para después":"Usa el sol mientras está disponible";
+  if(b){story=p.charge>.001?"El excedente solar disponible recarga la batería de forma virtual. Así puedes aprovecharlo más tarde.":p.discharge>.001?"Cuando disminuye el sol, la batería aporta parte de la energía que necesitas.":"La batería permanece en espera si no hay excedente disponible o ya está cargada.";value=num(p.soc*SolarScenario.eta,2)+" kWh";detail="Energía útil entregable almacenada en este momento";}
+  else{story="Sin batería, el excedente no se guarda. La cotización no asigna valor a ese excedente; al disminuir el sol, la red complementa.";value=cineKW(p.excess);detail="Excedente de potencia en el modelo";}}
+ else if(i===4){title="La noche también cuenta";story=discharge>.001?"Los paneles ya no generan electricidad. La batería entrega energía almacenada"+(grid>.001?" y la red cubre la diferencia.":"."):b?"Ya no hay generación solar. Si el almacenamiento no puede cubrir el consumo, la red lo abastece.":"Sin luz solar ni batería, la electricidad que necesitas proviene de la red.";value=cineKW(grid);detail="Potencia que se compra a la red en este intervalo";}
+ else{title="El impacto de tu propuesta";story="Con tus parámetros pasarías de "+cash(r.before)+" a "+cash(r.after)+" al mes en el modelo. El consumo del inmueble no cambia: cambia de dónde proviene la energía.";value=cash(r.savings);detail="Ahorro mensual estimado · "+num(r.covered/r.kwh*100,1)+"% menos energía comprada a la red";}
+ if(outText("cine-heading")!==title)out("cine-heading",title);if(outText("cine-story")!==story)out("cine-story",story);
+ out("cine-value",value);out("cine-detail",detail);
+ cineProgress.value=String(cineElapsed);cineProgress.setAttribute("aria-valuetext",cineFmt(cineElapsed)+" de 45 segundos · "+ch.name);out("cine-elapsed",cineFmt(cineElapsed)+" / 0:45");
+}
+function outText(id){return $(id).textContent}
+function cinemaTick(now){
+ if(!cine.open||!cineSaved||cine.dataset.playing!=="true"){pauseCinema();return}
+ if(!cineLast)cineLast=now;
+ cineElapsed=Math.min(cinemaTotal,cineElapsed+Math.min(.25,(now-cineLast)/1000));cineLast=now;
+ if(now-cineDrawn>=90||cineElapsed>=cinemaTotal){cineDrawn=now;renderCinema(cineElapsed)}
+ if(cineElapsed>=cinemaTotal){pauseCinema();return}cineRAF=requestAnimationFrame(cinemaTick);
+}
+function playCinema(){
+ if(cineElapsed>=cinemaTotal)renderCinema(0,true);cine.dataset.playing="true";cinePlay.textContent="Ⅱ Pausar";cinePlay.setAttribute("aria-pressed","true");cineLast=0;cineRAF=requestAnimationFrame(cinemaTick);
+}
+function openCinema(trigger){
+ if(!cinemaAvailable()||cine.open)return;
+ if(typeof cine.showModal!=="function"){ $("q-explore").click(); if(!mapEnabled)setMapVisible(true);seek(0);togglePlay();return }
+ stop();cineSaved={stage,time,enabled:mapEnabled,parent:picture.parentNode,next:picture.nextSibling};cineTrigger=trigger;cineElapsed=0;cineChapter=-1;cineDrawn=-100;
+ // The same DOM nodes remain connected to the existing clock, quote and SVG.
+ cineScreen.prepend(picture);setMapVisible(true);cine.showModal();renderCinema(0,true);$("cine-close").focus({preventScroll:true});
+ if(!reduced.matches)playCinema();else pauseCinema();
+}
+function finishCinema(){
+ if(!cineSaved)return;
+ pauseCinema();const old=cineSaved;cineSaved=null;
+ old.parent.insertBefore(picture,old.next);setMapVisible(old.enabled);
+ chooseStage(old.stage);seek(old.time);
+ if(cineTrigger&&cineTrigger.isConnected&&!cineTrigger.hidden)cineTrigger.focus({preventScroll:true});cineTrigger=null;
+}
+$("cine-close").addEventListener("click",()=>cine.close());
+cine.addEventListener("close",finishCinema);
+cine.addEventListener("cancel",()=>pauseCinema());
+cinePlay.addEventListener("click",()=>cine.dataset.playing==="true"?pauseCinema():playCinema());
+$("cine-restart").addEventListener("click",()=>{pauseCinema();renderCinema(0,true);if(!reduced.matches)playCinema()});
+cineProgress.addEventListener("input",()=>{pauseCinema();renderCinema(Number(cineProgress.value),true)});
+window.addEventListener("solar:quote",()=>{updateCinemaButtons();if(cine.open&&!cinemaAvailable())cine.close()});
+window.addEventListener("hashchange",()=>{if(cine.open&&location.hash!=="#cotizador")cine.close()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&cine.open)pauseCinema()});
+reduced.addEventListener("change",()=>{if(reduced.matches&&cine.open)pauseCinema()});
+updateCinemaButtons();
+
 route();
 const doe="https://www.energy.gov/cmei/systems/";
 const facts=[
