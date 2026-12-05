@@ -29,10 +29,22 @@ function graph(){
 }
 function phase(t){return t<5.25||t>=19.25?"Noche":t<7.5?"Amanecer":t<11?"Mañana":t<14?"Mediodía":t<17?"Tarde":"Atardecer";}
 function num(n,d=1){return Number(n).toLocaleString("es-MX",{maximumFractionDigits:d});}
+// Coordinates are illustrative image-plane zones, inset from roof edges and objects.
 const roof={
- casa:[{q:[[550,188],[965,202],[907,258],[466,239]],cols:5,rows:2}],
- negocio:[{q:[[475,201],[1174,217],[1095,277],[361,247]],cols:8,rows:3}],
- aula:[{q:[[62,249],[780,198],[846,222],[123,295]],cols:12,rows:2},{q:[[1000,207],[1240,204],[1260,228],[1013,232]],cols:5,rows:2}]
+ casa:[
+  {q:[[515,199],[998,214],[933,254],[470,233]],cols:5,rows:1},
+  {q:[[565,176],[778,182],[778,209],[515,202]],cols:3,rows:1}
+ ],
+ negocio:[
+  {q:[[443,203],[1053,220],[1009,272],[371,240]],cols:7,rows:1},
+  {q:[[602,180],[783,184],[782,207],[490,205]],cols:3,rows:1},
+  {q:[[906,193],[1044,197],[1044,217],[900,213]],cols:2,rows:1}
+ ],
+ aula:[
+  {q:[[92,255],[720,219],[700,240],[126,279]],cols:9,rows:1},
+  {q:[[80,231],[735,195],[720,219],[92,255]],cols:9,rows:1},
+  {q:[[1011,201],[1203,205],[1216,220],[1005,215]],cols:3,rows:1}
+ ]
 };
 let stage="before",quoteStep=1,lastStep=1,drawKey="";
 const svgns="http://www.w3.org/2000/svg";
@@ -44,24 +56,37 @@ function point(q,u,v){return [(q[0][0]*(1-u)+q[1][0]*u)*(1-v)+(q[3][0]*(1-u)+q[2
 function drawRoof(){
  const key=kind+"/"+stage+"/"+(result?result.count:0);
  if(key===drawKey)return;drawKey=key;
- const g=$("st-panel-group");g.replaceChildren();let count=stage==="after"&&result?result.count:0,drawn=0;
- (roof[kind]||roof.casa).forEach(region=>{
+ const g=$("st-panel-group");g.replaceChildren();const count=stage==="after"&&result?result.count:0;let drawn=0;
+ (roof[kind]||roof.casa).forEach((region,ri)=>{
+  if(drawn>=count)return;
   const {q,cols,rows}=region;
+  const clip=svgElement("clipPath",{id:"st-roof-clip-"+ri});
+  clip.append(svgElement("polygon",{points:q.map(a=>a.join(",")).join(" ")}));
+  g.append(clip);
+  const group=svgElement("g",{"clip-path":"url(#st-roof-clip-"+ri+")"});
+  g.append(group);
+  // Place the photorealistic transparent image (module, frame and supports)
+  // inside a conservative roof cell, matching its projected depth and orientation.
   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-   if(drawn>=count)continue;drawn++;
-   const u=(i+.04)/cols,v=(j+.07)/rows,w=.92/cols,h=.86/rows;
-   const p=[point(q,u,v),point(q,u+w,v),point(q,u+w,v+h),point(q,u,v+h)];
-   const pts=p.map(a=>a.join(",")).join(" ");
-   g.append(svgElement("polygon",{points:p.map(a=>[a[0]+2,a[1]+4].join(",")).join(" "),fill:"#101e2e","fill-opacity":".4"}));
-   g.append(svgElement("polygon",{points:pts,fill:"url(#st-panel-fill)",stroke:"#b3d0e3","stroke-width":".9"}));
-   for(let k=1;k<6;k++){const a=point(q,u+w*k/6,v),b=point(q,u+w*k/6,v+h);g.append(svgElement("path",{d:"M"+a.join(" ")+" L"+b.join(" "),stroke:"#9cc0e4","stroke-opacity":".44","stroke-width":".5"}));}
-   for(let k=1;k<4;k++){const a=point(q,u,v+h*k/4),b=point(q,u+w,v+h*k/4);g.append(svgElement("path",{d:"M"+a.join(" ")+" L"+b.join(" "),stroke:"#a3c4e6","stroke-opacity":".42","stroke-width":".5"}));}
+   if(drawn>=count)continue;
+   const u=(i+.5)/cols,v=(j+.5)/rows,center=point(q,u,v);
+   const left=point(q,i/cols,v),right=point(q,(i+1)/cols,v);
+   const top=point(q,u,j/rows),bottom=point(q,u,(j+1)/rows);
+   const wcell=Math.hypot(right[0]-left[0],right[1]-left[1]);
+   const angle=Math.atan2(right[1]-left[1],right[0]-left[0]);
+   const depth=Math.abs((bottom[1]-top[1])*Math.cos(angle)-(bottom[0]-top[0])*Math.sin(angle));
+   const ratio=2.8125;
+   const w=Math.min(wcell*.94,depth*.86*ratio),h=w/ratio;
+   const tile=svgElement("g",{transform:"translate("+center.join(" ")+") rotate("+(angle*180/Math.PI-3)+")"});
+   tile.append(svgElement("ellipse",{cx:"0",cy:(h*.31).toFixed(2),rx:(w*.42).toFixed(2),ry:(h*.17).toFixed(2),fill:"#142536","fill-opacity":".28"}));
+   tile.append(svgElement("image",{href:"./modulo-fotovoltaico-real.webp",x:(-w/2).toFixed(2),y:(-h/2).toFixed(2),width:w.toFixed(2),height:h.toFixed(2),preserveAspectRatio:"xMidYMid meet"}));
+   group.append(tile);drawn++;
   }
  });
  $("st-scene-badge").dataset.after=String(stage==="after");
  out("st-scene-text",stage==="before"?"ANTES · Sin paneles":count+" módulos en propuesta"+(drawn<count?" · "+drawn+" visibles":""));
  $("q-scene").dataset.stage=stage;
- photo.alt=names[kind][0]+(stage==="before"?" sin paneles solares":" con representación de "+count+" módulos solares");
+ photo.alt=names[kind][0]+(stage==="before"?" sin paneles solares":" con visualización del sistema solar propuesto");
 }
 function updateComparison(){
  const available=quoteStep>=3&&!!result; $("cotizador").dataset.proposalAvailable=String(available);
@@ -86,7 +111,7 @@ function displayFlow(daytime){
  const p=result&&SolarScenario.at(result.scenario,time),active=stage==="after",b=active&&result&&result.storage,inv=active&&result&&result.electrical;
  const load=p?p.load:0,pv=active&&p?p.pv:0,direct=active&&p?p.direct:0,grid=p?(active?p.grid:p.load):0,charge=b&&p?p.charge:0,discharge=b&&p?p.discharge:0,excess=active&&p?p.excess:0;
  const kw=v=>num(Math.max(0,v),2)+" kW",kwh=v=>num(Math.max(0,v),2)+" kWh";
- $("st-panel-overlay").style.filter="brightness("+(.46+.54*daytime).toFixed(3)+") saturate("+(.65+.35*daytime).toFixed(3)+")";
+ $("st-panel-overlay").style.filter="brightness("+(.64+.36*daytime).toFixed(3)+") saturate("+(.78+.22*daytime).toFixed(3)+")";
  out("st-flow-mode",stage==="before"?"Antes · red":b?"Después · almacenamiento virtual":inv&&inv.failures?"Después · inversor no validado":"Después · solar + red");
  out("st-live-pv",p?kw(pv):"—");out("st-live-panels",active&&result?result.count+" · "+result.m.w+" W c/u":"Sin módulos");
  out("st-live-inv",inv?inv.inv.name.replace("Growatt ",""):"Sin inversor");
