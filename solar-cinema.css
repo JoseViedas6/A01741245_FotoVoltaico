@@ -54,3 +54,9 @@
 @media(max-width:770px){#cotizador .cine-player{width:calc(100% - 16px);max-height:calc(100dvh - 16px);border-radius:15px}#cotizador .cine-head{padding:12px}#cotizador .cine-inner{grid-template-columns:1fr}#cotizador .cine-caption{padding:14px;min-height:193px}#cotizador .cine-caption h4{font-size:22px}#cotizador .cine-caption p{font-size:12px;margin-bottom:8px}#cotizador .cine-stat{padding-top:8px}#cotizador .cine-footer{padding:10px 12px}#cotizador .cine-steps{grid-template-columns:repeat(3,minmax(0,1fr))}#cotizador .cine-screen .solar-picture-label{bottom:5px;left:5px;right:5px}#cotizador .cine-screen .solar-picture-label span{font-size:8px;padding:4px}#cotizador .cine-screen .solar-photo-time{top:5px;right:5px}#cotizador .cine-screen .st-scene-badge{top:5px;left:5px;max-width:60%}#cotizador .cine-mix dd{font-size:12px}}
 @media(prefers-reduced-motion:reduce){#cotizador .cine-screen .solar-picture{transition:none;transform:none}#cotizador .cine-screen.cine-cut .cine-flash{animation:none}#cotizador .cine-player .map-line{animation:none!important}}
 @media print{#cotizador .cine-launch,#cotizador .cine-player{display:none!important}}
+
+/* Keep captions inside the crop during gentle camera moves. */
+#cotizador .cine-screen .solar-picture-label{bottom:28px;left:28px;right:28px}
+#cotizador .cine-screen .st-scene-badge{top:24px;left:28px}
+#cotizador .cine-screen .solar-photo-time{top:24px;right:28px}
+@media(max-width:770px){#cotizador .cine-screen .solar-picture-label{bottom:15px;left:15px;right:15px}#cotizador .cine-screen .st-scene-badge{top:13px;left:15px}#cotizador .cine-screen .solar-photo-time{top:13px;right:15px}}
