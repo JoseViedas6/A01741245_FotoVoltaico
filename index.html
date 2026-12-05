@@ -642,7 +642,13 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
  .q-report .q-print-page-footer strong{color:#0B1F3A;font-family:Montserrat,Arial,sans-serif}
  .q-report .q-print-page-footer span:last-child{white-space:nowrap}
  .q-report .q-print-inventory-page table td,.q-report .q-print-inventory-page table th{font-size:9pt;padding:1.65mm 2mm;line-height:1.35}
- .q-report .q-print-validation-page table td{font-size:9pt;padding:1.25mm 2mm;line-height:1.35}
+ /* El ancho se define también en la cabecera: el algoritmo fixed usa la primera fila. */
+ .q-report .q-print-validation-page .q-print-verification-table col:first-child{width:32%}
+ .q-report .q-print-validation-page .q-print-verification-table col:last-child{width:68%}
+ .q-report .q-print-validation-page .q-print-verification-table th:first-child{width:32%}
+ .q-report .q-print-validation-page .q-print-verification-table th:last-child{width:68%}
+ .q-report .q-print-validation-page .q-print-verification-table td{font-size:9pt;padding:1.05mm 2mm;line-height:1.3}
+ .q-report .q-print-validation-page .q-print-validation-limit{font-size:9pt;line-height:1.35;margin:2.5mm 0 0;break-inside:avoid}
  .q-report .q-print-budget-page .q-print-chart{margin:2.5mm 0;padding-top:1.5mm}
  .q-report .q-print-budget-page .q-print-fine{margin-top:2mm}
  .q-report .q-print-spec-page table td{padding:1.15mm 2mm;line-height:1.35}
@@ -671,6 +677,14 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
    #q-print-report .q-print-budget-page .q-print-svg{max-height:45mm}
    #q-print-report .q-print-budget-page .q-print-fine{break-inside:avoid}
    #q-print-report .q-print-solution-page .q-print-svg{max-height:40mm}
+   /* El anexo híbrido tiene hasta doce filas; reserva espacio para el cierre y pie. */
+   #q-print-report .q-print-validation-page .q-print-mast{margin-bottom:3mm}
+   #q-print-report .q-print-validation-page h2{margin:2.5mm 0 2mm}
+   #q-print-report .q-print-validation-page .q-print-verification-table{margin:2mm 0}
+   #q-print-report .q-print-validation-page .q-print-verification-table th{padding:1.4mm 2mm}
+   #q-print-report .q-print-validation-page .q-print-verification-table td{padding:.85mm 2mm;line-height:1.28}
+   #q-print-report .q-print-validation-page .q-print-validation-limit{margin:2mm 0 0}
+
    #q-print-report .q-print-detail h2,#q-print-report .q-print-detail h3{break-after:avoid}
  }
  @media screen and (max-width:620px){
@@ -1623,8 +1637,8 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
   <div class="q-print-mast"><strong>A01741245 · SOLUCIONES FOTOVOLTAICAS</strong><span>ANEXO B / VERIFICACIÓN</span></div>
   <h2 id="q-print-validation-title">Revisión documental y control de calidad</h2>
   <p id="q-print-validation-note"></p>
-  <table><thead><tr><th>Aspecto evaluado</th><th>Evidencia y alcance</th></tr></thead><tbody id="q-print-validation-data"></tbody></table>
-  <p>La validación del inmueble, las condiciones de la red, las variaciones de temperatura, las protecciones y la compatibilidad eléctrica real corresponde a personal calificado.</p>
+  <table class="q-print-verification-table"><colgroup><col><col></colgroup><thead><tr><th scope="col">Aspecto evaluado</th><th scope="col">Evidencia y alcance</th></tr></thead><tbody id="q-print-validation-data"></tbody></table>
+  <p class="q-print-validation-limit">La validación del inmueble, las condiciones de la red, las variaciones de temperatura, las protecciones y la compatibilidad eléctrica real corresponde a personal calificado.</p>
  </section>
  <section class="q-print-page q-print-detail q-print-sources-page" aria-labelledby="q-print-sources-title">
   <div class="q-print-mast"><strong>A01741245 · SOLUCIONES FOTOVOLTAICAS</strong><span>ANEXO C / FUENTES Y ALCANCE</span></div>
@@ -2714,5 +2728,5 @@ setKind("casa");step(1);rotate();
 </script>
 
 </body>
-<!-- Revision de experiencia interactiva: reporte-carta-formal-10 -->
+<!-- Revision de experiencia interactiva: reporte-carta-formal-11 -->
 </html>
