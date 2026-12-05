@@ -128,10 +128,60 @@ function updateComparison(){
 function chooseStage(s){if(s==="after"&&$("st-after").disabled)return;stage=s;updateComparison();update();}
 $("st-before").addEventListener("click",()=>chooseStage("before"));$("st-after").addEventListener("click",()=>chooseStage("after"));
 document.querySelectorAll("[data-preview-stage]").forEach(button=>button.addEventListener("click",()=>chooseStage(button.dataset.previewStage)));
+// Educational energy overlay anchored to each architectural picture. These points
+// are image-plane illustration coordinates, never a cable route or installation layout.
+const siteMap={
+ casa:{solar:[700,142],convert:[940,378],use:[626,456],grid:[204,530],battery:[1080,563],equip:[890,472,112,76]},
+ negocio:{solar:[752,157],convert:[354,330],use:[745,425],grid:[1075,565],battery:[400,552],equip:[322,402,112,76]},
+ aula:{solar:[415,165],convert:[350,346],use:[792,353],grid:[1080,565],battery:[663,480],equip:[423,379,92,63]}
+};
+let mapEnabled=true;
+const mapToggle=$("st-map-toggle");
+function setMapVisible(on){
+ mapEnabled=on;$("st-site-map").toggleAttribute("hidden",!on);$("st-map-legend").hidden=!on;
+ mapToggle.setAttribute("aria-pressed",String(on));mapToggle.textContent=on?"Ocultar flujo sobre el inmueble":"Mostrar flujo sobre el inmueble";
+}
+mapToggle.addEventListener("click",()=>setMapVisible(!mapEnabled));
+function mapTag(key,at,visible,value,active){
+ const tag=$("map-"+key);tag.setAttribute("transform","translate("+at.join(" ")+")");
+ tag.toggleAttribute("hidden",!visible);tag.dataset.active=String(active);out("map-"+key+"-value",value);
+}
+function mapLine(id,coords,power){
+ const el=$(id);el.setAttribute("d","M"+coords.map(v=>v.join(" ")).join(" L"));
+ el.dataset.active=String(power>.0001);
+}
+function updateSiteMap({p,active,b,inv,pv,direct,grid,load,charge,discharge,daytime,kw}){
+ const z=siteMap[kind]||siteMap.casa,hasSolar=!!(active&&result&&result.count),hasInv=!!(hasSolar&&inv),hasBattery=!!(hasSolar&&b);
+ const equipment=$("map-equipment"),image=$("map-device-image"),clip=$("map-equip-cliprect"),[x,y,w,h]=z.equip;
+ equipment.toggleAttribute("hidden",!hasInv);
+ image.setAttribute("x",x);image.setAttribute("y",y);image.setAttribute("width",w);image.setAttribute("height",h);
+ clip.setAttribute("x",x);clip.setAttribute("y",y);clip.setAttribute("width",hasBattery?w:w*.49);clip.setAttribute("height",h);
+ equipment.style.filter="brightness("+(.58+.42*daytime).toFixed(2)+") drop-shadow(2px 3px 4px #12213799)";
+ mapTag("pv",z.solar,hasSolar,kw(pv)+" CA eq.",pv>.0001);
+ mapTag("converter",z.convert,hasInv,hasBattery?"Con almacenamiento":"Solar a CA",pv+discharge>.0001);
+ mapTag("use",z.use,true,p?kw(load):"—",load>.0001);
+ mapTag("grid",z.grid,true,p?kw(grid):"—",grid>.0001);
+ mapTag("batt",z.battery,hasBattery,charge>.0001?"+"+kw(charge):discharge>.0001?"−"+kw(discharge):"En espera",charge+discharge>.0001);
+ // Routes show direction of energy transfer, not physical conductor placement.
+ mapLine("map-pv-route",[z.solar,z.convert],hasInv?pv:0);
+ mapLine("map-direct-route",[z.convert,z.use],hasInv?direct:0);
+ mapLine("map-grid-route",[z.grid,z.use],grid);
+ mapLine("map-charge-route",[z.convert,z.battery],hasBattery?charge:0);
+ mapLine("map-discharge-route",[z.battery,z.convert,z.use],hasBattery?discharge:0);
+ out("map-direct-live",p?kw(direct):"—");out("map-grid-live",p?kw(grid):"—");
+ out("map-battery-live",p?kw(charge+discharge):"—");
+ out("map-battery-mode",!hasBattery?"Sin batería":charge>.0001?"Cargando":discharge>.0001?"Entregando":"En espera");
+ $("st-equipment-view").hidden=!hasBattery;
+ if(hasBattery){
+  out("map-equipment-model",b.m.name+" · "+b.count+" módulo(s)");
+  out("map-equipment-caption",num(b.nominal,2)+" kWh nominales. Inversor de red evaluado: "+inv.inv.name+". El escenario supone conversión adicional, no una conexión directa a ese inversor. Consulta la referencia documental en el paso de baterías.");
+ }
+}
 function displayFlow(daytime){
  const p=result&&SolarScenario.at(result.scenario,time),active=stage==="after",b=active&&result&&result.storage,inv=active&&result&&result.electrical;
  const load=p?p.load:0,pv=active&&p?p.pv:0,direct=active&&p?p.direct:0,grid=p?(active?p.grid:p.load):0,charge=b&&p?p.charge:0,discharge=b&&p?p.discharge:0,excess=active&&p?p.excess:0;
  const kw=v=>num(Math.max(0,v),2)+" kW",kwh=v=>num(Math.max(0,v),2)+" kWh";
+ updateSiteMap({p,active,b,inv,pv,direct,grid,load,charge,discharge,daytime,kw});
  const total=direct+discharge+grid;const pct=(v)=>total>0?Math.max(0,100*v/total):0;
  ["solar","storage","grid"].forEach((key,i)=>{$("q-mix-"+key).style.width=pct([direct,discharge,grid][i])+"%"});
  out("q-mix-sol-text",num(pct(direct),1)+"%");out("q-mix-bat-text",num(pct(discharge),1)+"%");out("q-mix-grid-text",num(pct(grid),1)+"%");
@@ -161,6 +211,7 @@ function displayFlow(daytime){
  let tip=!active?"Antes, el inmueble usa "+kw(load)+" de la red. La luz solar está disponible, pero no hay módulos que la transformen.":charge>.0001?"Los módulos convierten la luz en corriente continua. El inversor la convierte en CA: abastece las cargas y el excedente disponible alimenta el almacenamiento virtual.":discharge>.0001?"La energía almacenada cubre "+kw(discharge)+" de tu demanda. Si no alcanza, la red complementa el consumo.":pv>.0001?"La energía generada se convierte en CA. "+(grid>.0001?"La red aporta la diferencia que el sol no alcanza a cubrir.":"En este intervalo el sol cubre la demanda; los excedentes no se valoran."): "Sin irradiancia no hay generación solar. "+(b?"La batería no tiene energía útil disponible en este intervalo o no hay demanda; la red complementa.":"El consumo se abastece desde la red.");
  if(inv&&inv.failures)tip+=" Los filtros nominales del inversor no se cumplen; escena sólo ilustrativa.";
  out("st-live-tip",tip);
+ if(b&&p&&charge<.0001&&discharge<.0001&&p.soc>.0001&&load<.0001)out("st-live-tip","La batería conserva energía útil; no hay consumo que cubrir en este intervalo.");
  out("solar-state-note",stage==="before"?"Sin paneles, no hay generación fotovoltaica aunque exista irradiancia.":time<=6||time>=18?"No hay generación por el sol en este momento; observa la red y el almacenamiento.":"Mueve el reloj para comparar la potencia solar y la demanda. La potencia CA se limita al inversor seleccionado.");
  $("solar-explanation").firstChild.textContent=stage==="before"?"Día idealizado: el sol aporta irradiancia, pero sin paneles la producción es 0. ":"Generación CA media diaria del escenario: "+num(result.scenario.tot.generation/30,2)+" kWh. Día idealizado; no es una predicción meteorológica. ";
 }

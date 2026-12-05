@@ -757,7 +757,48 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
 #cotizador .q-field .q-cost-ref{display:block;color:#2473B8;font-size:11px!important;line-height:1.45;margin:3px 0}
 #cotizador .q-field .q-cost-ref:empty{display:none}
 #cotizador .cs-cost>div[hidden]{display:none!important}
-</style></head>
+</style><style id="check3-validation-style">
+#cotizador .q-verdict{display:grid;gap:9px;margin:14px 0;padding:14px;border:1px solid #d5e4ee;border-radius:14px;background:#f4f7fa;color:#0b1f3a}
+#cotizador .q-verdict strong{font-family:Montserrat,sans-serif}#cotizador .q-verdict p{font-size:12px;line-height:1.5;margin:0;color:#45647b}
+#cotizador .q-verdict-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#cotizador .q-verify-tag{display:inline-block;font-size:10px;font-weight:700;line-height:1.4;padding:4px 8px;background:#fff1d7;color:#835009;border-radius:7px;width:max-content;max-width:100%;white-space:normal}
+#cotizador .q-verify-tag[data-state="manufacturer"],#cotizador .q-verify-tag[data-state="pass"]{background:#e1f4e9;color:#166341}
+#cotizador .q-verify-tag[data-state="provider"]{background:#e2f0ff;color:#15558a}
+#cotizador .q-verify-tag[data-state="fail"]{background:#fee6e3;color:#9c352b}
+#cotizador .q-proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+#cotizador .q-proof-grid div{background:#fff;padding:9px;border:1px solid #dbe7f0;border-radius:9px;display:grid;gap:4px}#cotizador .q-proof-grid small{color:#536d80;font-size:10px}#cotizador .q-proof-grid b{font-size:12px}
+#cotizador .q-catalog-proof{grid-column:1/-1;background:#f4f7fa;border-radius:9px;padding:9px}#cotizador .q-catalog-proof summary{font-size:11px;font-weight:700;cursor:pointer;color:#2473b8}
+#cotizador .q-catalog-proof p{font-size:11px;line-height:1.55;color:#45647b;margin:6px 0}#cotizador .q-catalog-proof .qe-source{margin-top:7px}
+#cotizador .q-bank-ref{background:#f4f7fa;border:1px solid #dbe7ef;border-radius:13px;padding:13px;margin:13px 0;display:grid;gap:7px}#cotizador .q-bank-ref p{font-size:12px;margin:0;line-height:1.55;color:#4b6278}
+#cotizador .st-site-map{position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+#cotizador .st-site-map[hidden],#cotizador .st-map-legend[hidden],#cotizador .st-equipment-view[hidden],#cotizador .map-equip[hidden]{display:none!important}
+#cotizador .map-line{fill:none;stroke-width:5;stroke-dasharray:12 11;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 4px currentColor)}
+#cotizador .map-line[data-active="true"]{opacity:.98;animation:map-flow .95s linear infinite}
+#cotizador .map-sun{stroke:#FFD06A;color:#FFD06A;marker-end:url(#map-arrow-sun)}
+#cotizador .map-grid{stroke:#67B7FF;color:#67B7FF;marker-end:url(#map-arrow-grid)}
+#cotizador .map-battery{stroke:#59E8C1;color:#59E8C1;marker-end:url(#map-arrow-battery)}
+@keyframes map-flow{to{stroke-dashoffset:-46}}
+#cotizador .map-label rect{fill:#0b1f3a;fill-opacity:.94;stroke:#ffffff9e;stroke-width:1.3;rx:12}
+#cotizador .map-label text{font-family:Montserrat,Arial,sans-serif;font-size:23px;font-weight:700;fill:white;text-anchor:middle}
+#cotizador .map-label .map-num{font-size:20px;fill:#e6f1fa;font-family:Poppins,Arial,sans-serif;font-weight:500}
+#cotizador .map-label[data-active="false"]{opacity:.7}#cotizador .map-label[hidden]{display:none}
+#cotizador .map-equip{filter:drop-shadow(2px 3px 4px #13233d99)}
+#cotizador .st-map-toolbar{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:11px 0 5px}
+#cotizador .st-map-toolbar button{font-weight:700;font-size:12px;border:1px solid #2473b8;background:#0b1f3a;color:#fff;border-radius:999px;padding:9px 13px;cursor:pointer}
+#cotizador .st-map-toolbar button[aria-pressed="false"]{background:#fff;color:#0b1f3a}#cotizador .st-map-toolbar small{color:#5a7187;font-size:11px}
+#cotizador .st-map-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 12px}
+#cotizador .st-map-legend div{min-width:0;background:#f4f7fa;border:1px solid #d6e4ef;border-radius:11px;padding:9px;display:grid;gap:3px}
+#cotizador .st-map-legend small{font-size:10px;color:#4c667e}#cotizador .st-map-legend strong{font-size:14px;color:#0b1f3a;font-family:Montserrat,sans-serif}#cotizador .st-map-legend i{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:4px}
+#cotizador .st-equipment-view{border:1px solid #d5e4ee;background:#fff;border-radius:13px;margin:12px 0;overflow:hidden}
+#cotizador .st-equipment-view summary{cursor:pointer;padding:12px;font:700 13px Montserrat,sans-serif;color:#0b1f3a}
+#cotizador .st-equipment-content{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:center;padding:0 12px 12px}
+#cotizador .st-equipment-content img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:9px;display:block}
+#cotizador .st-equipment-content p{font-size:12px;line-height:1.55;color:#536d80;margin:5px 0}#cotizador .st-equipment-content b{color:#0b1f3a}
+#cotizador .st-map-launch{background:#0b1f3a;color:#fff;border-radius:9px;border:0;padding:10px 13px;font-weight:700;cursor:pointer;margin-top:6px;max-width:100%}
+@media(max-width:560px){#cotizador .q-proof-grid{grid-template-columns:1fr}#cotizador .st-equipment-content{grid-template-columns:1fr}#cotizador .st-map-legend strong{font-size:12px}#cotizador .st-map-legend div{padding:6px}#cotizador .map-label text{font-size:26px}#cotizador .map-label .map-num{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#cotizador .map-line[data-active="true"]{animation:none;stroke-dasharray:0}}
+</style>
+</head>
 <body>
 <header class="topbar">
   <div class="container nav">
@@ -901,7 +942,11 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
           <div class="qe-e-inv-head"><strong id="q-e-inv-name">—</strong><span class="qe-e-pill" id="q-e-status" role="status">Pendiente</span></div>
           <p id="q-e-inv-description" class="qe-caption"></p>
           <div id="q-e-inv-specs" class="qe-e-chips"></div>
-          <div id="q-e-checks" class="qe-e-checks" aria-label="Límites nominales de la ficha"></div>
+          <section class="q-verdict" aria-label="Resultado de la revisión nominal">
+<div class="q-verdict-head"><strong>Revisión inteligente de la propuesta</strong><span class="q-verify-tag" id="q-review-badge">Pendiente</span></div>
+<div class="q-proof-grid"><div><small>Voltaje</small><b id="q-review-voltage">—</b></div><div><small>Corriente</small><b id="q-review-current">—</b></div><div><small>Potencia y entradas</small><b id="q-review-power">—</b></div></div>
+<p id="q-review-copy">Ingresa los datos del proyecto para evaluar el escenario.</p>
+<p>Es una comparación virtual en condiciones nominales. La compatibilidad completa, temperatura, red y protecciones deben ser verificadas por personal calificado.</p></section><div id="q-e-checks" class="qe-e-checks" aria-label="Límites nominales de la ficha"></div>
           <p id="q-e-inv-note" class="qe-caption"></p>
           <div id="q-e-inv-links" class="qe-source"></div>
         </div>
@@ -919,6 +964,12 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
             <div class="q-field"><label for="q-batt-hours">¿Cuántas horas quieres cubrir?</label><input id="q-batt-hours" type="number" required min="1" max="24" step=".5" value="4"></div>
           </div>
           <div id="st-bank-info" aria-live="polite">
+<section class="q-bank-ref" aria-label="Referencia comercial del almacenamiento">
+<div class="q-verdict-head"><strong>Compatibilidad del almacenamiento</strong><span id="q-bank-proof" class="q-verify-tag">Por revisar</span></div>
+<p id="q-bank-pair">—</p><p id="q-bank-pair-note"></p>
+<div id="q-bank-pair-links" class="qe-source"></div>
+<button id="q-map-launch" class="st-map-launch" type="button">Ver el equipo y el flujo sobre mi inmueble →</button>
+</section>
             <section class="q-battery-impact" aria-labelledby="q-store-heading">
               <span class="q-battery-kicker">El beneficio en tu día a día</span>
               <h5 id="q-store-heading">¿Cuánto tiempo podría durar la energía guardada?</h5>
@@ -1048,7 +1099,23 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
  <p class="st-guide" id="st-guide">Comienza sin paneles, captura tu consumo y avanza para visualizar tu propuesta.</p>
 </div>
 <div class="solar-mode" role="group" aria-label="Vista del proyecto"><button type="button" id="solar-real-mode" aria-pressed="true">Escena realista</button><button type="button" id="solar-model-mode" aria-pressed="false">Modelo 3D</button><button type="button" id="solar-expand" class="solar-expand">⛶ Ampliar escena</button></div>
-<div id="solar-real" class="solar-hidden"><div class="solar-picture" id="solar-picture"><img id="solar-scene-image" src="./antes-casa.webp" alt="Visualización arquitectónica de una casa antes de instalar paneles" width="1280" height="720"><img id="solar-night-image" src="./antes-casa-noche.webp" alt="" aria-hidden="true" width="1280" height="720"><div class="solar-grade" id="solar-grade"></div><div class="solar-light" id="solar-light"></div><svg class="st-panel-overlay" id="st-panel-overlay" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="st-panel-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37628d"/><stop offset=".46" stop-color="#173a67"/><stop offset="1" stop-color="#0a2246"/></linearGradient></defs><g id="st-panel-group"></g></svg><div class="st-scene-badge" id="st-scene-badge" data-after="false"><i></i><span id="st-scene-text">ANTES · Sin paneles</span></div><div class="solar-photo-time" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><span id="solar-photo-time">12:00</span><small>Hora simulada</small></div></div><div class="solar-picture-label"><span id="solar-place">Casa residencial</span><span id="solar-photo-phase">Mediodía</span></div><div class="solar-full-controls" aria-label="Controles de la vista ampliada"><button id="solar-fullprev" type="button" aria-label="Retroceder una hora">−1 h</button><button id="solar-fullplay" type="button">▶ Reproducir</button><button id="solar-fullnext" type="button" aria-label="Avanzar una hora">+1 h</button></div><button type="button" class="solar-close-expanded" id="solar-close-expanded">✕ Cerrar vista ampliada</button></div><p class="solar-note">Escenas arquitectónicas ilustrativas generadas por IA. Al elegir «Después», se muestran módulos fotorrealistas con marcos y soportes metálicos en zonas ilustrativas del techo, hasta su capacidad visual. La cantidad total propuesta aparece en la etiqueta. No representa una instalación real ni valida escala, ubicación o estructura.</p></div>
+<div id="solar-real" class="solar-hidden"><div class="solar-picture" id="solar-picture"><img id="solar-scene-image" src="./antes-casa.webp" alt="Visualización arquitectónica de una casa antes de instalar paneles" width="1280" height="720"><img id="solar-night-image" src="./antes-casa-noche.webp" alt="" aria-hidden="true" width="1280" height="720"><div class="solar-grade" id="solar-grade"></div><div class="solar-light" id="solar-light"></div><svg class="st-panel-overlay" id="st-panel-overlay" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="st-panel-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37628d"/><stop offset=".46" stop-color="#173a67"/><stop offset="1" stop-color="#0a2246"/></linearGradient></defs><g id="st-panel-group"></g></svg><svg id="st-site-map" class="st-site-map" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+<defs>
+<marker id="map-arrow-sun" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#FFD06A"/></marker>
+<marker id="map-arrow-grid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#67B7FF"/></marker>
+<marker id="map-arrow-battery" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5 0 10z" fill="#59E8C1"/></marker>
+<clipPath id="map-equip-clip"><rect id="map-equip-cliprect"/></clipPath></defs>
+<g class="map-equip" id="map-equipment" hidden><image id="map-device-image" href="./equipo-exterior.webp" preserveAspectRatio="xMidYMid meet" clip-path="url(#map-equip-clip)"/></g>
+<path class="map-line map-sun" id="map-pv-route"/><path class="map-line map-sun" id="map-direct-route"/>
+<path class="map-line map-grid" id="map-grid-route"/><path class="map-line map-battery" id="map-charge-route"/><path class="map-line map-battery" id="map-discharge-route"/>
+<g class="map-label" id="map-pv"><rect x="-112" y="-34" width="224" height="70"/><text y="-5">Sol</text><text class="map-num" id="map-pv-value" y="22">—</text></g>
+<g class="map-label" id="map-converter"><rect x="-129" y="-34" width="258" height="70"/><text y="-5">Conversión</text><text class="map-num" id="map-converter-value" y="22">—</text></g>
+<g class="map-label" id="map-use"><rect x="-112" y="-34" width="224" height="70"/><text y="-5">Consumo</text><text class="map-num" id="map-use-value" y="22">—</text></g>
+<g class="map-label" id="map-grid"><rect x="-108" y="-34" width="216" height="70"/><text y="-5">Red</text><text class="map-num" id="map-grid-value" y="22">—</text></g>
+<g class="map-label" id="map-batt"><rect x="-124" y="-34" width="248" height="70"/><text y="-5">Batería</text><text class="map-num" id="map-batt-value" y="22">—</text></g></svg><div class="st-scene-badge" id="st-scene-badge" data-after="false"><i></i><span id="st-scene-text">ANTES · Sin paneles</span></div><div class="solar-photo-time" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><span id="solar-photo-time">12:00</span><small>Hora simulada</small></div></div><div class="solar-picture-label"><span id="solar-place">Casa residencial</span><span id="solar-photo-phase">Mediodía</span></div><div class="solar-full-controls" aria-label="Controles de la vista ampliada"><button id="solar-fullprev" type="button" aria-label="Retroceder una hora">−1 h</button><button id="solar-fullplay" type="button">▶ Reproducir</button><button id="solar-fullnext" type="button" aria-label="Avanzar una hora">+1 h</button></div><button type="button" class="solar-close-expanded" id="solar-close-expanded">✕ Cerrar vista ampliada</button></div><div class="st-map-toolbar"><button id="st-map-toggle" type="button" aria-pressed="true">Ocultar flujo sobre el inmueble</button><small>Las flechas muestran energía, no cableado físico.</small></div>
+<div class="st-map-legend" id="st-map-legend"><div><small><i style="background:#F5A623"></i>Sol al inmueble</small><strong id="map-direct-live">—</strong></div><div><small><i style="background:#05a989"></i>Batería</small><strong id="map-battery-live">—</strong><small id="map-battery-mode">Sin almacenamiento</small></div><div><small><i style="background:#2473B8"></i>Red al inmueble</small><strong id="map-grid-live">—</strong></div></div>
+<details class="st-equipment-view" id="st-equipment-view" hidden><summary>Acércate al equipo de energía y almacenamiento</summary><div class="st-equipment-content"><img src="./energia-equipo-ilustrativo.webp" loading="lazy" width="900" height="600" alt="Vista ilustrativa de inversor cerrado y batería modular en un cuarto de equipos"><div><b id="map-equipment-model">—</b><p id="map-equipment-caption">—</p><p>Imagen ilustrativa generada por IA; no corresponde a un modelo comercial exacto ni a la ubicación física de equipos.</p></div></div></details>
+<p class="solar-note">Escenas arquitectónicas ilustrativas generadas por IA. Al elegir «Después», se muestran módulos fotorrealistas con marcos y soportes metálicos en zonas ilustrativas del techo, hasta su capacidad visual. La cantidad total propuesta aparece en la etiqueta. No representa una instalación real ni valida escala, ubicación o estructura.</p></div>
       <div class="q-scene" hidden id="q-scene" data-kind="casa" aria-label="Escena tridimensional interactiva de un techo con módulos solares">
         <div class="q-grid-floor"></div><div class="q-sun" id="q-sun"></div>
         <div class="q-world"><div class="q-model" id="q-model">
@@ -1208,7 +1275,7 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
  <div class="q-print-head"><img src="a01741245-logo.svg" alt="Logotipo A01741245"><div><h1>A01741245 · Soluciones Fotovoltaicas</h1><p>Propuesta preliminar de dimensionamiento · Responsable: José Daniel Viedas Gomez · A01741245</p></div></div>
  <h2>Resumen de la propuesta</h2><p id="q-print-intro"></p>
  <table><tbody id="q-print-body"></tbody></table>
-  <h2>Supuestos y limitaciones</h2><p>Estimación didáctica, no una oferta comercial. Se utilizan las horas solares pico indicadas por el usuario, 30 días por mes, rendimiento global supuesto de 78% y dimensiones de referencia del modelo. El máximo por superficie es exclusivamente teórico. No se supone ganancia bifacial, no se valorizan excedentes y no se incluyen cargos fijos, cambios tarifarios, mantenimiento, degradación ni financiamiento. La selección eléctrica del inversor, baterías, arreglo y compatibilidad está pendiente de validar. Los precios de los módulos proceden de capturas del 04/12/2026; no representan una cotización vigente. Los demás importes son capturados por el usuario.</p>
+  <h2>Supuestos y limitaciones</h2><p>Estimación didáctica, no una oferta comercial. Se utilizan las horas solares pico indicadas por el usuario, 30 días por mes, rendimiento global supuesto de 78% y dimensiones de referencia del modelo. El máximo por superficie es exclusivamente teórico. No se supone ganancia bifacial, no se valorizan excedentes y no se incluyen cargos fijos, cambios tarifarios, mantenimiento, degradación ni financiamiento. La selección eléctrica del inversor, baterías, arreglo y compatibilidad está pendiente de validar. Los precios de los módulos proceden de capturas del 04/12/2026; no representan una cotización vigente. Los demás importes son referencias o provisiones estimadas, editables por el usuario.</p>
   <p id="q-print-source" class="qe-print-source"></p>
  <p id="q-print-note"></p>
 </div>
@@ -1286,7 +1353,7 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
 <script src="./solar-lab.js"></script>
 
 <script src="./solar-scenario.js"></script>
-<script src="./solar-cycle-v2.js?v=impacto-2"></script>
+<script src="./solar-cycle-v2.js?v=flujo-3"></script>
 <script>
 (function(){
 "use strict";
@@ -1331,16 +1398,16 @@ if("IntersectionObserver" in window){
   l645e:{vmp:44.46,voc:53.8,imp:14.51,isc:15.21,url:"https://wf-eu.longi.com/es/longi-solar-panels-datasheets/lr7-72hvh-635-650"},
   l645a:{vmp:44.46,voc:53.8,imp:14.51,isc:15.21,url:"https://eu.longi.com/es/longi-solar-panels-datasheets/lr7-72hvhf-640-670-anti-dust"},
   p620:{vmp:41.06,voc:49.55,imp:15.10,isc:15.93,url:"https://betaweb.syscom.mx/products/261271",note:"Dato provisional: la descripción da Voc 49.55 V y el título 49.75 V. Se usa 49.55 V de la descripción; confirma la ficha de la variante BLK antes de concluir."},
-  p730:{vmp:730/17.63,voc:49.4,imp:17.63,isc:18.74,url:"https://betaweb.syscom.mx/products/261478",note:"Dato provisional: el proveedor muestra Vmp 441.4 V, mayor que Voc. Para el ejercicio se estima Vmp = 730 W ÷ 17.63 A ≈ 41.41 V. No es un valor de ficha confirmado."},
+  p730:{vmp:41.4,voc:49.4,imp:17.63,isc:18.74,url:"https://betaweb.syscom.mx/productosinfo/261478",note:"Valores de la ficha específica del proveedor: Vmp 41.4 V, que corrige el error tipográfico de la descripción comercial. Familia NB de 730 W documentada; falta confirmar la ficha STC exacta del fabricante."},
   p660:{vmp:42.86,voc:50.64,imp:15.4,isc:16.10,url:"https://betaweb.syscom.mx/products/261272",note:"Dato provisional: la captura original indica Voc 51.12 V y la descripción consultada 50.64 V. Se usa esta última; confirma la revisión del módulo."}
  };
  var auditedModules={
   l540:{state:"manufacturer",link:"https://www.longi.com/vn/products/modules/hi-mo-x10-guardian-light-design/",note:"Modelo y parámetros STC corroborados en ficha del fabricante; falta validar la unidad real."},
   l645e:{state:"manufacturer",link:"https://wf-eu.longi.com/es/longi-solar-panels-datasheets/lr7-72hvh-635-650",note:"Datos STC de la variante 645M corroborados en fabricante."},
   l645a:{state:"manufacturer",link:"https://eu.longi.com/es/longi-solar-panels-datasheets/lr7-72hvhf-640-670-anti-dust",note:"Potencia 645 W y parámetros nominales corroborados en fabricante; el título comercial puede diferir."},
-  p730:{state:"pending",link:"https://www.leaptonpv.com/products/solarmodule/210210/index.html",note:"Familia de 700–730 W confirmada, valores exactos de la variante pendientes; Vmp calculado solo como supuesto educativo."},
-  p620:{state:"pending",link:"https://www.leaptonpv.com/products/solarmodule/182210/index.html",note:"Familia de módulos confirmada; variante BLK y discrepancia de Voc pendientes."},
-  p660:{state:"pending",link:"https://www.leaptonpv.com/products/index.html",note:"Familia M-66Q-NB de 650–670 W confirmada; discrepancia de la revisión exacta por confirmar."}
+  p730:{state:"provider",link:"https://www.leaptonpv.com/upload/file/20241216/af4169fc965ad0ad6317c3209ee8c6ab.pdf#page=129",note:"SKU de 730 W NB y dimensiones corroborados en certificado de fabricante. Valores STC de ficha SYSCOM específica, pendiente la ficha STC exacta del fabricante.",detail:"https://betaweb.syscom.mx/productosinfo/261478"},
+  p620:{state:"pending",link:"https://www.leaptonpv.com/products/solarmodule/182210/index.html",note:"La ficha específica SYSCOM indica 49.75 V de Voc y la descripción STC 49.55 V. Se conserva la variante en el catálogo; no se considera verificada.",detail:"https://betaweb.syscom.mx/productosinfo/261271"},
+  p660:{state:"pending",link:"https://www.leaptonpv.com/products/index.html",note:"La ficha específica SYSCOM indica 51.12 V de Voc y la tabla STC 50.64 V. Se conserva el modelo sin afirmar verificación completa.",detail:"https://betaweb.syscom.mx/productosinfo/261272"}
  };
  var inverterCatalog=[
   {id:"mic3300",name:"Growatt MIC 3300TL-X2",ac:3300,pv:4950,dc:550,start:50,lo:50,hi:550,trackers:1,imp:16,isc:24,acvolts:"240 V (211–264 V)",acamps:14.3,price:487.15,url:"https://betaweb.syscom.mx/products/225257",spec:"https://latam.growatt.com/upload/file/MIC_1000-3300TL-X2_Hoja_de_datos_MX_20241114.pdf",note:"La ficha del fabricante prevalece sobre información discrepante en la descripción del distribuidor."},
@@ -1375,7 +1442,7 @@ if("IntersectionObserver" in window){
   if(!invs.length)invs=inverterCatalog;
   var candidates=[];
   invs.forEach(function(inv){groups.forEach(function(count){candidates.push(nominalCircuit(r,count,inv))})});
-  candidates.sort(function(a,b){return a.failures-b.failures||Number(a.clipping)-Number(b.clipping)||Math.abs(a.inv.ac-a.watts)-Math.abs(b.inv.ac-b.watts)||a.groups-b.groups});
+  candidates.sort(function(a,b){return a.failures-b.failures||Number(a.uncertain)-Number(b.uncertain)||Number(a.clipping)-Number(b.clipping)||Math.abs(a.inv.ac-a.watts)-Math.abs(b.inv.ac-b.watts)||a.groups-b.groups});
   return candidates[0];
  }
  function electricalStatus(e){
@@ -1396,6 +1463,10 @@ if("IntersectionObserver" in window){
   ["q-e-module","q-e-arrangement","q-e-vmp","q-e-voc","q-e-imp","q-e-isc","q-e-power","q-e-string","q-e-inv-name"].forEach(function(id){label(id,"—")});
   ["q-e-module-note","q-e-inv-description","q-e-inv-note","q-inv-budget"].forEach(function(id){label(id,"")});
   label("q-e-status",electricalStatus(e));qs("q-e-status").dataset.status=e&&e.failures?"fail":e&&!e.uncertain&&!e.clipping?"pass":"pending";
+  var review=qs("q-review-badge");
+  label("q-review-badge",!e?"Pendiente":e.failures?"Fuera de límites nominales":e.uncertain?"Datos pendientes":"Filtros STC superados");review.dataset.state=!e?"pending":e.failures?"fail":e.uncertain?"pending":"pass";
+  [["q-review-voltage",[0,1,2]],["q-review-current",[3,4]],["q-review-power",[5,6]]].forEach(function(pair){label(pair[0],!e?"—":pair[1].every(function(i){return e.checks[i][1]})?"Dentro del límite":"Revisar")});
+  label("q-review-copy",!e?"Completa los datos para comparar los límites.":e.failures?"El escenario no supera "+e.failures+" de 7 filtros nominales; revisa otra alternativa virtual.":e.uncertain?"Los siete filtros nominales se cumplen, pero los datos de una ficha no están confirmados.":"Los siete filtros nominales se cumplen con los datos consultados. La revisión definitiva permanece pendiente.");
   if(!e){label("q-e-tip","Completa los datos y comprueba que haya al menos un módulo para explorar el circuito.");return}
   var m=e.m,inv=e.inv;
   label("q-e-module",r.m.name+" · "+r.m.w+" W");
@@ -1458,6 +1529,16 @@ if("IntersectionObserver" in window){
  }
  function renderStorage(r){
   var b=r&&r.storage;qs("st-bank-info").hidden=!b;renderBatteryImpact(r);
+  var pairLinks=qs("q-bank-pair-links");pairLinks.replaceChildren();
+  if(b){
+   var isAlp=b.m.id==="alp";
+   var proof=qs("q-bank-proof");proof.dataset.state=isAlp?"manufacturer":"provider";
+   label("q-bank-proof",isAlp?"Combinación en lista oficial":"Combinación en catálogo");
+   label("q-bank-pair",isAlp?"Growatt ALP 5.0L-E2-US + Growatt SPH 10000TL-HU-US: combinación incluida en la lista de baterías aprobadas del fabricante.":"EPCOM Power Line RES20010K + Sol-Ark 8K2P: combinación incluida en el kit comercial SYSCOM KITHYBRID8KSOL.");
+   label("q-bank-pair-note","La referencia documenta la familia de batería con su equipo híbrido; no sustituye el inversor X2 ni modifica los costos calculados de esta propuesta. El modelo representa "+b.count+" módulo(s), "+fmt(b.nominal,2)+" kWh nominales y "+fmt(b.delivery,2)+" kWh útiles a carga completa. La cantidad y los límites reales necesitan revisión profesional.");
+   if(isAlp){eLink(pairLinks,"https://us.growatt.com/upload/file/SPH_10kTL_HU%28-US%29_compatible_battery_list.pdf","Lista oficial Growatt · 05/11/2024")}
+   else{eLink(pairLinks,"https://betaweb.syscom.mx/products/238195","Kit comercial SYSCOM");eLink(pairLinks,"https://betaweb.syscom.mx/products/232268","Referencia inversor Sol-Ark")}
+  }
   if(!b){label("st-bank-tip","Sin batería, durante la noche no se produce energía solar. Activa un escenario virtual de almacenamiento para explorar la autonomía.");return}
   var chips=qs("st-bank-specs");chips.replaceChildren();[b.m.name,b.m.sku,"LiFePO₄",b.m.kwh+" kWh",b.m.v+" V",b.m.ah+" Ah","DoD "+b.m.dod*100+"%"].forEach(function(v){chips.append(element("span","",v))});
   label("st-bank-need",fmt(b.target,2)+" kWh");label("st-bank-count",b.count+" unidad(es)");label("st-bank-capacity",fmt(b.nominal,2)+" kWh");
@@ -1631,11 +1712,23 @@ if("IntersectionObserver" in window){
   var kwh=num("q-kwh"),hsp=num("q-hsp"),area=num("q-area"),target=num("q-target"),iva=num("q-iva"),
    basis=qs("q-basis").value,priority=qs("q-priority").value,selection=qs("q-module").value;
   var projects=compareProjects(catalog.map(function(m){return projectFor(m,kwh,hsp,area,target,basis,iva)}),priority);
+  // First meet the customer's nominal energy objective, then prioritize academically admissible
+  // comparisons and corroborated sources. Manual choices remain respected.
+  var invChoice=qs("q-inverter").value,groupChoice=qs("q-array").value;
+  projects.forEach(function(p){p.audit=electricalResult(p,groupChoice,invChoice)});
+  if(selection==="auto"){
+   projects.sort(function(a,b){
+    function rank(p){return !p.audit?3:p.audit.failures?2:p.audit.uncertain?1:0}
+    if(a.meets!==b.meets)return a.meets?-1:1;
+    if(!a.meets&&!b.meets&&a.generation!==b.generation)return b.generation-a.generation;
+    return rank(a)-rank(b);
+   });
+  }
   var selected=selection==="auto"?projects[0]:projects.find(function(p){return p.m.id===selection})||projects[0];
   var rate=num("q-tariff"),bill=optional("q-bill"),share=num("q-share");
   var storage=storageActive?SolarScenario.bank(qs("q-storage").value,num("q-batt-load"),num("q-batt-hours")):null;
   if(storageActive&&!storage)return null;
-  var electrical=electricalResult(selected,qs("q-array").value,qs("q-inverter").value);
+  var electrical=selected.audit;
   syncQuoteCosts(selected,electrical,storage,iva);
   var costs=costIds.map(optional);
   if(!storageActive){costs[1]=0;costs[3]=0;}
@@ -1647,7 +1740,7 @@ if("IntersectionObserver" in window){
   if(!r.count)return "No cabe ningún módulo con el área útil indicada. Ajusta la superficie y vuelve a comparar.";
   if(!r.meets)return "Con esta superficie solo caben "+r.maxFit+" módulos de este modelo; no se alcanza la cobertura deseada. Revisa las alternativas.";
   if(r.selection!=="auto")return "Elegiste este modelo manualmente. Helio mantiene visibles las demás opciones para que compares.";
-  return "Helio lo recomienda porque alcanza la meta de generación por balance mensual y "+({cost:"minimiza el costo estimado de módulos",area:"ocupa la menor superficie de módulos",count:"requiere la menor cantidad de módulos"}[r.priority])+" entre las alternativas que alcanzan la meta nominal de energía antes de pérdidas horarias y recortes. Revisa la comparación eléctrica y el resultado horario.";
+  return "Helio compara la meta de energía y prioriza alternativas que superan los filtros nominales y cuentan con datos corroborados; después considera "+({cost:"el costo estimado",area:"la superficie",count:"la cantidad de módulos"}[r.priority])+". La producción y los ahorros del recorrido horario son estimaciones. "+(r.electrical&&r.electrical.failures?"Ningún resultado elegido debe interpretarse como compatible si no cumple los filtros.":"");
  }
  function renderCatalog(r){
   var selected=qs("q-selected"),list=qs("q-catalog-list");
@@ -1664,7 +1757,7 @@ if("IntersectionObserver" in window){
   r.projects.forEach(function(p,i){
    var card=element("div","qe-option");card.dataset.selected=String(p.m.id===r.m.id);
    var left=element("div");left.append(element("b","",p.m.name+" · "+p.m.w+" W"));
-   if(i===0)left.append(element("br"),element("span","qe-pill",p.meets?"Mejor según tu prioridad":"Mayor generación viable"));
+   if(i===0)left.append(element("br"),element("span","qe-pill",p.meets?(r.selection==="auto"?"Mejor evaluación preliminar":"Mejor según tu prioridad"):"Mayor generación viable"));
    left.append(element("small","",p.m.sku),element("small","",p.m.tech+" · "+fmt(p.m.l,3)+" × "+fmt(p.m.width,3)+" m"),element("small","",p.count+" de "+p.needed+" módulos necesarios · "+fmt(p.space,2)+" m²"));
    var cost=element("div","qe-option-cost",money(p.panelCost));cost.append(element("small","",money(p.m.price)+" / pallet de "+p.m.pieces+" (sin IVA)"),element("small","",money(p.m.price/p.m.pieces)+" / módulo equiv. (sin IVA)"));
    card.append(left,cost);
@@ -1673,6 +1766,10 @@ if("IntersectionObserver" in window){
    var link=element("a","","Ficha SYSCOM ↗");link.href=p.m.url;link.target="_blank";link.rel="noopener noreferrer";
    card.append(choose,link);
    if(p.m.spec){var spec=element("a","","Ficha fabricante ↗");spec.href=p.m.spec;spec.target="_blank";spec.rel="noopener noreferrer";card.append(spec)}
+   var audit=auditedModules[p.m.id],mSpec=moduleElectrical[p.m.id];
+   var badge=element("span","q-verify-tag",audit.state==="manufacturer"?"Ficha de fabricante corroborada":audit.state==="provider"?"Ficha del proveedor corroborada":"Datos por confirmar");badge.dataset.state=audit.state;left.append(badge);
+   var proof=element("details","q-catalog-proof");proof.append(element("summary","","Ver ficha, procedencia y revisión"));proof.append(element("p","","Valores nominales STC: Vmp "+fmt(mSpec.vmp,2)+" V · Voc "+fmt(mSpec.voc,2)+" V · Imp "+fmt(mSpec.imp,2)+" A · Isc "+fmt(mSpec.isc,2)+" A. "+(audit.state==="manufacturer"?"": "Datos sujetos a confirmación. ")+audit.note),element("p","","Consulta documental: 04/12/2026. Precio por pallet: captura del profesor; no precio en vivo."));
+   var refs=element("div","qe-source");eLink(refs,audit.link,"Fabricante / certificado");eLink(refs,audit.detail||mSpec.url,"Ficha técnica");proof.append(refs);card.append(proof);
    list.append(card);
   });
  }
@@ -1861,6 +1958,7 @@ if("IntersectionObserver" in window){
  qs("q-explore").addEventListener("click",function(){qs("q-guided-scene").open=true;if(state.step>=3&&!qs("st-after").disabled)qs("st-after").click();qs("q-guided-scene").scrollIntoView({behavior:"instant",block:"start"});});
  qs("q-store-charge").addEventListener("input",function(){renderBatteryImpact(batteryPreviewResult)});
  qs("q-store-night").addEventListener("click",function(){qs("q-explore").click();document.querySelector('[data-solartime="21"]').click();});
+ qs("q-map-launch").addEventListener("click",function(){qs("q-explore").click();qs("solar-real-mode").click();if(qs("st-map-toggle").getAttribute("aria-pressed")==="false")qs("st-map-toggle").click();});
  qs("cs-impact-explore").addEventListener("click",function(){qs("q-explore").click()});
  qs("cs-complete-costs").addEventListener("click",function(){var panels=this.dataset.destination==="panels";step(panels?3:4,0);focusGuide();});
  qs("cs-edit-costs").addEventListener("click",function(){step(4,0);focusGuide();});
