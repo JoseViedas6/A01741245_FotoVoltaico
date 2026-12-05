@@ -41,7 +41,8 @@ function simulate(options){
    let potential=power*.78*fraction(hour,scale)*dt,gen=Math.min(potential,inverterAC*dt);
    let available=gen*share/100,direct=Math.min(load,available),surplus=available-direct,deficit=load-direct;
    let charge=Math.min(surplus,Math.max(0,(usable-soc)/eta),chargeLimit*dt);
-   let discharge=Math.min(deficit,Math.max(0,soc*eta),chargeLimit*dt);
+   // La salida solar y la descarga comparten el techo CA del escenario virtual.
+   let discharge=Math.min(deficit,Math.max(0,soc*eta),chargeLimit*dt,Math.max(0,inverterAC*dt-direct));
    const start=soc;soc=clamp(soc+charge*eta-discharge/eta,0,usable);
    let grid=deficit-discharge,excess=Math.max(0,gen-direct-charge),loss=charge*(1-eta)+discharge*(1/eta-1);
    tot.load+=load;tot.generation+=gen;tot.grid+=grid;tot.direct+=direct;tot.charge+=charge;tot.discharge+=discharge;tot.excess+=excess;tot.loss+=loss;tot.clipping+=potential-gen;

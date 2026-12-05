@@ -833,6 +833,23 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
 #cotizador .q-reference-price a{font-size:12px}
 @media(max-width:490px){#cotizador .q-validation-row{grid-template-columns:1fr}#cotizador .q-validation-badge{justify-self:start}}
 </style>
+<style>
+#cotizador #q-grid-inv-field[hidden],#cotizador #q-tech-electrical[hidden]{display:none!important}
+#cotizador .q-bank-blocks{display:flex;gap:6px;flex-wrap:wrap;align-items:end;padding:9px 0}
+#cotizador .q-bank-block{width:36px;height:52px;display:grid;place-items:center;background:linear-gradient(150deg,#2473b8,#0b1f3a);color:#fff;border-radius:7px;border:1px solid #9ec4e2;font-size:11px;font-weight:700;box-shadow:inset 0 3px 0 #ffffff29}
+#cotizador .q-bank-block-more{font-weight:700;color:#2473b8;font-size:12px}
+#cotizador .st-live-helio{align-items:flex-start;border:1px solid #d7e4ef;border-radius:16px;padding:15px;background:linear-gradient(135deg,#fff,#f3f8fc);gap:13px}
+#cotizador .st-live-helio img{width:66px;height:66px;object-fit:contain;flex-shrink:0}
+#cotizador .st-live-helio>div{flex:1;min-width:0}
+#cotizador .st-live-kicker{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.07em;color:#2473b8;font-weight:700;margin-bottom:6px}
+#cotizador .st-live-kicker i{width:8px;height:8px;background:#f5a623;border-radius:50%;box-shadow:0 0 0 4px #f5a62322}
+#cotizador .st-live-kicker small{margin-left:auto;color:#52677f;letter-spacing:0}
+#cotizador .st-helio-metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#cotizador .st-helio-metrics span{border:1px solid #dbe7ee;border-radius:9px;padding:8px;background:#fff;font-size:10px;color:#5b7084}
+#cotizador .st-helio-metrics b{display:block;font-size:12px;color:#0b1f3a;overflow-wrap:anywhere}
+#cotizador .st-live-helio[data-moment="charge"] .st-live-kicker i,#cotizador .st-live-helio[data-moment="discharge"] .st-live-kicker i{background:#16866b;box-shadow:0 0 0 4px #16866b22}
+@media(max-width:490px){#cotizador .st-live-helio img{width:44px;height:44px}#cotizador .st-helio-metrics{grid-template-columns:1fr}#cotizador .st-live-kicker{letter-spacing:0}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -950,9 +967,10 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
       </div><div class="q-part" data-qpart="1" hidden><div class="qe-section qe-electrical" aria-labelledby="qe-electrical-heading">
         <span class="qe-kicker">Laboratorio de ingeniería · Paso 3</span>
         <h4 id="qe-electrical-heading">¿Cómo trabajan juntos los paneles y el inversor?</h4>
-        <p>Experimenta con un circuito idealizado y compara sus valores de placa con tres inversores comerciales. Esto no es un plano de instalación ni una aprobación de seguridad.</p>
+        <p>Sin baterías, exploramos un inversor de red; con baterías, la precotización utiliza una referencia híbrida documentada. Los análisis son académicos y no sustituyen un diseño profesional.</p>
         <div class="q-review" id="q-review" data-status="pending" role="status"><span class="q-review-tag" id="q-review-tag">POR EVALUAR</span><strong id="q-review-title">Aún no hay resultados</strong><p id="q-review-desc">El modelo muestra filtros nominales, no una aprobación de instalación.</p><div class="q-review-progress"><i id="q-review-fill"></i></div><small id="q-review-count">—</small></div>
-        <div class="q-field"><label for="q-inverter">Inversor a comparar</label><select id="q-inverter"><option value="auto">Comparación automática</option></select><small>Equipos de referencia comercial evaluados en el modelo académico.</small></div>
+        <div id="q-conversion-active" class="q-validation-summary" role="status"><h5 id="q-conversion-name">Referencia de conversión</h5><p id="q-conversion-detail"></p><div id="q-conversion-checks" class="q-evidence-grid"></div></div>
+        <div class="q-field" id="q-grid-inv-field"><label for="q-inverter">Inversor a comparar</label><select id="q-inverter"><option value="auto">Comparación automática</option></select><small>Equipos de referencia comercial evaluados en el modelo académico.</small></div>
         <details data-technical><summary>¿Qué está comprobado y qué falta?</summary>
           <section class="q-evidence" aria-label="Evidencia de compatibilidad">
             <h5>Pasaporte técnico del inversor</h5>
@@ -960,7 +978,7 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
             <p id="q-inverter-doc-note">—</p>
             <p>Los filtros de placa son comparaciones académicas; no acreditan la compatibilidad real. En condiciones de calor, las células suelen producir menos potencia. El factor global del modelo no representa una medición de temperatura ni una verificación eléctrica de clima extremo.</p>
             <p>El tipo de suministro, la condición del inmueble y las medidas de protección deben revisarse en una visita profesional.</p>
-            <p>El modelo X2 es de red. Si eliges baterías, se comparará aparte una referencia híbrida documentada.</p>
+            <p>Si eliges baterías, el escenario cambia a una única referencia híbrida documentada; no se cotizan los dos inversores a la vez.</p>
             <div class="qe-source" id="q-inverter-evidence-links"></div>
           </section>
         </details>
@@ -1002,7 +1020,7 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
       </div><div class="q-part" data-qpart="2" hidden><div class="qe-section st-bank" aria-labelledby="st-bank-heading">
         <span class="qe-kicker">Almacenamiento opcional · Laboratorio virtual</span>
         <h4 id="st-bank-heading">¿Quieres aprovechar energía solar después del atardecer?</h4>
-        <p>Compara un sistema conectado a la red con un escenario que almacena excedentes solares. Los inversores X2 ya seleccionados son de red y no admiten conexión directa de estas baterías; el escenario con almacenamiento supone un equipo de conversión bidireccional compatible aún por seleccionar. No es un diseño eléctrico real.</p>
+        <p>Al elegir almacenamiento, Helio actualiza la referencia de conversión, los costos y el recorrido diario. El sistema sin batería usa un inversor de red; el sistema con batería usa una referencia híbrida. Es un escenario académico, no un diseño eléctrico real.</p>
         <div class="q-field"><label for="q-storage">Escenario de almacenamiento</label><select id="q-storage"><option value="none">Sin baterías · sistema de red</option><option value="alp">Growatt ALP 5.0L-E2-US · 5.12 kWh</option><option value="ritar">EPCOM Power Line RES20010K · 10.24 kWh</option></select></div>
         <div id="st-bank-fields" hidden>
           <div class="q-formgrid">
@@ -1024,10 +1042,10 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
 <h5>Capacidad de almacenamiento del escenario</h5>
 <div class="q-evidence-grid" id="q-bank-evidence"></div>
 <div class="q-bank-capacity-track" id="q-bank-capacity-track" role="img" aria-label="Proporción de energía útil"><i id="q-bank-capacity-fill"></i></div>
-<p id="q-bank-capacity-note"></p>
+<div id="q-bank-blocks" class="q-bank-blocks" aria-label="Bloques conceptuales de capacidad"></div><p id="q-bank-blocks-note"></p><p id="q-bank-capacity-note"></p>
 <p id="q-bank-doc-scope"></p>
 <div class="qe-source" id="q-bank-doc-link"></div>
-<p>Bloques de energía equivalentes, no conexiones reales. El inversor híbrido se muestra como referencia documental alternativa; no se suma al presupuesto automáticamente ni confirma la configuración.</p>
+<p>Bloques de energía equivalentes, no conexiones reales. El inversor híbrido es la referencia del escenario con almacenamiento; sus límites reales y la configuración física se revisan profesionalmente.</p>
 </section></details>
 <button id="q-map-launch" class="st-map-launch" type="button">Ver el equipo y el flujo sobre mi inmueble →</button>
 </section>
@@ -1080,21 +1098,21 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
            <div class="qe-budget-line qe-total"><span>Subtotal de módulos con IVA</span><b id="q-budget-panels">—</b></div>
          </div>
          </details><h4>Tu presupuesto ya está calculado</h4><p class="q-cost-intro"><strong>Helio estima los costos por ti.</strong> Si conoces un precio, reemplaza el importe en pesos con IVA incluido. Si cambia la propuesta, se actualizarán los estimados.</p>
-         <div class="st-cost-reference"><strong>Precios estimados · puedes editarlos</strong><p>Usamos el catálogo de SYSCOM y provisiones de presupuesto para lo que aún requiere cotización.</p><div class="q-formgrid"><div class="q-field"><label for="q-fx">¿Cuántos pesos cuesta 1 dólar?</label><input id="q-fx" type="number" min=".01" max="1000" step=".01" value="19.74" placeholder="Tipo de cambio en MXN" aria-describedby="q-fx-help"><small id="q-fx-help">Referencia: 19.74 MXN/USD (FIX Banxico del 04/12/2026, redondeado). Cámbiala si conoces otro tipo de cambio.</small></div><button type="button" class="q-lightbtn" id="st-price-apply">Restablecer precios estimados</button></div><small id="st-price-msg" role="status">Los importes se calculan automáticamente; no son precios finales.</small><details data-technical><summary>¿De dónde salen los precios?</summary><p>Inversor y baterías: referencias SYSCOM convertidas con el tipo de cambio e IVA del ejercicio. Montaje: provisión del 50% del costo de referencia de los módulos instalados e inversor, con mínimo de $12,000 MXN y redondeo superior a $100; supuesto propio orientado por las participaciones de costos de proveedores, no tarifa publicada. Conversión adicional: reserva proporcional a la potencia de referencia del modelo, basada en $812.95 USD por cada 3 kW de potencia de referencia (mínimo una referencia), con IVA y redondeo a $100. No identifica un equipo compatible ni su cantidad; ese costo debe confirmarse profesionalmente.</p><p><a href="https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html" target="_blank" rel="noopener noreferrer">Banco de México · FIX ↗</a> · <a href="https://solar.chus.com.mx/solar/preguntas-frecuentes" target="_blank" rel="noopener noreferrer">Referencia de estructura de costos ↗</a> · <a href="https://betaweb.syscom.mx/categories/30?lv=1&amp;m=energia" target="_blank" rel="noopener noreferrer">Referencia de conversión SYSCOM ↗</a></p></details></div>
+         <div class="st-cost-reference"><strong>Precios estimados · puedes editarlos</strong><p>Usamos referencias comerciales de SYSCOM y, para el híbrido Growatt, PGI Energy. El montaje es una provisión editable.</p><div class="q-formgrid"><div class="q-field"><label for="q-fx">¿Cuántos pesos cuesta 1 dólar?</label><input id="q-fx" type="number" min=".01" max="1000" step=".01" value="19.74" placeholder="Tipo de cambio en MXN" aria-describedby="q-fx-help"><small id="q-fx-help">Referencia: 19.74 MXN/USD (FIX Banxico del 04/12/2026, redondeado). Cámbiala si conoces otro tipo de cambio.</small></div><button type="button" class="q-lightbtn" id="st-price-apply">Restablecer precios estimados</button></div><small id="st-price-msg" role="status">Los importes se calculan automáticamente; no son precios finales.</small><details data-technical><summary>¿De dónde salen los precios?</summary><p>Inversor y baterías: referencias SYSCOM convertidas con el tipo de cambio e IVA del ejercicio. Montaje: provisión del 50% del costo de referencia de los módulos instalados e inversor, con mínimo de $12,000 MXN y redondeo superior a $100; supuesto propio orientado por las participaciones de costos de proveedores, no tarifa publicada. Al elegir almacenamiento se sustituye la referencia de red por un único híbrido: se emplea su precio de catálogo y un supuesto de IVA si el proveedor no lo precisa. No se cobra otro inversor ni una reserva de conversión. La instalación requiere revisión profesional.</p><p><a href="https://www.banxico.org.mx/apps/dao-web/4/52/Fix48.html" target="_blank" rel="noopener noreferrer">Banco de México · FIX ↗</a> · <a href="https://solar.chus.com.mx/solar/preguntas-frecuentes" target="_blank" rel="noopener noreferrer">Referencia de estructura de costos ↗</a> · <a href="https://betaweb.syscom.mx/categories/30?lv=1&amp;m=energia" target="_blank" rel="noopener noreferrer">Catálogo de energía SYSCOM ↗</a></p></details></div>
          <p>Todos los importes están en pesos mexicanos (MXN), con IVA incluido. <strong>Solo modifícalos si conoces un precio mejor informado.</strong></p>
          <div class="q-formgrid">
-           <div class="q-field"><label for="q-cost-inverter">Inversor (MXN)</label><input id="q-cost-inverter" type="number" min="0.01" max="1000000000" step=".01" placeholder="Importe estimado editable" aria-describedby="q-inv-help q-inv-budget q-inv-cost-origin"><small class="q-cost-help" id="q-inv-help">Estimación del inversor elegido; reemplázala si tienes su precio.</small><small class="q-cost-ref" id="q-inv-budget"></small><small id="q-inv-cost-origin"></small></div>
+           <div class="q-field"><label for="q-cost-inverter" id="q-cost-inverter-label">Inversor (MXN)</label><input id="q-cost-inverter" type="number" min="0.01" max="1000000000" step=".01" placeholder="Importe estimado editable" aria-describedby="q-inv-help q-inv-budget q-inv-cost-origin"><small class="q-cost-help" id="q-inv-help">Estimación del inversor elegido; reemplázala si tienes su precio.</small><small class="q-cost-ref" id="q-inv-budget"></small><small id="q-inv-cost-origin"></small></div>
            <div class="q-field"><label for="q-cost-battery">Baterías (MXN)</label><input id="q-cost-battery" type="number" min="0" max="1000000000" step=".01" placeholder="Importe estimado editable" aria-describedby="q-batt-help q-batt-budget q-batt-cost-origin"><small class="q-cost-help" id="q-batt-help">Precio estimado de todas las baterías. Si no elegiste baterías, queda en cero.</small><small class="q-cost-ref" id="q-batt-budget"></small><small id="q-batt-cost-origin"></small></div>
            <div class="q-field" id="st-converter-cost" hidden><label for="q-cost-converter">Equipo adicional para baterías (MXN)</label><input id="q-cost-converter" type="number" min=".01" max="1000000000" step=".01" placeholder="Importe estimado editable" aria-describedby="q-converter-help q-converter-origin"><small class="q-cost-help" id="q-converter-help">Reserva estimada para el equipo que permite usar y cargar las baterías; falta validar compatibilidad.</small><small id="q-converter-origin" class="q-cost-ref"></small></div><div class="q-field"><label for="q-cost-install">Materiales y mano de obra (MXN)</label><input id="q-cost-install" type="number" min="0.01" max="1000000000" step=".01" placeholder="Importe estimado editable" aria-describedby="q-install-help q-install-origin"><small class="q-cost-help" id="q-install-help">Estimación de soportes, cableado, protecciones y mano de obra. Puedes sustituirla por la del instalador.</small><small id="q-install-origin" class="q-cost-ref"></small></div>
          </div>
          <div class="qe-budget-list"><div class="qe-budget-line"><span>Subtotal de costos estimados o editados</span><b id="q-budget-known">—</b></div><div class="qe-budget-line qe-total"><span>Inversión inicial completa, estimada</span><b id="q-budget-total">Pendiente</b></div></div>
          <p id="q-budget-state" class="qe-caption">Completa los costos para estimar la inversión y recuperación.</p>
-         <section id="q-hybrid-budget-card" class="q-validation-summary" hidden aria-label="Referencia comercial alternativa de almacenamiento">
-           <h5>Si eliges un sistema híbrido</h5>
+         <section id="q-hybrid-budget-card" class="q-validation-summary" hidden aria-label="Referencia comercial de almacenamiento">
+           <h5>Precio de referencia del inversor híbrido elegido</h5>
            <p id="q-hybrid-budget-name"></p>
            <div class="q-reference-price"><small>Referencia de equipo de conversión</small><strong id="q-hybrid-budget-cost">—</strong><p id="q-hybrid-budget-tax"></p></div>
            <div id="q-hybrid-budget-links" class="qe-source"></div>
-           <p>Es una comparación comercial separada. No se suma al total anterior y no confirma que ese equipo sea el adecuado para el inmueble. Los resultados del recorrido siguen correspondiendo al escenario virtual original. El presupuesto final requiere una definición profesional del sistema.</p>
+           <p>Este importe de referencia corresponde al único inversor de esta precotización y se refleja en el campo de inversión del inversor. Puedes editarlo. Su compatibilidad definitiva y el presupuesto final requieren revisión profesional.</p>
          </section>
        </div>
        </div><div class="q-part" data-qpart="1" hidden><div class="qe-section" aria-labelledby="qe-savings-heading">
@@ -1134,7 +1152,7 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
           <div><span class="cs-number">04</span><div><strong>Evaluación y acompañamiento</strong><p>Analizamos tu consumo, comparamos modelos de catálogo y estimamos qué solución se adapta mejor a tus necesidades.</p></div></div>
          </div>
          <h5>¿Cuánto costaría?</h5>
-         <dl class="cs-cost"><div><dt>Paneles (con IVA supuesto)</dt><dd id="cs-panelcost">—</dd></div><div><dt>Inversor</dt><dd id="cs-invertercost">—</dd></div><div id="cs-batterycost-row"><dt>Baterías</dt><dd id="cs-batterycost">—</dd></div><div id="cs-convertercost-row"><dt>Equipo adicional para baterías</dt><dd id="cs-convertercost">—</dd></div><div><dt>Materiales y mano de obra</dt><dd id="cs-installcost">—</dd></div><div><dt>Subtotal de costos</dt><dd id="cs-known">—</dd></div><div class="cs-total-row"><dt>Inversión completa estimada</dt><dd id="cs-total">—</dd></div><div><dt>Ahorro potencial al año</dt><dd id="cs-annual">—</dd></div><div><dt>Tiempo aproximado para recuperar el gasto</dt><dd id="cs-payback">—</dd></div></dl>
+         <dl class="cs-cost"><div><dt>Paneles (con IVA supuesto)</dt><dd id="cs-panelcost">—</dd></div><div><dt id="cs-invertercost-label">Inversor</dt><dd id="cs-invertercost">—</dd></div><div id="cs-batterycost-row"><dt>Baterías</dt><dd id="cs-batterycost">—</dd></div><div id="cs-convertercost-row"><dt>Equipo adicional para baterías</dt><dd id="cs-convertercost">—</dd></div><div><dt>Materiales y mano de obra</dt><dd id="cs-installcost">—</dd></div><div><dt>Subtotal de costos</dt><dd id="cs-known">—</dd></div><div class="cs-total-row"><dt>Inversión completa estimada</dt><dd id="cs-total">—</dd></div><div><dt>Ahorro potencial al año</dt><dd id="cs-annual">—</dd></div><div><dt>Tiempo aproximado para recuperar el gasto</dt><dd id="cs-payback">—</dd></div></dl>
          <p id="cs-budgetnote" class="cs-note"></p><button type="button" class="cs-cost-action" id="cs-edit-costs">Editar precios de mi propuesta →</button><div class="cs-pending" id="cs-pending" hidden><strong>¿Qué falta para calcular el total?</strong><ul id="cs-pending-list"></ul><button type="button" class="cs-cost-action" id="cs-complete-costs">Completar costos pendientes →</button></div>
          <p id="cs-review" class="cs-review"></p>
          <details><summary>Ver respaldo técnico y precios de mi propuesta</summary>
@@ -1223,7 +1241,11 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
  </div>
  <div class="st-soc" id="st-soc-card" hidden><div><span>Estado de carga estimado (SOC)</span><strong id="st-live-soc">—</strong></div><div class="st-soc-track"><i id="st-soc-fill"></i></div><small id="st-soc-detail"></small></div>
  <div class="st-today"><div><small>Demanda acumulada</small><b id="st-day-use">—</b></div><div><small>Comprada a la red</small><b id="st-day-grid">—</b></div><div><small>Excedente no valorizado</small><b id="st-day-excess">—</b></div></div>
- <div class="st-helio"><img src="helio-mascot.svg" alt=""><div><strong>Helio te explica</strong><p id="st-live-tip">Antes de instalar paneles, la energía consumida proviene de la red.</p></div></div>
+ <div class="st-helio st-live-helio" id="st-live-helio" data-moment="before"><img src="helio-mascot.svg" alt="Helio"><div>
+ <span class="st-live-kicker"><i></i> HELIO · TU GUÍA EN VIVO <small id="st-helio-time">12:00</small></span>
+ <strong id="st-helio-heading">Antes de la energía solar</strong><p id="st-live-tip">Antes de instalar paneles, la energía consumida proviene de la red.</p>
+ <div class="st-helio-metrics"><span>Conversión <b id="st-helio-inverter">Sin inversor</b></span><span>Almacenamiento <b id="st-helio-battery">Sin batería</b></span></div>
+ </div></div>
  <details class="st-details"><summary>Cómo se estima esta experiencia</summary><p>El consumo del recibo se reparte en un perfil horario ilustrativo para casa, negocio o aula. Se simulan 30 días equivalentes, intervalos de 15 min, desde batería vacía. El reloj muestra el día 30; el recibo estimado resume los 30 días. Se limita la generación al valor nominal CA del inversor evaluado, y se usa el factor global 0.78 sin duplicar pérdidas. La energía nocturna solo procede de la red o del almacenamiento virtual previamente cargado. No se valoran exportaciones ni se garantiza respaldo ante apagones. Los resultados no representan mediciones ni un proyecto ejecutivo.</p><a href="https://www.energy.gov/cmei/systems/solar-integration-solar-energy-and-storage-basics" target="_blank" rel="noopener noreferrer">Fundamento de almacenamiento y red ↗</a></details>
 </div>
 <div class="solar-chart-wrapper"><div class="solar-chart-heading"><strong>Curva de irradiancia del día</strong><small>Haz clic en la gráfica para explorar esa hora · W/m²</small></div><svg id="solar-graph" class="solar-graph" viewBox="0 0 360 116" role="slider" aria-label="Hora en la curva de irradiancia" aria-valuemin="0" aria-valuemax="24" aria-valuenow="12" tabindex="0"><defs><linearGradient id="solarGraphFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#F5A623" stop-opacity=".45"/><stop offset="100%" stop-color="#F5A623" stop-opacity=".02"/></linearGradient></defs><g stroke="#ffffff24" stroke-width="1"><path d="M28 14H350 M28 50H350 M28 86H350"/></g><g fill="#b7ccdf" font-size="9" font-family="Poppins,Arial"><text x="0" y="17">1000</text><text x="8" y="53">500</text><text x="17" y="89">0</text><text x="28" y="107">00h</text><text x="103" y="107">06h</text><text x="182" y="107">12h</text><text x="262" y="107">18h</text><text x="333" y="107">24h</text></g><path id="solar-area" fill="url(#solarGraphFill)"/><path id="solar-line" fill="none" stroke="#F5A623" stroke-width="2.5" stroke-linejoin="round"/><path id="solar-marker" stroke="#edf7ff" stroke-dasharray="3 3" stroke-width="1.5"/><circle id="solar-dot" fill="#fff" r="4" stroke="#F5A623" stroke-width="2"/></svg>
@@ -1434,8 +1456,8 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
 </script>
 <script src="./solar-lab.js"></script>
 
-<script src="./solar-scenario.js"></script>
-<script src="./solar-cycle-v2.js?v=cine-1"></script>
+<script src="./solar-scenario.js?v=unificado-06"></script>
+<script src="./solar-cycle-v2.js?v=unificado-06"></script>
 <script>
 (function(){
 "use strict";
@@ -1548,8 +1570,24 @@ if("IntersectionObserver" in window){
   candidates.sort(function(a,b){return a.failures-b.failures||Number(a.uncertain)-Number(b.uncertain)||Number(a.clipping)-Number(b.clipping)||Math.abs(a.inv.ac-a.watts)-Math.abs(b.inv.ac-b.watts)||a.groups-b.groups});
   return candidates[0];
  }
+ function hybridResult(p,storage){
+  if(!p||!p.count||!storage)return null;
+  var info=hybridEvidence(Object.assign({},p,{storage:storage})),h=info.h,b=info.b;
+  var checks=[
+    ["Capacidad solar nominal",info.pvOK===true,"Comparación agregada de la ficha de referencia"],
+    ["Demanda prioritaria",info.demandOK,"Comparación de potencia nominal, no respaldo garantizado"],
+    ["Capacidad de energía documentada",info.countOK,"Capacidad nominal del almacenamiento dentro del alcance documental"],
+    ["Meta de energía del modelo",b.delivery>=b.target-1e-8,"Equivalencia energética a carga completa"],
+    ["Potencia virtual de almacenamiento",b.load<=Math.min(h.ac,b.nominal*.5)+1e-8,"Límite del modelo académico, no una especificación de la batería"]
+  ];
+  var inv={id:"hybrid-"+b.m.id,name:h.name,ac:h.ac*1000,pv:h.pv*1000,price:h.priceValue,priceCurrency:h.currency,taxKnown:h.taxKnown,spec:h.spec,url:h.priceURL,hybrid:true};
+  return {hybrid:true,m:moduleElectrical[p.m.id],inv:inv,watts:p.count*p.m.w,checks:checks,failures:checks.filter(function(x){return !x[1]}).length,uncertain:h.proofLevel!=="manufacturer"||auditedModules[p.m.id].state!=="manufacturer",clipping:p.count*p.m.w>inv.ac,info:info};
+ }
+ function quoteElectrical(p,storage,groupChoice,invChoice){
+  return storage?hybridResult(p,storage):electricalResult(p,groupChoice,invChoice);
+ }
  function electricalStatus(e){
-  return !e?"Sin módulos":e.failures?"Fuera de límites STC":e.uncertain?"Ficha por confirmar":e.clipping?"Revisar potencia CA":"Dentro de límites STC";
+  return !e?"Sin módulos":e.hybrid?(e.failures?"Escenario virtual fuera de alcance":e.uncertain?"Evidencia parcial":"Comparación agregada consistente"):e.failures?"Fuera de límites STC":e.uncertain?"Ficha por confirmar":e.clipping?"Revisar potencia CA":"Dentro de límites STC";
  }
  function eLink(el,url,title){var a=element("a","",title+" ↗");a.href=url;a.target="_blank";a.rel="noopener noreferrer";el.append(a)}
  function eChips(id,values){var t=qs(id);t.replaceChildren();values.forEach(function(s){t.append(element("span","",s))})}
@@ -1559,12 +1597,29 @@ if("IntersectionObserver" in window){
   rows.forEach(function(row){var item=element("div","q-evidence-card");item.dataset.state=row[2]||"pending";item.append(element("small","",row[0]),element("b","",row[1]));el.append(item);});
  }
  function renderElectrical(r){
+  var isHybrid=qs("q-storage").value!=="none",e=r&&r.electrical;
+  qs("q-grid-inv-field").hidden=isHybrid;qs("q-tech-electrical").hidden=isHybrid;
+  qs("q-inverter").disabled=isHybrid||!r||!r.count;qs("q-array").disabled=isHybrid||!r||!r.count;
+  label("q-cost-inverter-label",isHybrid?"Inversor híbrido (MXN)":"Inversor de red (MXN)");
+  label("cs-invertercost-label",isHybrid?"Inversor híbrido":"Inversor de red");
+  label("q-conversion-name",e?e.inv.name:isHybrid?"Referencia híbrida":"Referencia de red");
+  label("q-conversion-detail",isHybrid?"Este escenario utiliza una única referencia híbrida para convertir la energía del sol y del almacenamiento. El presupuesto y las escenas usan el mismo modelo. La configuración real requiere revisión.":"Sin almacenamiento, la referencia de red convierte energía solar para el consumo. Si más tarde seleccionas batería, cambiarán automáticamente el equipo y el presupuesto.");
+  evidenceCards("q-conversion-checks",e?[["Tipo de escenario",isHybrid?"Híbrido · con almacenamiento":"Interconexión · sin batería","pass"],["Comparación académica",electricalStatus(e),e.failures?"fail":e.uncertain?"pending":"pass"],["Validación física","Por realizar","pending"]]:[]);
+  if(isHybrid){
+   qs("q-inverter-evidence-links").replaceChildren();
+   evidenceCards("q-inverter-evidence",e?e.checks.map(function(c){return [c[0],c[1]?"Consistente en el modelo":"Revisar",c[1]?"pass":"fail"]}):[]);
+   label("q-inverter-doc-note",e?e.info.h.proof+" · Comparación agregada de la potencia y energía; no incluye evaluación de conexiones físicas.":"Completa la propuesta.");
+   if(e){eLink(qs("q-inverter-evidence-links"),e.inv.spec,"Ficha del híbrido");eLink(qs("q-inverter-evidence-links"),e.info.h.source,"Referencia documental de la pareja");eLink(qs("q-inverter-evidence-links"),e.inv.url,"Precio comercial");
+    label("q-inv-budget",e.inv.name+" · "+e.info.h.price+". Incluido una sola vez en el presupuesto; puedes editarlo.");
+   }else label("q-inv-budget","");
+   return;
+  }
   var selector=qs("q-array"),previous=selector.value;
   selector.replaceChildren();var auto=element("option","","Exploración automática");auto.value="auto";selector.append(auto);
   if(r&&r.count)equalGroups(r.count).forEach(function(groups){var opt=element("option","",groups+" grupo"+(groups===1?"":"s")+" de "+r.count/groups+" módulo(s)");opt.value=String(groups);selector.append(opt)});
   selector.value=Array.from(selector.options).some(function(o){return o.value===previous})?previous:"auto";
   selector.disabled=!r||!r.count;qs("q-inverter").disabled=selector.disabled;
-  var e=electricalResult(r,selector.value,qs("q-inverter").value);
+  e=r&&r.electrical;
   ["q-e-tiles","q-e-module-links","q-e-inv-links","q-e-checks"].forEach(function(id){qs(id).replaceChildren()});
   eChips("q-e-module-values",[]);eChips("q-e-inv-specs",[]);
   ["q-e-module","q-e-arrangement","q-e-vmp","q-e-voc","q-e-imp","q-e-isc","q-e-power","q-e-string","q-e-inv-name"].forEach(function(id){label(id,"—")});
@@ -1611,8 +1666,8 @@ if("IntersectionObserver" in window){
   function storageFields(){
   var active=qs("q-storage").value!=="none";
   qs("st-bank-fields").hidden=!active;qs("q-batt-load").disabled=!active;qs("q-batt-hours").disabled=!active;
-  qs("q-cost-battery").disabled=!active;qs("q-cost-battery").min=active?".01":"0";qs("q-cost-converter").disabled=!active;qs("st-converter-cost").hidden=!active;
-  if(!active){qs("q-cost-battery").value="0";qs("q-cost-converter").value="";}
+  qs("q-cost-battery").disabled=!active;qs("q-cost-battery").min=active?".01":"0";qs("q-cost-converter").disabled=true;qs("st-converter-cost").hidden=true;qs("q-cost-converter").value="";
+  if(!active){qs("q-cost-battery").value="0";}
   return active;
  }
  var batteryPreviewResult=null;
@@ -1639,7 +1694,7 @@ if("IntersectionObserver" in window){
   label("q-store-daily",fmt(r.scenario.tot.discharge/30,2)+" kWh/día");
  }
  function missingCostNames(r){
-  var names=["Inversor","Baterías (precio total)","Materiales y mano de obra","Equipo adicional para baterías"];
+  var names=["Inversor","Baterías (precio total)","Materiales y mano de obra","No aplica"];
   return names.filter(function(_,i){return r.costs[i]===null});
  }
  function renderStorage(r){
@@ -1648,15 +1703,15 @@ if("IntersectionObserver" in window){
   if(b){
    var isAlp=b.m.id==="alp";
    var info=hybridEvidence(r),h=info.h;
-   label("q-hybrid-title",h.name+" · referencia alternativa");
+   label("q-hybrid-title",h.name+" · referencia del escenario");
    evidenceCards("q-hybrid-evidence",[
     ["Equipo y batería",h.proof,h.proofLevel==="manufacturer"?"pass":"pending"],
     ["Potencia de equipos prioritarios",fmt(b.load,2)+" kW frente a referencia CA "+fmt(h.ac,0)+" kW",info.demandOK?"pass":"fail"],
     ["Potencia solar total",!info.hasPanels?"Sin módulos":info.pvOK===null?"Falta evaluar límites FV de esta referencia":fmt(info.power,2)+" de "+fmt(h.pv,0)+" kWp nominales",!info.hasPanels||info.pvOK===null?"pending":info.pvOK?"pass":"fail"],
     ["Alcance documental de energía",info.countOK?"Dentro de la capacidad nominal documentada":"Excede la capacidad respaldada por la fuente",info.countOK?"pass":"fail"]
    ]);
-   label("q-hybrid-review",(info.pvOK===false||!info.demandOK||info.countOK===false?"El escenario virtual excede al menos una referencia publicada. No es una propuesta confirmada. ":"La pareja de equipos tiene evidencia documental; no acredita que esta propuesta completa sea compatible. ")+"Quedan pendientes límites reales, comunicación, protecciones y revisión profesional.");
-   label("q-hybrid-price",h.price+". Consulta "+referenceDate+". La cifra se muestra por separado en el paso 4; la reserva del presupuesto original sigue siendo un supuesto editable.");
+   label("q-hybrid-review",(!r.electrical||r.electrical.failures?"El escenario virtual excede al menos una comprobación energética o documental. No es una propuesta confirmada. ":"La pareja de equipos tiene evidencia documental; no acredita que esta propuesta completa sea compatible. ")+"Quedan pendientes límites reales, comunicación, protecciones y revisión profesional.");
+   label("q-hybrid-price",h.price+". Consulta "+referenceDate+". La cifra de referencia se usa en el inversor del paso 4, con el IVA del ejercicio y sin duplicar el equipo.");
    qs("q-hybrid-price-links").replaceChildren();eLink(qs("q-hybrid-price-links"),h.priceURL,"Precio publicado de referencia");eLink(qs("q-hybrid-price-links"),h.spec,"Hoja de datos del híbrido");
    label("q-bank-doc-scope",h.capacityNote+" Tu escenario: "+fmt(b.nominal,2)+" kWh. La comparación no indica una configuración física.");
    qs("q-bank-doc-link").replaceChildren();eLink(qs("q-bank-doc-link"),h.capacitySource,"Documento de capacidad");
@@ -1668,12 +1723,16 @@ if("IntersectionObserver" in window){
    ]);
    qs("q-bank-capacity-fill").style.width=(100*b.delivery/b.nominal)+"%";
    qs("q-bank-capacity-track").setAttribute("aria-label",fmt(100*b.delivery/b.nominal,1)+" por ciento de capacidad nominal estimada como útil");
+   var blocks=qs("q-bank-blocks");blocks.replaceChildren();
+   for(var i=0;i<Math.min(b.count,8);i++){var tile=element("span","q-bank-block",String(i+1));tile.setAttribute("aria-label","Bloque de capacidad "+(i+1));blocks.append(tile);}
+   if(b.count>8)blocks.append(element("span","q-bank-block-more","+"+(b.count-8)+" bloques"));
+   label("q-bank-blocks-note",b.count+" bloques virtuales de capacidad · "+fmt(b.nominal,2)+" kWh nominales en total. Se visualiza la energía, no el cableado.");
    label("q-bank-capacity-note",fmt(b.nominal-b.delivery,2)+" kWh quedan fuera de la energía útil estimada por profundidad de descarga y pérdidas supuestas. Es una visualización de capacidad, no un esquema de conexiones.");
 
    var proof=qs("q-bank-proof");proof.dataset.state=isAlp?"manufacturer":"provider";
    label("q-bank-proof",isAlp?"Combinación en lista oficial":"Combinación en catálogo");
    label("q-bank-pair",isAlp?"Growatt ALP 5.0L-E2-US + Growatt SPH 10000TL-HU-US: combinación incluida en la lista de baterías aprobadas del fabricante.":"EPCOM Power Line RES20010K + Sol-Ark 8K2P: combinación incluida en el kit comercial SYSCOM KITHYBRID8KSOL.");
-   label("q-bank-pair-note","La referencia documenta la familia de batería con su equipo híbrido; no sustituye el inversor X2 ni modifica los costos calculados de esta propuesta. El modelo representa "+b.count+" módulo(s), "+fmt(b.nominal,2)+" kWh nominales y "+fmt(b.delivery,2)+" kWh útiles a carga completa. La cantidad y los límites reales necesitan revisión profesional.");
+   label("q-bank-pair-note","La referencia híbrida sustituye al inversor de red en esta precotización y en el recorrido. El modelo representa "+b.count+" módulo(s), "+fmt(b.nominal,2)+" kWh nominales y "+fmt(b.delivery,2)+" kWh útiles a carga completa. La cantidad y los límites reales necesitan revisión profesional.");
    if(isAlp){eLink(pairLinks,"https://us.growatt.com/upload/file/SPH_10kTL_HU%28-US%29_compatible_battery_list.pdf","Lista oficial Growatt · 05/11/2024")}
    else{eLink(pairLinks,"https://betaweb.syscom.mx/products/238195","Kit comercial SYSCOM");eLink(pairLinks,"https://betaweb.syscom.mx/products/232268","Referencia inversor Sol-Ark")}
    eLink(pairLinks,h.spec,"Ficha oficial del híbrido");
@@ -1692,11 +1751,11 @@ if("IntersectionObserver" in window){
   var a=auditedModules[r.m.id],e=r.electrical,info=hybridEvidence(r),links=qs("q-final-evidence-links");
   links.replaceChildren();
   evidenceCards("q-final-evidence",[
-   ["Paneles e inversor",!e?"Sin módulos":e.failures?"No supera todos los filtros":e.uncertain?"Filtros superados; ficha pendiente":"Filtros nominales superados",!e?"pending":e.failures?"fail":e.uncertain?"pending":"pass"],
-   ["Almacenamiento",!info?"No solicitado":info.h.name+" · referencia documental",info?"pending":"pass"],
+   ["Paneles e inversor",!e?"Sin módulos":e.failures?"No supera todos los filtros":e.uncertain?"Controles superados; ficha pendiente":e.hybrid?"Comparación agregada consistente":"Filtros nominales superados",!e?"pending":e.failures?"fail":e.uncertain?"pending":"pass"],
+   ["Almacenamiento",!info?"No solicitado":info.h.name+" · referencia del modelo",info?"pending":"pass"],
    ["Catálogo y precio","SKU Pallet y captura del profesor · "+referenceDate,a.state==="manufacturer"?"pass":"pending"]
   ]);
-  label("q-final-disclaimer","El precio del pallet se tomó de las capturas en pesos y se distingue del precio público sugerido en dólares. "+(info?"La conversión adicional aún es una provisión; la alternativa híbrida no está incorporada como equipo confirmado. ":"")+"El estudio completo es preliminar, no una autorización de instalación.");
+  label("q-final-disclaimer","El precio del pallet se tomó de las capturas en pesos y se distingue del precio público sugerido en dólares. "+(info?"La referencia híbrida del escenario aparece en la simulación y el presupuesto una sola vez; no confirma una instalación. ":"")+"El estudio completo es preliminar, no una autorización de instalación.");
   eLink(links,r.m.url,"Pallet SYSCOM");eLink(links,a.link,"Ficha / certificado del módulo");
   if(e)eLink(links,e.inv.spec,"Ficha del inversor");
   if(info){eLink(links,info.h.source,"Evidencia de la pareja híbrida");eLink(links,info.h.spec,"Referencia técnica híbrida");}
@@ -1718,8 +1777,8 @@ if("IntersectionObserver" in window){
   return [
    {title:"Balance de energía",status:all?"pass":"fail",badge:all?"Consistente":"Revisar cálculo",description:all?checks.length+" comprobaciones matemáticas del consumo, generación y almacenamiento son consistentes.":"Los resultados presentan una discrepancia numérica."},
    {title:"Documentación del módulo",status:a.state==="manufacturer"?"pass":"pending",badge:a.state==="manufacturer"?"Corroborada":"Por confirmar",description:a.state==="manufacturer"?"Datos nominales respaldados por ficha o certificado del fabricante.":"La familia y la referencia del proveedor están documentadas; falta corroborar la revisión exacta."},
-   {title:"Comparación nominal con inversor",status:!e?"pending":e.failures?"fail":e.uncertain||e.clipping?"pending":"pass",badge:!e?"Sin evaluar":e.failures?"Fuera del modelo":e.uncertain||e.clipping?"Revisar":"Evaluación nominal",description:!e?"No hay módulos para comparar.":e.failures?"No supera todos los filtros académicos.":e.uncertain?"Supera los filtros nominales; existen revisiones comerciales pendientes.":"Los filtros nominales se evalúan con la ficha, no con mediciones del inmueble."},
-   {title:"Referencia de almacenamiento",status:!info?"na":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK?"fail":info.h.proofLevel==="manufacturer"?"pass":"pending",badge:!info?"Sin batería":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK?"Revisar":info.h.proofLevel==="manufacturer"?"Pareja documentada":"Referencia de proveedor",description:!info?"No se solicita almacenamiento.":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK?"El escenario virtual no está cubierto por las referencias comparadas.":info.h.proofLevel==="manufacturer"?"Existe una pareja incluida en la lista oficial; los límites del sistema real aún requieren validación.":"El par figura en un kit comercial; falta confirmación oficial completa de la variante."},
+   {title:e&&e.hybrid?"Comparación agregada del híbrido":"Comparación nominal con inversor",status:!e?"pending":e.failures?"fail":e.uncertain||e.clipping?"pending":"pass",badge:!e?"Sin evaluar":e.failures?"Fuera del modelo":e.uncertain||e.clipping?"Revisar":e.hybrid?"Comparación agregada":"Evaluación nominal",description:!e?"No hay módulos para comparar.":e.failures?"No supera todos los filtros académicos.":e.uncertain?"Supera los filtros nominales; existen revisiones comerciales pendientes.":"Los filtros del modelo se evalúan con fuentes documentales, no con mediciones del inmueble."},
+   {title:"Referencia de almacenamiento",status:!info?"na":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK||info.b.delivery+1e-8<info.b.target||info.b.load>r.scenario.chargeLimit+1e-8?"fail":info.h.proofLevel==="manufacturer"?"pass":"pending",badge:!info?"Sin batería":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK||info.b.delivery+1e-8<info.b.target||info.b.load>r.scenario.chargeLimit+1e-8?"Revisar":info.h.proofLevel==="manufacturer"?"Pareja documentada":"Referencia de proveedor",description:!info?"No se solicita almacenamiento.":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK||info.b.delivery+1e-8<info.b.target||info.b.load>r.scenario.chargeLimit+1e-8?"El escenario virtual no está cubierto por las referencias comparadas.":info.h.proofLevel==="manufacturer"?"La referencia seleccionada está en la lista oficial y las comprobaciones energéticas pasan; queda por validar el sistema real.":"El par figura en un kit comercial; falta confirmación oficial completa de la variante."},
    {title:"Revisión del inmueble",status:"pending",badge:"Por realizar",description:"Temperatura, condiciones de la red, revisión estructural, protecciones y requisitos locales se comprueban fuera del cotizador."}
   ];
  }
@@ -1740,17 +1799,17 @@ if("IntersectionObserver" in window){
   evidenceCards("q-quality-matrix",checks.map(function(x){return [x.title,x.badge,x.status==="na"?"pending":x.status]}));
   label("q-quality-intro","Distinguimos lo que comprobamos en el modelo de lo que necesita revisión profesional. Una propuesta transparente te ayuda a tomar mejores decisiones.");
   label("q-quality-next",checks.some(function(x){return x.status==="fail"})?"Revisar los escenarios señalados; no presentar el presupuesto como una instalación confirmada.":"Confirmar especificaciones, condiciones reales, precio y alcance con personal calificado.");
-  var price=hybridBudgetReference(r,optional("q-fx")===null?budgetFX:num("q-fx"));
+  var price=r.electrical&&r.electrical.hybrid?hybridBudgetReference(r,optional("q-fx")===null?budgetFX:num("q-fx")):null;
   if(price){budget.hidden=false;label("q-hybrid-budget-name",price.h.name+" · "+price.h.price);
    label("q-hybrid-budget-cost",price.taxUnknown?money(price.low)+" – "+money(price.high):money(price.low));
-   label("q-hybrid-budget-tax",price.taxUnknown?"Rango de referencia: si el importe publicado incluye o no el IVA de "+fmt(r.iva,2)+"% utilizado en el ejercicio. El proveedor no indica IVA en la ficha consultada.":"Conversión con el tipo de cambio editable y el IVA del ejercicio. No incluye envío, montaje ni otros materiales.");
+   label("q-hybrid-budget-tax",price.taxUnknown?"El cálculo automático usa el extremo superior del rango como provisión conservadora (IVA no confirmado). Si conoces el precio final, edita el campo Inversor.":"Conversión con el tipo de cambio e IVA editables. El valor se incluye en el campo Inversor; no incluye envío, montaje ni otros materiales.");
    var links=qs("q-hybrid-budget-links");links.replaceChildren();eLink(links,price.h.priceURL,"Consultar precio publicado");eLink(links,price.h.spec,"Consultar ficha técnica");
   }
  }
  var costIds=["q-cost-inverter","q-cost-battery","q-cost-install","q-cost-converter"];
- var budgetFX=19.74,conversionUSD=812.95;
+ var budgetFX=19.74;
  function defaultCostFlags(){return Object.fromEntries(costIds.map(function(id){return [id,true]}))}
- function costOrigin(id){return qs(id).disabled?"No aplica":!qs(id).value?"Pendiente":state.referenceCosts[id]?(id==="q-cost-install"||id==="q-cost-converter"?"Provisión estimada":"Referencia SYSCOM estimada"):"Precio ingresado por ti";}
+ function costOrigin(id){return qs(id).disabled?"No aplica":!qs(id).value?"Pendiente":state.referenceCosts[id]?(id==="q-cost-install"?"Provisión estimada":id==="q-cost-inverter"&&qs("q-storage").value==="alp"?"Referencia PGI Energy + IVA supuesto":"Referencia SYSCOM estimada"):"Precio ingresado por ti";}
  function budgetAmount(r,i){return r.costs[i]===null?"Pendiente":money(r.costs[i])+" · "+costOrigin(costIds[i]);}
  function roundupHundred(v){return Math.ceil(v/100)*100;}
  function fmt(v,dec){return Number(v).toLocaleString("es-MX",{maximumFractionDigits:dec===undefined?1:dec,minimumFractionDigits:0})}
@@ -1895,11 +1954,9 @@ if("IntersectionObserver" in window){
   state.costKeys=keys;
   if(changed.length)state.costReview="Cambió la propuesta: actualizamos la estimación de "+changed.join(", ")+". Si tienes un nuevo precio, puedes editarlo.";
   var fx=optional("q-fx");if(fx===null)fx=budgetFX;
-  var factor=1+iva/100,invRef=e?e.inv.price*fx*factor:null,battRef=storage?storage.price*fx*factor:null;
+  var factor=1+iva/100,invRef=e?e.inv.price*(e.inv.priceCurrency==="MXN"?1:fx)*factor:null,battRef=storage?storage.price*fx*factor:null;
   var installRef=selected.count>0&&invRef!==null?roundupHundred(Math.max(12000,(selected.allocated*factor+invRef)*.5)):null;
-  var powerRef=storage&&e?Math.max(storage.load,Math.min(e.inv.ac/1000,storage.nominal*.5)):0;
-  var converterRef=storage&&e?roundupHundred(conversionUSD*Math.max(1,powerRef/3)*fx*factor):null;
-  var refs=[invRef,battRef,installRef,converterRef];
+  var refs=[invRef,battRef,installRef,0];
   costIds.forEach(function(id,i){
    if(!state.referenceCosts[id]||qs(id).disabled)return;
    qs(id).value=refs[i]!==null?refs[i].toFixed(2):"";
@@ -1913,8 +1970,10 @@ if("IntersectionObserver" in window){
   var projects=compareProjects(catalog.map(function(m){return projectFor(m,kwh,hsp,area,target,basis,iva)}),priority);
   // First meet the customer's nominal energy objective, then prioritize academically admissible
   // comparisons and corroborated sources. Manual choices remain respected.
+  var storage=storageActive?SolarScenario.bank(qs("q-storage").value,num("q-batt-load"),num("q-batt-hours")):null;
+  if(storageActive&&!storage)return null;
   var invChoice=qs("q-inverter").value,groupChoice=qs("q-array").value;
-  projects.forEach(function(p){p.audit=electricalResult(p,groupChoice,invChoice)});
+  projects.forEach(function(p){p.audit=quoteElectrical(p,storage,groupChoice,invChoice)});
   if(selection==="auto"){
    projects.sort(function(a,b){
     function rank(p){return !p.audit?3:p.audit.failures?2:p.audit.uncertain?1:0}
@@ -1925,12 +1984,10 @@ if("IntersectionObserver" in window){
   }
   var selected=selection==="auto"?projects[0]:projects.find(function(p){return p.m.id===selection})||projects[0];
   var rate=num("q-tariff"),bill=optional("q-bill"),share=num("q-share");
-  var storage=storageActive?SolarScenario.bank(qs("q-storage").value,num("q-batt-load"),num("q-batt-hours")):null;
-  if(storageActive&&!storage)return null;
   var electrical=selected.audit;
   syncQuoteCosts(selected,electrical,storage,iva);
   var costs=costIds.map(optional);
-  if(!storageActive){costs[1]=0;costs[3]=0;}
+  costs[3]=0;if(!storageActive)costs[1]=0;
   var scenario=SolarScenario.simulate({kind:state.kind,kwh,power:selected.power,hsp,inverterAC:electrical?electrical.inv.ac/1000:0,share,storage});
   var econ=economic(kwh,scenario,rate,bill,selected.panelCost,costs,selected.count);
   return Object.assign({kwh,hsp,area,target,iva,basis,priority,selection,projects,pw:selected.m.w,rate,bill,share,costs,storage,electrical,scenario,inventory:state.kind==="aula"?inventory():null},selected,{potentialGeneration:selected.generation,generation:scenario.tot.generation},econ);
@@ -2019,11 +2076,11 @@ if("IntersectionObserver" in window){
   label("cs-coverage",fmt(pct,1)+"%");qs("cs-coverage-fill").style.width=pct+"%";
   label("cs-energy","Tu consumo sigue siendo de "+fmt(r.kwh,1)+" kWh al mes. En esta simulación, "+fmt(r.covered,1)+" kWh podrían venir de la energía solar aprovechada"+(r.storage?" o almacenada":"")+", y "+fmt(r.remaining,1)+" kWh de la red. Los kWh son unidades de electricidad.");
   label("cs-panels",r.count?r.count+" paneles "+r.m.name+" de "+r.m.w+" W cada uno. Captan la luz solar para generar electricidad. El catálogo se basa en módulos disponibles en presentación pallet.":"Ningún panel dimensionado todavía.");
-  label("cs-inverter",r.electrical?r.electrical.inv.name+". Es el equipo que convierte la electricidad de los paneles en una forma que puede usar el inmueble. Su compatibilidad requiere revisión.":"Todavía no hay un inversor evaluado.");
+  label("cs-inverter",r.electrical?r.electrical.inv.name+(r.electrical.hybrid?". Representa tanto la conversión solar como el aprovechamiento de energía almacenada; aparece una sola vez en el presupuesto.":". Transforma la electricidad solar en energía aprovechable para el inmueble.")+" Su compatibilidad real requiere revisión.":"Todavía no hay un inversor evaluado.");
   label("cs-storage",r.storage?r.storage.count+" módulo(s) de batería "+r.storage.m.name+" en el escenario virtual. Permitirían aprovechar parte del excedente solar más tarde. La autonomía depende de la energía guardada, del consumo y de los equipos compatibles; no garantiza respaldo en apagones.":"Sin baterías: por la noche, o si la energía solar no es suficiente, seguirías usando electricidad de la red.");
   label("cs-panelcost",money(r.panelCost));label("cs-known",money(r.known));
   label("cs-invertercost",budgetAmount(r,0));label("cs-batterycost",budgetAmount(r,1));label("cs-installcost",budgetAmount(r,2));label("cs-convertercost",budgetAmount(r,3));
-  qs("cs-batterycost-row").hidden=!r.storage;qs("cs-convertercost-row").hidden=!r.storage;
+  qs("cs-batterycost-row").hidden=!r.storage;qs("cs-convertercost-row").hidden=true;
   label("cs-total",r.investment===null?"Pendiente":money(r.investment));label("cs-annual",money(r.annual));
   label("cs-payback",r.years===null?(r.investment===null?"Pendiente":"Sin ahorro para recuperarlo"):fmt(r.years,1)+" años");
   var missing=missingCostNames(r),pending=r.investment===null;
@@ -2033,19 +2090,23 @@ if("IntersectionObserver" in window){
   missing.forEach(function(name){qs("cs-pending-list").append(element("li","",name+" · por cotizar"));});
   qs("cs-complete-costs").textContent=r.count?"Completar costos pendientes →":"Revisar superficie y paneles →";
   qs("cs-complete-costs").dataset.destination=r.count?"costs":"panels";
-  label("cs-budgetnote",pending?"Ya tienes un subtotal conocido. El precio total y el tiempo de recuperación solo se calculan al completar todos los costos necesarios; no se toman los pendientes como cero.":"El total incluye referencias de catálogo, provisiones y los precios que modificaste. Es una estimación, no una oferta: montaje y conversión requieren validación. Los ahorros y la recuperación no incluyen mantenimiento ni cambios de tarifa.");
+  label("cs-budgetnote",pending?"Ya tienes un subtotal conocido. El precio total y el tiempo de recuperación solo se calculan al completar todos los costos necesarios; no se toman los pendientes como cero.":"El total incluye referencias comerciales, una provisión de montaje y tus cambios. Se incluye un único inversor; es una estimación, no una oferta ni una aprobación de instalación. Los ahorros y la recuperación no incluyen mantenimiento ni cambios de tarifa.");
   label("cs-review",(r.count?(r.count<r.needed?"El espacio indicado limita la cantidad de paneles y puede impedir alcanzar tu meta. ":"")+(r.electrical&&(r.electrical.failures||r.electrical.uncertain||r.electrical.clipping)?"El escenario eléctrico no está confirmado; los importes y ahorros son solo hipotéticos. ":""):"Aún no se ha dimensionado un sistema. ")+"Los resultados dependen de las condiciones reales de sol, consumo y tarifa; no garantizan un ahorro específico ni un recibo de cero pesos.");
  }
  function reviewState(r){
   if(!r||!r.electrical)return {status:"pending",tag:"SIN EVALUAR",title:"Aún no hay un sistema evaluado",desc:"Completa los datos y revisa el dimensionamiento.",count:0};
   var e=r.electrical,ok=e.checks.length-e.failures;
+  if(e.hybrid){
+   if(e.failures)return {status:"fail",tag:"REVISAR ESCENARIO",title:"El modelo híbrido no cubre todas las comprobaciones",desc:"El recorrido y el presupuesto son hipotéticos. Revisa las necesidades y las fuentes, no una instalación física.",count:ok,total:e.checks.length};
+   return {status:"pending",tag:"REFERENCIA HÍBRIDA DOCUMENTADA",title:"Comparación energética consistente",desc:e.uncertain?"Los controles agregados pasan; la referencia comercial o variante requiere confirmación adicional.":"Los controles agregados y la pareja documentada respaldan la precotización académica. Falta validar el inmueble y las especificaciones eléctricas reales.",count:ok,total:e.checks.length};
+  }
   if(e.failures)return {status:"fail",tag:"ESCENARIO NO CONFIRMADO",title:"La combinación no cumple todos los filtros nominales",desc:"Los resultados de energía y presupuesto son hipotéticos. No se debe presentar esta combinación como solución aprobada.",count:ok};
   if(e.uncertain||e.clipping||r.storage)return {status:"pending",tag:"REQUIERE REVISIÓN",title:"Los filtros nominales pasan; faltan datos por validar",desc:e.uncertain?"Hay datos de placa o revisiones comerciales por confirmar.":r.storage?"El almacenamiento es virtual: falta validar el sistema de conversión compatible.":"La potencia nominal de los módulos puede producir recortes; el modelo horario contempla el límite CA.",count:ok};
   return {status:"pass",tag:"FILTROS NOMINALES CUMPLIDOS",title:"El escenario pasa los filtros del modelo",desc:"No es una verificación física ni aprobación de instalación; la revisión profesional sigue pendiente.",count:ok};
  }
  function renderGuided(r){
   var step=state.step,part=state.part,review=reviewState(r);
-  qs("q-review").dataset.status=review.status;label("q-review-tag",review.tag);label("q-review-title",review.title);label("q-review-desc",review.desc);label("q-review-count",review.count+" de 7 filtros nominales");qs("q-review-fill").style.width=(100*review.count/7)+"%";
+  qs("q-review").dataset.status=review.status;label("q-review-tag",review.tag);label("q-review-title",review.title);label("q-review-desc",review.desc);label("q-review-count",review.count+" de "+(review.total||7)+" controles del modelo");qs("q-review-fill").style.width=(100*review.count/(review.total||7))+"%";
   label("q-quick-panels",r?money(r.panelCost):"—");label("q-quick-total",r&&r.investment!==null?money(r.investment):"Pendiente");
   label("q-inv-cost-origin",costOrigin("q-cost-inverter"));
   label("q-batt-cost-origin",costOrigin("q-cost-battery"));label("q-install-origin",costOrigin("q-cost-install"));label("q-converter-origin",costOrigin("q-cost-converter"));
@@ -2059,7 +2120,7 @@ if("IntersectionObserver" in window){
   if(step===1)content=["Tu espacio, tu energía","El tipo de inmueble cambia los ejemplos de consumo y el recorrido visual.","Inmueble elegido",loc[0],"Siguiente paso","Consumo","Esta imagen representa el entorno de tu proyecto. Después podrás comparar el antes y el después."];
   else if(step===2)content=["¿Cuánta energía necesitas?","Tu consumo determina la escala de la propuesta.","Consumo del mes",r?fmt(r.kwh,2)+" kWh":"—","Gasto previo estimado",r?money(r.before):"—","Si tienes un recibo bimestral, convierte su consumo a un promedio mensual antes de capturarlo."];
   else if(step===3&&part===0)content=["La energía que podrías generar","El número de paneles responde al consumo, las horas solares pico y el espacio.","Paneles propuestos",r?String(r.count):"—","Producción mensual modelada",r?fmt(r.generation,1)+" kWh":"—","Más sol o espacio puede favorecer la producción, pero no toda generación se convierte en ahorro."];
-  else if(step===3&&part===1)content=["El inversor da sentido a la energía",review.title,"Equipo evaluado",r&&r.electrical?r.electrical.inv.name.replace("Growatt ",""):"—","Filtros nominales",review.count+" / 7","El inversor transforma la electricidad solar al tipo de energía que utiliza el inmueble. La comparación es preliminar."];
+  else if(step===3&&part===1)content=["El inversor da sentido a la energía",review.title,"Equipo evaluado",r&&r.electrical?r.electrical.inv.name.replace("Growatt ",""):"—","Controles del modelo",review.count+" / "+(review.total||7),"El inversor transforma la electricidad solar al tipo de energía que utiliza el inmueble. La comparación es preliminar."];
   else if(step===3)content=["¿Qué ocurre cuando cae el sol?","Puedes explorar la energía que se guarda durante el día.","Energía útil",b?fmt(b.delivery,2)+" kWh":"Sin batería","Tiempo estimado con batería llena",b?durationText(b.autonomy):"Red eléctrica","El reloj muestra el almacenamiento y la demanda del escenario virtual. No garantiza respaldo en un apagón."];
   else if(part===0)content=["Entiende tus costos","Ya estimamos los precios según tu propuesta.","Subtotal conocido",r?money(r.known):"—","Total estimado",r&&r.investment!==null?money(r.investment):"Pendiente","Puedes usar los valores estimados o reemplazarlos por precios que conozcas."];
   else if(part===1)content=["Compara tu gasto","El ahorro depende de cuánto consumo se sustituye por energía solar.","Antes / mes",r?money(r.before):"—","Ahorro potencial / mes",r?money(r.savings):"—","La electricidad consumida no desaparece: cambia su origen."];
@@ -2120,7 +2181,7 @@ if("IntersectionObserver" in window){
   qs("q-barconsumption").style.width=Math.min(100,100*r.kwh/max)+"%";
   qs("q-bargeneration").style.width=Math.min(100,100*r.generation/max)+"%";
   label("q-barconslabel",fmt(r.kwh,1)+" kWh");label("q-bargenlabel",fmt(r.generation,1)+" kWh");
-  var rec="Pre-dimensionamiento: "+r.count+" módulos "+r.m.name+" de "+r.m.w+" W ("+fmt(r.power,3)+" kWp). "+reason(r)+" "+(r.electrical&&r.electrical.failures?"El escenario no supera todos los filtros; la recomendación es solo académica. ":"")+(r.generation>r.kwh?"La generación supera el consumo en "+fmt(r.generation-r.kwh,2)+" kWh/mes. ":"")+"El costo de módulos es referencial. Consulta la evaluación nominal del inversor en el paso 3; la compatibilidad definitiva sigue pendiente. "+(r.storage?"El almacenamiento es un escenario virtual con conversión adicional por confirmar.":"Sistema sin almacenamiento.")+"";
+  var rec="Pre-dimensionamiento: "+r.count+" módulos "+r.m.name+" de "+r.m.w+" W ("+fmt(r.power,3)+" kWp). "+reason(r)+" "+(r.electrical&&r.electrical.failures?"El escenario no supera todos los filtros; la recomendación es solo académica. ":"")+(r.generation>r.kwh?"La generación supera el consumo en "+fmt(r.generation-r.kwh,2)+" kWh/mes. ":"")+"El costo de módulos es referencial. Consulta la evaluación nominal del inversor en el paso 3; la compatibilidad definitiva sigue pendiente. "+(r.storage?"El almacenamiento usa la referencia híbrida elegida en el modelo energético; queda pendiente la validación física.":"Sistema sin almacenamiento.")+"";
   label("q-recommend",rec);
   qs("q-panels").replaceChildren();
   for(var i=0;i<Math.min(r.count,12);i++){var tile=element("i","q-solar");tile.title="Representación de un módulo";qs("q-panels").append(tile)}
@@ -2208,22 +2269,24 @@ scene.addEventListener("pointerup",function(){active=false});scene.addEventListe
   }
   rows.push(["Horas solares pico",fmt(r.hsp,1)+" h/día"],["Área útil de techo",fmt(r.area,1)+" m²"],["Modelo comercial",r.m.name+" · "+r.m.sku],["Potencia nominal del módulo",r.m.w+" W"],["Dimensiones",fmt(r.m.l,3)+" × "+fmt(r.m.width,3)+" m"],["Cantidad propuesta",r.count+" paneles (meta requiere "+r.needed+")"],["Superficie de módulos",fmt(r.space,2)+" m²"],["Potencia instalada",fmt(r.power,3)+" kWp"],["Generación estimada",fmt(r.generation,2)+" kWh/mes"],["Aprovechamiento supuesto",r.share+"% de la generación"],["Energía de red sustituida",fmt(r.covered,2)+" kWh/mes"],["Cobertura estimada",fmt(r.covered/r.kwh*100,1)+"%"],["Energía solar sin valor económico",fmt(r.excess,2)+" kWh/mes"],["Costo por kWh ingresado",money(r.rate)+"/kWh"],["Importe mensual previo",money(r.before)+(r.bill===null?" (estimación)":" (capturado)")],["Importe mensual posterior estimado",money(r.after)],["Ahorro potencial mensual",money(r.savings)],["Ahorro potencial anual",money(r.annual)],
    ["Precio del pallet de "+r.m.pieces+" módulos (sin IVA)",money(r.m.price)],["Costo unitario equivalente (sin IVA)",money(r.m.price/r.m.pieces)],["Pallets completos / sobrantes",r.pallets+" / "+r.leftover+" módulos"],["Base seleccionada",r.basis==="pallet"?"Compra de pallets completos":"Prorrateo de inventario"],["Impuesto supuesto sobre módulos ("+r.iva+"%)",money(r.tax)],["Subtotal módulos con IVA",money(r.panelCost)],["Inversor",budgetAmount(r,0)],["Baterías",budgetAmount(r,1)],["Montaje, protecciones, cableado e instalación",budgetAmount(r,2)],["Tipo de cambio usado",fmt(optional("q-fx")===null?budgetFX:optional("q-fx"),2)+" MXN/USD · referencia inicial FIX Banxico 04/12/2026"],["Supuesto de montaje","50% del precio de paneles instalados e inversor, mínimo $12,000 MXN, redondeado a $100; provisión, no precio oficial"],["Subtotal conocido",money(r.known)],["Inversión inicial completa estimada",r.investment===null?"Pendiente":money(r.investment)],["Recuperación simple",r.years===null?(r.investment===null?"Pendiente":"Sin recuperación"):fmt(r.years,1)+" años"]);
-  var e=electricalResult(r,qs("q-array").value,qs("q-inverter").value);
-  if(e){
+  var e=r.electrical;
+  if(e&&e.hybrid){
+   rows.push(["Referencia de conversión del escenario",e.inv.name+" · híbrido, "+fmt(e.inv.ac/1000,2)+" kW nominales"],["Comparación académica",electricalStatus(e)+" · "+(e.checks.length-e.failures)+"/"+e.checks.length+" controles; no es un diseño de instalación"],["Precio de referencia",e.info.h.price+" · incluido una sola vez"],["Ficha del inversor",e.inv.spec],["Proveedor del inversor",e.inv.url],["Evidencia de pareja y capacidad",e.info.h.source+" · "+e.info.h.capacitySource]);
+  }else if(e){
    rows.push(["Modelo conceptual STC",e.series+" en serie × "+e.groups+" grupos ideales; no es esquema de conexión"],["Vmp / Voc equivalentes",fmt(e.vmp,2)+" / "+fmt(e.voc,2)+" V"],["Imp / Isc equivalentes",fmt(e.imp,2)+" / "+fmt(e.isc,2)+" A"],["Imp por grupo virtual",fmt(e.m.imp,2)+" A"],["Inversor comercial evaluado",e.inv.name+" · "+fmt(e.inv.ac/1000,2)+" kW CA"],["Comparación nominal",electricalStatus(e)+" · "+(7-e.failures)+"/7 filtros STC; no es una aprobación de instalación"],["Precio de lista del inversor",inverterPrice(e.inv)+" antes de IVA; se convierte automáticamente salvo edición"],["Ficha eléctrica del módulo",e.m.url],["Ficha del inversor",e.inv.spec],["Proveedor del inversor",e.inv.url]);
    if(e.m.note)rows.push(["Dato de módulo por confirmar",e.m.note]);
    if(e.inv.note)rows.push(["Nota de ficha de inversor",e.inv.note]);
    if(e.clipping)rows.push(["Potencia CA", "Posible recorte de potencia no estimado."]);
   }else rows.push(["Comparación nominal", "No hay módulos para evaluar"]);
-  rows.push(["Método de análisis horario","30 días equivalentes; perfiles hipotéticos de demanda, intervalos 15 min; sin valoración de exportaciones."],["Generación aprovechada directamente",fmt(r.scenario.tot.direct,2)+" kWh/mes"],["Compra de red después",fmt(r.remaining,2)+" kWh/mes"],["Generación limitada por inversor",fmt(r.scenario.tot.clipping,2)+" kWh/mes de recorte modelado"],["Escenario de almacenamiento",r.storage?r.storage.m.name+" (simulación virtual; conversión bidireccional aún por seleccionar)":"Sin baterías"]);
-  if(r.storage){var b=r.storage;rows.push(["Banco virtual",b.count+" módulos · "+fmt(b.nominal,2)+" kWh nominales · "+b.m.v+" V y "+b.ah+" Ah equivalentes ideales"],["Energía útil a carga completa",fmt(b.delivery,2)+" kWh"],["Autonomía teórica",fmt(b.autonomy,1)+" h a "+fmt(b.load,2)+" kW; capacidad real no garantizada"],["Descarga útil modelada",fmt(r.scenario.tot.discharge,2)+" kWh/mes"],["Costo de módulos batería",inverterPrice({price:b.price})+" sin IVA; se convierte automáticamente salvo edición"],["Proveedor de batería",b.m.url],["Datos técnicos batería",b.m.spec],["Equipo de conversión adicional",budgetAmount(r,3)],["Base de conversión estimada","Reserva proporcional a potencia virtual, $812.95 USD/3 kW, mínimo una referencia, con IVA. No confirma equipo compatible."]);}
+  rows.push(["Método de análisis horario","30 días equivalentes; perfiles hipotéticos de demanda, intervalos 15 min; sin valoración de exportaciones."],["Generación aprovechada directamente",fmt(r.scenario.tot.direct,2)+" kWh/mes"],["Compra de red después",fmt(r.remaining,2)+" kWh/mes"],["Generación limitada por inversor",fmt(r.scenario.tot.clipping,2)+" kWh/mes de recorte modelado"],["Escenario de almacenamiento",r.storage?r.storage.m.name+" (simulación virtual; referencia híbrida seleccionada)":"Sin baterías"]);
+  if(r.storage){var b=r.storage;rows.push(["Banco virtual",b.count+" módulos · "+fmt(b.nominal,2)+" kWh nominales · "+b.m.v+" V y "+b.ah+" Ah equivalentes ideales"],["Energía útil a carga completa",fmt(b.delivery,2)+" kWh"],["Autonomía teórica",fmt(b.autonomy,1)+" h a "+fmt(b.load,2)+" kW; capacidad real no garantizada"],["Descarga útil modelada",fmt(r.scenario.tot.discharge,2)+" kWh/mes"],["Costo de módulos batería",inverterPrice({price:b.price})+" sin IVA; se convierte automáticamente salvo edición"],["Proveedor de batería",b.m.url],["Datos técnicos batería",b.m.spec]);}
   rows.forEach(function(pair){var tr=element("tr");pair.forEach(function(v){tr.append(element("td","",v))});tbody.append(tr)});
   label("q-print-intro","Fecha: "+new Date().toLocaleDateString("es-MX")+". Proyecto: "+kinds[state.kind].name+". Información para un análisis preliminar.");
   var hInfo=hybridEvidence(r);
   // Los renglones de la matriz se agregan al reporte generado desde la aplicación.
   validationMatrix(r).forEach(function(v){var tr=element("tr");tr.append(element("td","",v.title),element("td","",v.badge+" · "+v.description));tbody.append(tr)});
   var hPrice=hybridBudgetReference(r,optional("q-fx")===null?budgetFX:num("q-fx"));
-  if(hPrice){var tr=element("tr");tr.append(element("td","","Precio del híbrido de referencia (no sumado)"),element("td","",hPrice.h.price+" · "+hPrice.h.priceURL+" · Consultado "+referenceDate+". Precio e IVA sujetos a confirmación."));tbody.append(tr);}
+  if(hPrice){var tr=element("tr");tr.append(element("td","","Precio del híbrido de referencia (incluido en inversor)"),element("td","",hPrice.h.price+" · "+hPrice.h.priceURL+" · Consultado "+referenceDate+". Precio e IVA sujetos a confirmación."));tbody.append(tr);}
   label("q-print-source","Proveedor: SYSCOM. Consulta documental: "+referenceDate+". "+r.m.sku+" · "+r.m.pieces+" piezas · Captura del profesor: "+money(r.m.price)+" + IVA · MSRP público: "+inverterPrice({price:publicPalletUSD[r.m.id]})+" + IVA · "+r.m.url+" · Fabricante: "+auditedModules[r.m.id].link+" · "+auditedModules[r.m.id].note+(hInfo?" · Pareja híbrida de referencia: "+hInfo.h.name+" · "+hInfo.h.source+" · "+hInfo.h.spec+" · Precio y compatibilidad completa no confirmados.":""));
   label("q-print-note",reviewState(r).title+". "+reviewState(r).desc+" "+qs("q-summary").textContent+" "+qs("cs-energy").textContent+" "+qs("cs-budgetnote").textContent+" "+qs("cs-review").textContent);
   window.print();
@@ -2233,5 +2296,5 @@ setKind("casa");step(1);rotate();
 </script>
 
 </body>
-<!-- Revision de experiencia interactiva: validacion-05 -->
+<!-- Revision de experiencia interactiva: unificado-06 -->
 </html>

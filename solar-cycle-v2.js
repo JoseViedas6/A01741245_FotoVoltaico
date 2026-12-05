@@ -174,7 +174,7 @@ function updateSiteMap({p,active,b,inv,pv,direct,grid,load,charge,discharge,dayt
  $("st-equipment-view").hidden=!hasBattery;
  if(hasBattery){
   out("map-equipment-model",b.m.name+" · "+b.count+" módulo(s)");
-  out("map-equipment-caption",num(b.nominal,2)+" kWh nominales. Inversor de red evaluado: "+inv.inv.name+". El escenario supone conversión adicional, no una conexión directa a ese inversor. Consulta la referencia documental en el paso de baterías.");
+  out("map-equipment-caption",num(b.nominal,2)+" kWh nominales. Referencia híbrida del escenario: "+inv.inv.name+". Es el mismo modelo que figura en la precotización. Imagen y flujo conceptual; no muestran una instalación ni conexiones reales.");
  }
 }
 function displayFlow(daytime){
@@ -189,29 +189,45 @@ function displayFlow(daytime){
  out("q-mix-tip",!p?"Captura tus datos para conocer el origen de la energía.":!active?"Antes, toda la electricidad se compra a la red.":total===0?"En esta hora no hay consumo en el modelo.":discharge>0?"Parte del consumo se cubre con energía que el modelo guardó antes.":direct>0?"Una parte de la demanda se abastece directamente del sol; la red complementa si hace falta.":"Sin generación solar útil o energía almacenada, la red cubre la demanda.");
 
  $("st-panel-overlay").style.filter="brightness("+(.64+.36*daytime).toFixed(3)+") saturate("+(.78+.22*daytime).toFixed(3)+")";
- out("st-flow-mode",stage==="before"?"Antes · red":b?"Después · almacenamiento virtual":inv&&inv.failures?"Después · inversor no validado":"Después · solar + red");
+ out("st-flow-mode",stage==="before"?"Antes · red":inv&&inv.failures?"Después · escenario por revisar":b?"Después · híbrido + almacenamiento":"Después · solar + red");
  out("st-live-pv",p?kw(pv):"—");out("st-live-panels",active&&result?result.count+" · "+result.m.w+" W c/u":"Sin módulos");
  out("st-live-inv",inv?inv.inv.name.replace("Growatt ",""):"Sin inversor");
  out("st-live-load",p?kw(load):"—");out("st-live-loadfrom",!active?"Red":direct>0&&discharge>0?"Sol + batería"+(grid>0?" + red":""):direct>0?"Sol"+(grid>0?" + red":""):discharge>0?"Batería"+(grid>0?" + red":""):grid>0?"Red":"Sin carga");
  out("st-live-grid",p?kw(grid):"—");out("st-live-gridlabel",grid>.0001?"Compra de energía":excess>.0001?"Excedente sin valor":"Sin compra en este intervalo");
  out("st-live-batt",b?(charge>.0001?"Cargando "+kw(charge):discharge>.0001?"Entregando "+kw(discharge):"En espera"):"Sin batería");
  out("st-live-battstate",b?b.count+" módulo(s) · "+num(b.nominal,2)+" kWh nominales":"No seleccionado");
- nodeActive("st-node-solar",pv>.0001);nodeActive("st-node-inverter",pv>.0001);nodeActive("st-node-load",load>.0001);nodeActive("st-node-grid",grid>.0001);nodeActive("st-node-batt",charge+discharge>.0001);
+ nodeActive("st-node-solar",pv>.0001);nodeActive("st-node-inverter",pv+discharge>.0001);nodeActive("st-node-load",load>.0001);nodeActive("st-node-grid",grid>.0001);nodeActive("st-node-batt",charge+discharge>.0001);
  $("st-soc-card").hidden=!b;
  if(b&&p){
   const socPct=100*(p.soc+(b.nominal-b.usable))/b.nominal;
   out("st-live-soc",num(socPct,1)+"%");$("st-soc-fill").style.width=Math.min(100,Math.max(0,socPct))+"%";
   const deliverable=Math.max(0,p.soc*SolarScenario.eta),minutes=Math.max(0,Math.round(deliverable/b.load*60)),whole=Math.floor(minutes/60),rest=minutes%60;
    const duration=(whole?num(whole,0)+" h":"")+(whole&&rest?" ":"")+(rest||!whole?num(rest,0)+" min":"");
-   out("st-soc-detail",kwh(deliverable)+" útiles para los equipos · equivalen a "+duration+" de consumo constante de "+num(b.load*1000,0)+" W sin recarga. "+(b.load>result.scenario.chargeLimit?"El límite de potencia virtual no cubre toda esa carga. ":"")+"Conversión adicional por confirmar; no garantiza suministro en un apagón.");
+   out("st-soc-detail",kwh(deliverable)+" útiles para los equipos · equivalen a "+duration+" de consumo constante de "+num(b.load*1000,0)+" W sin recarga. "+(b.load>result.scenario.chargeLimit?"El límite de potencia virtual no cubre toda esa carga. ":"")+"Referencia híbrida del modelo; no garantiza suministro en un apagón.");
  }
  out("st-day-use",p?kwh(p.accum.load):"—");out("st-day-grid",p?kwh(active?p.accum.grid:p.accum.load):"—");out("st-day-excess",p?kwh(active?p.accum.excess:0):"—");
  out("solar-power",p?kw(pv):"—");out("solar-energy",p?kwh(active?p.accum.pv:0):"—");
- if(!p){out("st-live-tip","Completa los datos para observar el recorrido.");return}
- let tip=!active?"Antes, el inmueble usa "+kw(load)+" de la red. La luz solar está disponible, pero no hay módulos que la transformen.":charge>.0001?"Los módulos convierten la luz en corriente continua. El inversor la convierte en CA: abastece las cargas y el excedente disponible alimenta el almacenamiento virtual.":discharge>.0001?"La energía almacenada cubre "+kw(discharge)+" de tu demanda. Si no alcanza, la red complementa el consumo.":pv>.0001?"La energía generada se convierte en CA. "+(grid>.0001?"La red aporta la diferencia que el sol no alcanza a cubrir.":"En este intervalo el sol cubre la demanda; los excedentes no se valoran."): "Sin irradiancia no hay generación solar. "+(b?"La batería no tiene energía útil disponible en este intervalo o no hay demanda; la red complementa.":"El consumo se abastece desde la red.");
- if(inv&&inv.failures)tip+=" Los filtros nominales del inversor no se cumplen; escena sólo ilustrativa.";
+ if(!p){
+  out("st-helio-heading","Exploremos tu energía");out("st-live-tip","Completa los datos para observar el recorrido.");
+  out("st-helio-inverter","Sin referencia");out("st-helio-battery","Sin referencia");return;
+ }
+ // Narración contextual: cambia con el flujo observado en el modelo, no sólo con la hora.
+ const EPS=.0001,invName=inv?inv.inv.name:"el inversor",hasBattery=!!b;
+ const batteryPct=b?clamp(100*p.soc/b.usable,0,100):0;
+ let moment="before",heading="Antes: todo viene de la red",tip="En este momento el inmueble consume "+kw(load)+". Sin paneles, toda esa energía se compra a la red.";
+ if(active){
+  if(charge>EPS){moment="charge";heading="¡Guardamos parte del sol!";tip=invName+" representa la conversión en el modelo: "+kw(direct)+" abastecen el consumo y "+kw(charge)+" van al almacenamiento. Esa energía puede aprovecharse después.";}
+  else if(discharge>EPS){moment="discharge";heading=pv>EPS?"El sol y la batería trabajan juntos":"La batería aprovecha la energía guardada";tip="El almacenamiento aporta "+kw(discharge)+" al consumo a través de la referencia híbrida "+invName+". "+(grid>EPS?"La red aporta los "+kw(grid)+" restantes.":"En este intervalo no hace falta comprar energía para cubrir la demanda.");}
+  else if(pv>EPS){moment="solar";heading=time>=11&&time<14?"Horas de mayor sol":"El sol produce electricidad";tip=invName+" transforma la generación solar del modelo en energía aprovechable: "+kw(direct)+" cubren el inmueble. "+(grid>EPS?"La red complementa con "+kw(grid)+".":excess>EPS?"Hay excedente de "+kw(excess)+" sin valor económico en este escenario.":"La demanda queda cubierta en este intervalo.")+(b?" "+(batteryPct>=99?"La batería virtual ya alcanzó su capacidad útil.":"La batería espera un excedente solar disponible."):" Sin almacenamiento, no se guarda energía para la noche.");}
+  else{moment="night";heading="Sin sol, cambia el origen de la energía";tip=load<=EPS?"En este intervalo no hay consumo. "+(b?"La batería conserva su energía disponible.":"El inversor de red está en espera."):b?"No hay generación solar útil. La batería no aporta energía en este intervalo; la red cubre "+kw(grid)+".":"Sin luz solar ni batería, los equipos usan "+kw(grid)+" de la red. El inversor solar está en espera.";}
+ }
+ if(inv&&inv.failures)tip+=" El escenario no supera todos los controles del modelo; los valores son ilustrativos.";
+ const box=$("st-live-helio");box.dataset.moment=moment;
+ out("st-helio-time",$("solar-time").textContent);
+ out("st-helio-heading",heading);
  out("st-live-tip",tip);
- if(b&&p&&charge<.0001&&discharge<.0001&&p.soc>.0001&&load<.0001)out("st-live-tip","La batería conserva energía útil; no hay consumo que cubrir en este intervalo.");
+ out("st-helio-inverter",!active?"No instalado":!inv?"Sin equipo evaluado":pv+discharge>EPS?"En actividad · "+invName:"En espera · "+invName);
+ out("st-helio-battery",!hasBattery?"Sin almacenamiento":(charge>EPS?"Cargando":discharge>EPS?"Entregando":"En espera")+" · "+num(batteryPct,1)+"% útil");
  out("solar-state-note",stage==="before"?"Sin paneles, no hay generación fotovoltaica aunque exista irradiancia.":time<=6||time>=18?"No hay generación por el sol en este momento; observa la red y el almacenamiento.":"Mueve el reloj para comparar la potencia solar y la demanda. La potencia CA se limita al inversor seleccionado.");
  $("solar-explanation").firstChild.textContent=stage==="before"?"Día idealizado: el sol aporta irradiancia, pero sin paneles la producción es 0. ":"Generación CA media diaria del escenario: "+num(result.scenario.tot.generation/30,2)+" kWh. Día idealizado; no es una predicción meteorológica. ";
 }
@@ -351,12 +367,12 @@ function renderCinema(t,force=false){
  out("cine-pv",cineKW(direct));out("cine-battery",cineKW(discharge));out("cine-grid",cineKW(grid));
  let title="",story="",value="",detail="";
  if(i===0){title="Antes: compras toda tu energía";story="Tu inmueble funciona con la red eléctrica. Aunque salga el sol, sin paneles no lo conviertes en electricidad.";value=cash(r.before);detail="Gasto energético mensual de referencia";}
- else if(i===1){title="El sol comienza a trabajar";story="Los "+r.count+" módulos propuestos convierten la luz en electricidad continua. El inversor la transforma en corriente alterna para tus equipos.";value=num(r.power,3)+" kWp";detail="Potencia nominal de los módulos propuestos";}
+ else if(i===1){title="El sol comienza a trabajar";story="Helio: los "+r.count+" módulos convierten luz en electricidad. "+(r.electrical?r.electrical.inv.name:"El inversor")+" es la referencia que transforma la energía para los equipos en esta simulación.";value=num(r.power,3)+" kWp";detail="Potencia nominal de los módulos propuestos";}
  else if(i===2){title="Aprovecha las horas de mayor sol";story=direct>.001?"Tus paneles cubren parte o toda la demanda. "+(grid>.001?"La red complementa lo que falta.":"En este intervalo no compras energía para el consumo."):"La potencia solar disponible depende del perfil de consumo y los parámetros que elegiste.";value=cineKW(p.pv);detail="Potencia solar equivalente en CA a esta hora";}
  else if(i===3){title=b?"Guarda la energía para después":"Usa el sol mientras está disponible";
-  if(b){story=p.charge>.001?"El excedente solar disponible recarga la batería de forma virtual. Así puedes aprovecharlo más tarde.":p.discharge>.001?"Cuando disminuye el sol, la batería aporta parte de la energía que necesitas.":"La batería permanece en espera si no hay excedente disponible o ya está cargada.";value=num(p.soc*SolarScenario.eta,2)+" kWh";detail="Energía útil entregable almacenada en este momento";}
+  if(b){story=p.charge>.001?"Helio: a través de la referencia híbrida se guardan "+cineKW(p.charge)+" del excedente solar en el modelo. Podrás aprovecharlo más tarde.":p.discharge>.001?"Helio: el almacenamiento aporta "+cineKW(p.discharge)+" de la energía que necesitas.":"Helio: la batería permanece en espera si no hay excedente disponible o ya está cargada.";value=num(p.soc*SolarScenario.eta,2)+" kWh";detail="Energía útil entregable almacenada en este momento";}
   else{story="Sin batería, el excedente no se guarda. La cotización no asigna valor a ese excedente; al disminuir el sol, la red complementa.";value=cineKW(p.excess);detail="Excedente de potencia en el modelo";}}
- else if(i===4){title="La noche también cuenta";story=discharge>.001?"Los paneles ya no generan electricidad. La batería entrega energía almacenada"+(grid>.001?" y la red cubre la diferencia.":"."):b?"Ya no hay generación solar. Si el almacenamiento no puede cubrir el consumo, la red lo abastece.":"Sin luz solar ni batería, la electricidad que necesitas proviene de la red.";value=cineKW(grid);detail="Potencia que se compra a la red en este intervalo";}
+ else if(i===4){title="La noche también cuenta";story=discharge>.001?"Helio: los paneles ya no generan. La referencia híbrida permite representar "+cineKW(discharge)+" de aporte de batería"+(grid>.001?" y la red cubre la diferencia.":"."):b?"Helio: ya no hay generación solar. Si el almacenamiento no cubre el consumo, la red lo abastece.":"Helio: sin luz solar ni batería, los equipos se abastecen de la red y el inversor queda en espera.";value=cineKW(grid);detail="Potencia que se compra a la red en este intervalo";}
  else{title="El impacto de tu propuesta";story="Con tus parámetros pasarías de "+cash(r.before)+" a "+cash(r.after)+" al mes en el modelo. El consumo del inmueble no cambia: cambia de dónde proviene la energía.";value=cash(r.savings);detail="Ahorro mensual estimado · "+num(r.covered/r.kwh*100,1)+"% menos energía comprada a la red";}
  if(outText("cine-heading")!==title)out("cine-heading",title);if(outText("cine-story")!==story)out("cine-story",story);
  out("cine-value",value);out("cine-detail",detail);
