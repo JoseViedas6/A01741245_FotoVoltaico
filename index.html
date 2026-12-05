@@ -816,6 +816,23 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
 #cotizador .q-source-item .q-source-code{font-size:11px;color:#526b80;overflow-wrap:anywhere}
 #cotizador .q-source-item .q-source-price{font-size:12px;color:#0b1f3a;font-weight:600}
 </style>
+<style>
+#cotizador .q-validation-summary{border:1px solid #d7e5ed;border-radius:14px;background:#f4f7fa;padding:15px;display:grid;gap:10px;margin:12px 0}
+#cotizador .q-validation-summary[hidden]{display:none!important}
+#cotizador .q-validation-summary h5{font-size:15px;color:#0b1f3a;margin:0}
+#cotizador .q-validation-summary p{margin:0;font-size:12px;line-height:1.6;color:#385470}
+#cotizador .q-validation-row{display:grid;grid-template-columns:1fr auto;align-items:start;gap:5px 10px;background:#fff;border:1px solid #dbe5ef;border-radius:10px;padding:10px}
+#cotizador .q-validation-row b{color:#0b1f3a;font-size:13px}
+#cotizador .q-validation-row p{grid-column:1/-1;font-size:12px}
+#cotizador .q-validation-badge{font-size:10px;font-weight:700;border-radius:12px;padding:4px 8px;white-space:nowrap;background:#fff1dd;color:#79520b}
+#cotizador .q-validation-row[data-state="pass"] .q-validation-badge{background:#e3f5eb;color:#087052}
+#cotizador .q-validation-row[data-state="fail"] .q-validation-badge{background:#fce9e7;color:#a03933}
+#cotizador .q-validation-row[data-state="na"] .q-validation-badge{background:#e5edf4;color:#40596b}
+#cotizador .q-reference-price{border-left:3px solid #f5a623;background:#fffaf0;padding:12px;border-radius:0 10px 10px 0;display:grid;gap:5px}
+#cotizador .q-reference-price strong{font-size:17px;color:#0b1f3a;overflow-wrap:anywhere}
+#cotizador .q-reference-price a{font-size:12px}
+@media(max-width:490px){#cotizador .q-validation-row{grid-template-columns:1fr}#cotizador .q-validation-badge{justify-self:start}}
+</style>
 </head>
 <body>
 <header class="topbar">
@@ -940,7 +957,9 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
           <section class="q-evidence" aria-label="Evidencia de compatibilidad">
             <h5>Pasaporte técnico del inversor</h5>
             <div class="q-evidence-grid" id="q-inverter-evidence"></div>
-            <p>Los filtros de placa son comparaciones académicas. Temperatura, condiciones de la red y protecciones no se evalúan en esta página.</p>
+            <p id="q-inverter-doc-note">—</p>
+            <p>Los filtros de placa son comparaciones académicas; no acreditan la compatibilidad real. En condiciones de calor, las células suelen producir menos potencia. El factor global del modelo no representa una medición de temperatura ni una verificación eléctrica de clima extremo.</p>
+            <p>El tipo de suministro, la condición del inmueble y las medidas de protección deben revisarse en una visita profesional.</p>
             <p>El modelo X2 es de red. Si eliges baterías, se comparará aparte una referencia híbrida documentada.</p>
             <div class="qe-source" id="q-inverter-evidence-links"></div>
           </section>
@@ -1001,10 +1020,13 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
 <div class="q-evidence-grid" id="q-hybrid-evidence"></div>
 <p id="q-hybrid-review"></p>
 <p id="q-hybrid-price"></p>
+<div id="q-hybrid-price-links" class="qe-source"></div>
 <h5>Capacidad de almacenamiento del escenario</h5>
 <div class="q-evidence-grid" id="q-bank-evidence"></div>
 <div class="q-bank-capacity-track" id="q-bank-capacity-track" role="img" aria-label="Proporción de energía útil"><i id="q-bank-capacity-fill"></i></div>
 <p id="q-bank-capacity-note"></p>
+<p id="q-bank-doc-scope"></p>
+<div class="qe-source" id="q-bank-doc-link"></div>
 <p>Bloques de energía equivalentes, no conexiones reales. El inversor híbrido se muestra como referencia documental alternativa; no se suma al presupuesto automáticamente ni confirma la configuración.</p>
 </section></details>
 <button id="q-map-launch" class="st-map-launch" type="button">Ver el equipo y el flujo sobre mi inmueble →</button>
@@ -1067,6 +1089,13 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
          </div>
          <div class="qe-budget-list"><div class="qe-budget-line"><span>Subtotal de costos estimados o editados</span><b id="q-budget-known">—</b></div><div class="qe-budget-line qe-total"><span>Inversión inicial completa, estimada</span><b id="q-budget-total">Pendiente</b></div></div>
          <p id="q-budget-state" class="qe-caption">Completa los costos para estimar la inversión y recuperación.</p>
+         <section id="q-hybrid-budget-card" class="q-validation-summary" hidden aria-label="Referencia comercial alternativa de almacenamiento">
+           <h5>Si eliges un sistema híbrido</h5>
+           <p id="q-hybrid-budget-name"></p>
+           <div class="q-reference-price"><small>Referencia de equipo de conversión</small><strong id="q-hybrid-budget-cost">—</strong><p id="q-hybrid-budget-tax"></p></div>
+           <div id="q-hybrid-budget-links" class="qe-source"></div>
+           <p>Es una comparación comercial separada. No se suma al total anterior y no confirma que ese equipo sea el adecuado para el inmueble. Los resultados del recorrido siguen correspondiendo al escenario virtual original. El presupuesto final requiere una definición profesional del sistema.</p>
+         </section>
        </div>
        </div><div class="q-part" data-qpart="1" hidden><div class="qe-section" aria-labelledby="qe-savings-heading">
          <span class="qe-kicker">Beneficio económico</span><h4 id="qe-savings-heading">¿Cuánto podrías ahorrar?</h4>
@@ -1112,6 +1141,16 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
          <section class="q-evidence" aria-label="Resumen documental"><h5>Qué se ha comprobado</h5>
          <div id="q-final-evidence" class="q-evidence-grid"></div><p id="q-final-disclaimer"></p>
          <div class="qe-source" id="q-final-evidence-links"></div></section></details>
+         <section class="q-validation-summary" aria-label="Control de calidad de la propuesta">
+           <h5>Tu propuesta, revisada con transparencia</h5>
+           <p id="q-quality-intro">Analizamos los resultados y sus fuentes.</p>
+           <div id="q-quality-main"></div>
+           <details><summary>Ver la matriz documental y los controles del cálculo</summary>
+             <div id="q-quality-matrix" class="q-evidence-grid"></div>
+             <p>Los balances son verificaciones matemáticas del modelo, no mediciones físicas. Los precios son referencias y no garantizan disponibilidad.</p>
+           </details>
+           <p><strong>Siguiente paso:</strong> <span id="q-quality-next"></span></p>
+         </section>
         </div>
         <footer><strong>¿Qué sigue?</strong><p>Guarda tu propuesta en PDF. El siguiente paso sería confirmar tus datos, el espacio del techo, la tarifa, los equipos y los precios con personal calificado. Esta es una estimación educativa, no una cotización definitiva ni un diseño de instalación.</p></footer>
        </section>
@@ -1441,14 +1480,14 @@ if("IntersectionObserver" in window){
   l645e:{vmp:44.46,voc:53.8,imp:14.51,isc:15.21,url:"https://wf-eu.longi.com/es/longi-solar-panels-datasheets/lr7-72hvh-635-650"},
   l645a:{vmp:44.46,voc:53.8,imp:14.51,isc:15.21,url:"https://eu.longi.com/es/longi-solar-panels-datasheets/lr7-72hvhf-640-670-anti-dust"},
   p620:{vmp:41.06,voc:49.55,imp:15.10,isc:15.93,url:"https://betaweb.syscom.mx/products/261271",note:"La ficha STC del fabricante para la familia NB de 620 W respalda 49.55 V. El título comercial indicaba 49.75 V; queda pendiente verificar la revisión exacta Full Black."},
-  p730:{vmp:41.4,voc:49.4,imp:17.63,isc:18.74,url:"https://betaweb.syscom.mx/productosinfo/261478",note:"Valores de la ficha específica del proveedor: Vmp 41.4 V, que corrige el error tipográfico de la descripción comercial. Familia NB de 730 W documentada; falta confirmar la ficha STC exacta del fabricante."},
+  p730:{vmp:41.41,voc:49.4,imp:17.63,isc:18.74,url:"https://www.leaptonpv.com/upload/file/20241113/eef3d14094ecbf4102ca13818f6e47e6.pdf#page=104",note:"El certificado CQC de la variante NB 730 W (apéndice del certificado CQC23024405392) confirma Vmp 41.41 V; corrige el redondeo de la ficha comercial. No se presume ganancia bifacial."},
   p660:{vmp:42.86,voc:50.64,imp:15.4,isc:16.10,url:"https://betaweb.syscom.mx/products/261272",note:"La ficha del fabricante 660 W, revisión 2026 V1, respalda 50.64 V. La captura comercial anterior indicaba 51.12 V; prevalece la ficha técnica."}
  };
  var auditedModules={
   l540:{state:"manufacturer",link:"https://www.longi.com/vn/products/modules/hi-mo-x10-guardian-light-design/",note:"Modelo y parámetros STC corroborados en ficha del fabricante; falta validar la unidad real."},
   l645e:{state:"manufacturer",link:"https://wf-eu.longi.com/es/longi-solar-panels-datasheets/lr7-72hvh-635-650",note:"Datos STC de la variante 645M corroborados en fabricante."},
   l645a:{state:"manufacturer",link:"https://eu.longi.com/es/longi-solar-panels-datasheets/lr7-72hvhf-640-670-anti-dust",note:"Potencia 645 W y parámetros nominales corroborados en fabricante; el título comercial puede diferir."},
-  p730:{state:"provider",link:"https://www.leaptonpv.com/upload/file/20241216/af4169fc965ad0ad6317c3209ee8c6ab.pdf#page=129",note:"SKU de 730 W NB y dimensiones corroborados en certificado de fabricante. Valores STC de ficha SYSCOM específica, pendiente la ficha STC exacta del fabricante.",detail:"https://betaweb.syscom.mx/productosinfo/261478"},
+  p730:{state:"manufacturer",link:"https://www.leaptonpv.com/upload/file/20241113/eef3d14094ecbf4102ca13818f6e47e6.pdf#page=104",note:"Certificado CQC del fabricante para LP210×210-M-66-NB 730 W: corrobora los cuatro parámetros STC. Presentación de 34 piezas según SYSCOM; no acredita una instalación.",detail:"https://betaweb.syscom.mx/productosinfo/261478"},
   p620:{state:"provider",link:"https://www.leaptonpv.com/upload/file/20241104/3ecaaed35eb233cb862d7f791168cad8.pdf#page=2",note:"Ficha de familia NB 620 W: Vmp 41.06 V, Voc 49.55 V, Imp 15.10 A e Isc 15.93 A; coincide con la tabla del proveedor. La variante BLK y su presentación de 37 unidades requieren confirmación comercial.",detail:"https://betaweb.syscom.mx/productosinfo/261271"},
   p660:{state:"manufacturer",link:"https://ftp3.syscom.mx/usuarios/ftp/2026/05/28/1858/LP182x210-M-66Q-NB_660WSilver_frame__1_.pdf#page=2",note:"Ficha del fabricante 660 W, 2026 V1: Vmp 42.86 V, Voc 50.64 V, Imp 15.40 A, Isc 16.10 A y 37 piezas por presentación. La ficha prevalece sobre el título comercial histórico.",detail:"https://betaweb.syscom.mx/productosinfo/261272"}
  };
@@ -1456,16 +1495,23 @@ if("IntersectionObserver" in window){
  var publicPalletUSD={l540:8019.36,l645e:7232.40,l645a:7031.50,p620:6762.49,p730:7147.14,p660:7863.98};
  var referenceDate="04/12/2026";
  var hybridReference={
-  alp:{name:"Growatt SPH 10000TL-HU-US",ac:10,pv:15,proof:"Lista oficial del fabricante",source:"https://us.growatt.com/upload/file/SPH_10kTL_HU%28-US%29_compatible_battery_list.pdf",spec:"https://latam.growatt.com/upload/file/SPH_10000TL-HU-US_MX_202408.pdf",price:"Precio comercial por confirmar",limit:null},
-  ritar:{name:"Sol-Ark 8K2P",ac:8,pv:null,proof:"Kit comercial documentado por SYSCOM",source:"https://betaweb.syscom.mx/products/238195",spec:"https://betaweb.syscom.mx/products/232268",price:"MSRP de consulta: US$5,928.49 + IVA (no incluido automáticamente)",limit:15}
+  alp:{name:"Growatt SPH 10000TL-HU-US",ac:10,pv:15,proof:"Lista oficial Growatt · 05/11/2024",proofLevel:"manufacturer",source:"https://us.growatt.com/upload/file/SPH_10kTL_HU%28-US%29_compatible_battery_list.pdf",spec:"https://latam.growatt.com/upload/file/SPH_10000TL-HU-US_MX_202408.pdf",price:"Precio publicado PGI Energy: $77,831.87 MXN de lista (IVA no indicado)",priceValue:77831.87,currency:"MXN",taxKnown:false,priceURL:"https://www.pgienergy.mx/productos/inversor-hibrido-growatt-sph-10kw-1f-split-phase-120-240v-y-230v-3-mppt-ups-10-ms-tl-hu-us/",capacityEvidence:40.96,capacitySource:"https://sevendanenergy.com/wp-content/uploads/2025/05/ALP_LV-US_Battery_Datasheet_EN_202412.pdf#page=2",capacityNote:"Hoja de datos Growatt 202412: tabla de capacidad nominal hasta 40.96 kWh; fuera de esa tabla no se extrapola la validación."},
+  ritar:{name:"Sol-Ark 8K2P",ac:8,pv:11,proof:"Kit comercial documentado por SYSCOM",proofLevel:"provider",source:"https://betaweb.syscom.mx/products/238195",spec:"https://www.sol-ark.com/wp-content/uploads/2024/06/SK150-0005-002-8K-2P-N-EN-Datasheet.pdf",price:"MSRP SYSCOM: US$5,928.49 + IVA",priceValue:5928.49,currency:"USD",taxKnown:true,priceURL:"https://betaweb.syscom.mx/products/232268",capacityEvidence:153.6,capacitySource:"https://betaweb.syscom.mx/products/219713",capacityNote:"La ficha del proveedor documenta el alcance de capacidad modular; la tabla no constituye una aprobación de la pareja para todas las capacidades."}
  };
  function hybridEvidence(r){
   if(!r||!r.storage)return null;
   var b=r.storage,h=hybridReference[b.m.id];
   var power=r.count*r.m.w/1000;
   return {h,b,power,hasPanels:r.count>0,pvOK:h.pv===null?null:power<=h.pv,
-   demandOK:b.load<=h.ac,countOK:h.limit===null?null:b.count<=h.limit};
+   demandOK:b.load<=h.ac,countOK:b.nominal<=h.capacityEvidence+1e-8};
  }
+ // La evidencia de las fuentes es distinta de la validez de un escenario real.
+ var sourceReview={
+  mic3300:{date:"2024-11-14",note:"Ficha oficial MX y SKU comercial MIC 3300TL-X2. La descripción comercial mezcla nombres; confirmar la revisión física."},
+  min5000:{date:"2024-11-14",note:"Ficha oficial MX de la serie MIN, modelo 5000TL-X2 y referencia de precio SYSCOM."},
+  min10000:{date:"2026-06-10",note:"Ficha oficial MX del modelo 10000TL-X2; el título de SYSCOM difiere en corriente, por lo que la revisión de la unidad queda pendiente."}
+ };
+ var thermalSource="https://www.energy.gov/cmei/systems/solar-photovoltaic-performance-and-efficiency-basics";
  var inverterCatalog=[
   {id:"mic3300",name:"Growatt MIC 3300TL-X2",ac:3300,pv:4950,dc:550,start:50,lo:50,hi:550,trackers:1,imp:16,isc:24,acvolts:"240 V (211–264 V)",acamps:14.3,price:487.15,url:"https://betaweb.syscom.mx/products/225257",spec:"https://latam.growatt.com/upload/file/MIC_1000-3300TL-X2_Hoja_de_datos_MX_20241114.pdf",note:"La ficha del fabricante prevalece sobre información discrepante en la descripción del distribuidor."},
   {id:"min5000",name:"Growatt MIN 5000TL-X2",ac:5000,pv:7500,dc:550,start:50,lo:40,hi:550,trackers:2,imp:16,isc:24,acvolts:"240 V (211–264 V)",acamps:22.7,price:649.88,url:"https://betaweb.syscom.mx/products/224137",spec:"https://latam.growatt.com/upload/file/MIN_2500-6000TL-X2_Hoja_de_datos_MX_20241114.pdf"},
@@ -1533,9 +1579,9 @@ if("IntersectionObserver" in window){
     ["Comparación nominal",e.checks.length-e.failures+" de "+e.checks.length+" filtros",e.failures?"fail":"pass"],
     ["Evidencia de módulo",auditedModules[r.m.id].state==="manufacturer"?"Ficha nominal corroborada":"Variante o ficha por confirmar",auditedModules[r.m.id].state==="manufacturer"?"pass":"pending"],
     ["Revisión documental del inversor",e.inv.note?"Discrepancia comercial; revisar variante":"Ficha de referencia disponible",e.inv.note?"pending":"pass"],
-    ["Condiciones reales","No evaluadas","pending"]
+    ["Temperatura y condiciones de red","No medidas; revisión profesional","pending"]
   ]:[["Aún sin módulos","Completa el paso de paneles","pending"]]);
-  if(e){eLink(qs("q-inverter-evidence-links"),e.inv.spec,"Ficha del inversor");eLink(qs("q-inverter-evidence-links"),e.inv.url,"Proveedor");}
+  if(e){var sr=sourceReview[e.inv.id];label("q-inverter-doc-note",sr.note+" · Revisión documental de la ficha: "+sr.date+" · Consulta "+referenceDate+".");eLink(qs("q-inverter-evidence-links"),e.inv.spec,"Ficha del inversor");eLink(qs("q-inverter-evidence-links"),e.inv.url,"Proveedor");eLink(qs("q-inverter-evidence-links"),thermalSource,"Cómo influye la temperatura · DOE");}else label("q-inverter-doc-note","Completa la estimación para consultar la referencia.");
   if(!e){label("q-e-tip","Completa los datos y comprueba que haya al menos un módulo para explorar el circuito.");return}
   var m=e.m,inv=e.inv;
   label("q-e-module",r.m.name+" · "+r.m.w+" W");
@@ -1604,13 +1650,16 @@ if("IntersectionObserver" in window){
    var info=hybridEvidence(r),h=info.h;
    label("q-hybrid-title",h.name+" · referencia alternativa");
    evidenceCards("q-hybrid-evidence",[
-    ["Equipo y batería",h.proof,"pass"],
+    ["Equipo y batería",h.proof,h.proofLevel==="manufacturer"?"pass":"pending"],
     ["Potencia de equipos prioritarios",fmt(b.load,2)+" kW frente a referencia CA "+fmt(h.ac,0)+" kW",info.demandOK?"pass":"fail"],
     ["Potencia solar total",!info.hasPanels?"Sin módulos":info.pvOK===null?"Falta evaluar límites FV de esta referencia":fmt(info.power,2)+" de "+fmt(h.pv,0)+" kWp nominales",!info.hasPanels||info.pvOK===null?"pending":info.pvOK?"pass":"fail"],
-    ["Cantidad virtual",info.countOK===null?"Escala real por confirmar":info.countOK?"No rebasa el alcance publicado por el proveedor":"Rebasa el alcance publicado por el proveedor",info.countOK===false?"fail":"pending"]
+    ["Alcance documental de energía",info.countOK?"Dentro de la capacidad nominal documentada":"Excede la capacidad respaldada por la fuente",info.countOK?"pass":"fail"]
    ]);
    label("q-hybrid-review",(info.pvOK===false||!info.demandOK||info.countOK===false?"El escenario virtual excede al menos una referencia publicada. No es una propuesta confirmada. ":"La pareja de equipos tiene evidencia documental; no acredita que esta propuesta completa sea compatible. ")+"Quedan pendientes límites reales, comunicación, protecciones y revisión profesional.");
-   label("q-hybrid-price",h.price+". La reserva de conversión en el presupuesto sigue siendo una provisión editable, no el precio confirmado de este equipo.");
+   label("q-hybrid-price",h.price+". Consulta "+referenceDate+". La cifra se muestra por separado en el paso 4; la reserva del presupuesto original sigue siendo un supuesto editable.");
+   qs("q-hybrid-price-links").replaceChildren();eLink(qs("q-hybrid-price-links"),h.priceURL,"Precio publicado de referencia");eLink(qs("q-hybrid-price-links"),h.spec,"Hoja de datos del híbrido");
+   label("q-bank-doc-scope",h.capacityNote+" Tu escenario: "+fmt(b.nominal,2)+" kWh. La comparación no indica una configuración física.");
+   qs("q-bank-doc-link").replaceChildren();eLink(qs("q-bank-doc-link"),h.capacitySource,"Documento de capacidad");
    evidenceCards("q-bank-evidence",[
     ["Capacidad de placa",fmt(b.nominal,2)+" kWh","pass"],
     ["Energía útil estimada",fmt(b.delivery,2)+" kWh","pending"],
@@ -1627,7 +1676,7 @@ if("IntersectionObserver" in window){
    label("q-bank-pair-note","La referencia documenta la familia de batería con su equipo híbrido; no sustituye el inversor X2 ni modifica los costos calculados de esta propuesta. El modelo representa "+b.count+" módulo(s), "+fmt(b.nominal,2)+" kWh nominales y "+fmt(b.delivery,2)+" kWh útiles a carga completa. La cantidad y los límites reales necesitan revisión profesional.");
    if(isAlp){eLink(pairLinks,"https://us.growatt.com/upload/file/SPH_10kTL_HU%28-US%29_compatible_battery_list.pdf","Lista oficial Growatt · 05/11/2024")}
    else{eLink(pairLinks,"https://betaweb.syscom.mx/products/238195","Kit comercial SYSCOM");eLink(pairLinks,"https://betaweb.syscom.mx/products/232268","Referencia inversor Sol-Ark")}
-   if(isAlp)eLink(pairLinks,h.spec,"Ficha oficial del híbrido Growatt");
+   eLink(pairLinks,h.spec,"Ficha oficial del híbrido");
   }
   if(!b){label("st-bank-tip","Sin batería, durante la noche no se produce energía solar. Activa un escenario virtual de almacenamiento para explorar la autonomía.");return}
   var chips=qs("st-bank-specs");chips.replaceChildren();[b.m.name,b.m.sku,"LiFePO₄",b.m.kwh+" kWh",b.m.v+" V",b.m.ah+" Ah","DoD "+b.m.dod*100+"%"].forEach(function(v){chips.append(element("span","",v))});
@@ -1651,6 +1700,52 @@ if("IntersectionObserver" in window){
   eLink(links,r.m.url,"Pallet SYSCOM");eLink(links,a.link,"Ficha / certificado del módulo");
   if(e)eLink(links,e.inv.spec,"Ficha del inversor");
   if(info){eLink(links,info.h.source,"Evidencia de la pareja híbrida");eLink(links,info.h.spec,"Referencia técnica híbrida");}
+ }
+ function arithmeticChecks(r){
+  if(!r||!r.scenario)return [];
+  var t=r.scenario.tot,delta=t.final-t.initial,scale=Math.max(1,t.load,t.generation,t.charge,t.discharge),tol=scale*1e-8;
+  function check(name,a,b){return {name:name,ok:Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=tol,error:Math.abs(a-b)}}
+  return [
+   check("Demanda = solar directa + batería + red",t.load,t.direct+t.discharge+t.grid),
+   check("Generación = uso directo + almacenamiento + excedente",t.generation,t.direct+t.charge+t.excess),
+   check("Almacenamiento: energía y pérdidas",t.charge,t.discharge+t.loss+delta),
+   check("Consumo de entrada = demanda modelada",r.kwh,t.load)
+  ];
+ }
+ function validationMatrix(r){
+  if(!r)return [];
+  var a=auditedModules[r.m.id],e=r.electrical,info=hybridEvidence(r),checks=arithmeticChecks(r),all=checks.every(function(c){return c.ok});
+  return [
+   {title:"Balance de energía",status:all?"pass":"fail",badge:all?"Consistente":"Revisar cálculo",description:all?checks.length+" comprobaciones matemáticas del consumo, generación y almacenamiento son consistentes.":"Los resultados presentan una discrepancia numérica."},
+   {title:"Documentación del módulo",status:a.state==="manufacturer"?"pass":"pending",badge:a.state==="manufacturer"?"Corroborada":"Por confirmar",description:a.state==="manufacturer"?"Datos nominales respaldados por ficha o certificado del fabricante.":"La familia y la referencia del proveedor están documentadas; falta corroborar la revisión exacta."},
+   {title:"Comparación nominal con inversor",status:!e?"pending":e.failures?"fail":e.uncertain||e.clipping?"pending":"pass",badge:!e?"Sin evaluar":e.failures?"Fuera del modelo":e.uncertain||e.clipping?"Revisar":"Evaluación nominal",description:!e?"No hay módulos para comparar.":e.failures?"No supera todos los filtros académicos.":e.uncertain?"Supera los filtros nominales; existen revisiones comerciales pendientes.":"Los filtros nominales se evalúan con la ficha, no con mediciones del inmueble."},
+   {title:"Referencia de almacenamiento",status:!info?"na":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK?"fail":info.h.proofLevel==="manufacturer"?"pass":"pending",badge:!info?"Sin batería":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK?"Revisar":info.h.proofLevel==="manufacturer"?"Pareja documentada":"Referencia de proveedor",description:!info?"No se solicita almacenamiento.":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK?"El escenario virtual no está cubierto por las referencias comparadas.":info.h.proofLevel==="manufacturer"?"Existe una pareja incluida en la lista oficial; los límites del sistema real aún requieren validación.":"El par figura en un kit comercial; falta confirmación oficial completa de la variante."},
+   {title:"Revisión del inmueble",status:"pending",badge:"Por realizar",description:"Temperatura, condiciones de la red, revisión estructural, protecciones y requisitos locales se comprueban fuera del cotizador."}
+  ];
+ }
+ function hybridBudgetReference(r,fx){
+  var info=hybridEvidence(r);if(!info||!Number.isFinite(fx)||fx<=0)return null;
+  var h=info.h,base=h.priceValue*(h.currency==="USD"?fx:1),tax=r.iva/100;
+  return {h,low:h.taxKnown?base*(1+tax):base,high:base*(1+tax),taxUnknown:!h.taxKnown};
+ }
+ function renderQuality(r){
+  var list=qs("q-quality-main"),grid=qs("q-quality-matrix");
+  list.replaceChildren();grid.replaceChildren();
+  var budget=qs("q-hybrid-budget-card");budget.hidden=true;
+  if(!r){label("q-quality-intro","Completa los datos para ver el control de calidad.");label("q-quality-next","Revisa los valores ingresados.");return}
+  var checks=validationMatrix(r),arithmetic=checks[0],hardware=checks[2],storage=checks[3];
+  [arithmetic,hardware,storage].forEach(function(x){
+   var row=element("div","q-validation-row"),tag=element("span","q-validation-badge",x.badge);row.dataset.state=x.status;row.append(element("b","",x.title),tag,element("p","",x.description));list.append(row);
+  });
+  evidenceCards("q-quality-matrix",checks.map(function(x){return [x.title,x.badge,x.status==="na"?"pending":x.status]}));
+  label("q-quality-intro","Distinguimos lo que comprobamos en el modelo de lo que necesita revisión profesional. Una propuesta transparente te ayuda a tomar mejores decisiones.");
+  label("q-quality-next",checks.some(function(x){return x.status==="fail"})?"Revisar los escenarios señalados; no presentar el presupuesto como una instalación confirmada.":"Confirmar especificaciones, condiciones reales, precio y alcance con personal calificado.");
+  var price=hybridBudgetReference(r,optional("q-fx")===null?budgetFX:num("q-fx"));
+  if(price){budget.hidden=false;label("q-hybrid-budget-name",price.h.name+" · "+price.h.price);
+   label("q-hybrid-budget-cost",price.taxUnknown?money(price.low)+" – "+money(price.high):money(price.low));
+   label("q-hybrid-budget-tax",price.taxUnknown?"Rango de referencia: si el importe publicado incluye o no el IVA de "+fmt(r.iva,2)+"% utilizado en el ejercicio. El proveedor no indica IVA en la ficha consultada.":"Conversión con el tipo de cambio editable y el IVA del ejercicio. No incluye envío, montaje ni otros materiales.");
+   var links=qs("q-hybrid-budget-links");links.replaceChildren();eLink(links,price.h.priceURL,"Consultar precio publicado");eLink(links,price.h.spec,"Consultar ficha técnica");
+  }
  }
  var costIds=["q-cost-inverter","q-cost-battery","q-cost-install","q-cost-converter"];
  var budgetFX=19.74,conversionUSD=812.95;
@@ -2006,7 +2101,7 @@ if("IntersectionObserver" in window){
   var r=calculate();
   window.dispatchEvent(new CustomEvent("solar:quote",{detail:{kind:state.kind,step:state.step,result:r}}));
   qs("q-print").disabled=!r;
-  renderCatalog(r);renderEconomics(r);renderElectrical(r);renderStorage(r);renderClientSummary(r);renderFinalEvidence(r);renderGuided(r);
+  renderCatalog(r);renderEconomics(r);renderElectrical(r);renderStorage(r);renderClientSummary(r);renderFinalEvidence(r);renderQuality(r);renderGuided(r);
   if(!r){
    label("q-recommend","Revisa los datos para actualizar la estimación.");
    qs("q-barconsumption").style.width=qs("q-bargeneration").style.width="0%";
@@ -2125,6 +2220,10 @@ scene.addEventListener("pointerup",function(){active=false});scene.addEventListe
   rows.forEach(function(pair){var tr=element("tr");pair.forEach(function(v){tr.append(element("td","",v))});tbody.append(tr)});
   label("q-print-intro","Fecha: "+new Date().toLocaleDateString("es-MX")+". Proyecto: "+kinds[state.kind].name+". Información para un análisis preliminar.");
   var hInfo=hybridEvidence(r);
+  // Los renglones de la matriz se agregan al reporte generado desde la aplicación.
+  validationMatrix(r).forEach(function(v){var tr=element("tr");tr.append(element("td","",v.title),element("td","",v.badge+" · "+v.description));tbody.append(tr)});
+  var hPrice=hybridBudgetReference(r,optional("q-fx")===null?budgetFX:num("q-fx"));
+  if(hPrice){var tr=element("tr");tr.append(element("td","","Precio del híbrido de referencia (no sumado)"),element("td","",hPrice.h.price+" · "+hPrice.h.priceURL+" · Consultado "+referenceDate+". Precio e IVA sujetos a confirmación."));tbody.append(tr);}
   label("q-print-source","Proveedor: SYSCOM. Consulta documental: "+referenceDate+". "+r.m.sku+" · "+r.m.pieces+" piezas · Captura del profesor: "+money(r.m.price)+" + IVA · MSRP público: "+inverterPrice({price:publicPalletUSD[r.m.id]})+" + IVA · "+r.m.url+" · Fabricante: "+auditedModules[r.m.id].link+" · "+auditedModules[r.m.id].note+(hInfo?" · Pareja híbrida de referencia: "+hInfo.h.name+" · "+hInfo.h.source+" · "+hInfo.h.spec+" · Precio y compatibilidad completa no confirmados.":""));
   label("q-print-note",reviewState(r).title+". "+reviewState(r).desc+" "+qs("q-summary").textContent+" "+qs("cs-energy").textContent+" "+qs("cs-budgetnote").textContent+" "+qs("cs-review").textContent);
   window.print();
@@ -2134,5 +2233,5 @@ setKind("casa");step(1);rotate();
 </script>
 
 </body>
-<!-- Revision de experiencia interactiva: tecnico-04b -->
+<!-- Revision de experiencia interactiva: validacion-05 -->
 </html>
