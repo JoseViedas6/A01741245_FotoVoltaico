@@ -980,6 +980,13 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
             <p>El tipo de suministro, la condición del inmueble y las medidas de protección deben revisarse en una visita profesional.</p>
             <p>Si eliges baterías, el escenario cambia a una única referencia híbrida documentada; no se cotizan los dos inversores a la vez.</p>
             <div class="qe-source" id="q-inverter-evidence-links"></div>
+            <section class="q-evidence" id="q-hybrid-doc-inverter" hidden aria-label="Revisión documental del híbrido">
+              <h5>Verificación eléctrica documental</h5>
+              <p id="q-hybrid-doc-inverter-intro"></p>
+              <div class="q-evidence-grid" id="q-hybrid-doc-inverter-cards"></div>
+              <p id="q-hybrid-doc-inverter-limit"></p>
+              <div class="qe-source" id="q-hybrid-doc-inverter-links"></div>
+            </section>
           </section>
         </details>
         <details data-technical id="q-tech-electrical"><summary>Ver especificaciones, modelo virtual y filtros técnicos</summary><div class="qe-e-module"><strong id="q-e-module">Módulo seleccionado</strong><div id="q-e-module-values" class="qe-e-chips"></div><p class="qe-caption" id="q-e-module-note"></p><div id="q-e-module-links" class="qe-source"></div></div>
@@ -1037,6 +1044,11 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
 <h5 id="q-hybrid-title">Referencia híbrida</h5>
 <div class="q-evidence-grid" id="q-hybrid-evidence"></div>
 <p id="q-hybrid-review"></p>
+<h5>¿Qué sabemos de la compatibilidad eléctrica?</h5>
+<p id="q-hybrid-doc-bank-intro"></p>
+<div class="q-evidence-grid" id="q-hybrid-doc-bank-cards"></div>
+<p id="q-hybrid-doc-bank-limit"></p>
+<div class="qe-source" id="q-hybrid-doc-bank-links"></div>
 <p id="q-hybrid-price"></p>
 <div id="q-hybrid-price-links" class="qe-source"></div>
 <h5>Capacidad de almacenamiento del escenario</h5>
@@ -1518,7 +1530,7 @@ if("IntersectionObserver" in window){
  var referenceDate="04/12/2026";
  var hybridReference={
   alp:{name:"Growatt SPH 10000TL-HU-US",ac:10,pv:15,proof:"Lista oficial Growatt · 05/11/2024",proofLevel:"manufacturer",source:"https://us.growatt.com/upload/file/SPH_10kTL_HU%28-US%29_compatible_battery_list.pdf",spec:"https://latam.growatt.com/upload/file/SPH_10000TL-HU-US_MX_202408.pdf",price:"Precio publicado PGI Energy: $77,831.87 MXN de lista (IVA no indicado)",priceValue:77831.87,currency:"MXN",taxKnown:false,priceURL:"https://www.pgienergy.mx/productos/inversor-hibrido-growatt-sph-10kw-1f-split-phase-120-240v-y-230v-3-mppt-ups-10-ms-tl-hu-us/",capacityEvidence:40.96,capacitySource:"https://sevendanenergy.com/wp-content/uploads/2025/05/ALP_LV-US_Battery_Datasheet_EN_202412.pdf#page=2",capacityNote:"Hoja de datos Growatt 202412: tabla de capacidad nominal hasta 40.96 kWh; fuera de esa tabla no se extrapola la validación."},
-  ritar:{name:"Sol-Ark 8K2P",ac:8,pv:11,proof:"Kit comercial documentado por SYSCOM",proofLevel:"provider",source:"https://betaweb.syscom.mx/products/238195",spec:"https://www.sol-ark.com/wp-content/uploads/2024/06/SK150-0005-002-8K-2P-N-EN-Datasheet.pdf",price:"MSRP SYSCOM: US$5,928.49 + IVA",priceValue:5928.49,currency:"USD",taxKnown:true,priceURL:"https://betaweb.syscom.mx/products/232268",capacityEvidence:153.6,capacitySource:"https://betaweb.syscom.mx/products/219713",capacityNote:"La ficha del proveedor documenta el alcance de capacidad modular; la tabla no constituye una aprobación de la pareja para todas las capacidades."}
+  ritar:{name:"Sol-Ark 8K2P",ac:8,pv:11,proof:"Kit comercial documentado por SYSCOM",proofLevel:"provider",source:"https://betaweb.syscom.mx/products/238195",spec:"https://sol-ark.com/wp-content/uploads/2024/06/SK150-0006-002-8K-2P-N-ES-Datasheet.pdf",price:"MSRP SYSCOM: US$5,928.49 + IVA",priceValue:5928.49,currency:"USD",taxKnown:true,priceURL:"https://betaweb.syscom.mx/products/232268",capacityEvidence:153.6,capacitySource:"https://betaweb.syscom.mx/products/219713",capacityNote:"La ficha del proveedor documenta el alcance de capacidad modular; la tabla no constituye una aprobación de la pareja para todas las capacidades."}
  };
  function hybridEvidence(r){
   if(!r||!r.storage)return null;
@@ -1526,6 +1538,27 @@ if("IntersectionObserver" in window){
   var power=r.count*r.m.w/1000;
   return {h,b,power,hasPanels:r.count>0,pvOK:h.pv===null?null:power<=h.pv,
    demandOK:b.load<=h.ac,countOK:b.nominal<=h.capacityEvidence+1e-8};
+ }
+ // Auditoría documental educativa: parámetros de ficha y evidencia de la familia.
+ // No determina configuración, cableado, ajuste ni validación eléctrica de un arreglo real.
+ var hybridDocSources={
+  alp:{nominalV:51.2,low:40,high:60,chemistry:"LiFePO₄",battery:"https://betaweb.syscom.mx/products/252510",pair:"Lista oficial del fabricante; incluye ALP 5.0L-E2-US."},
+  ritar:{nominalV:51.2,low:43,high:63,chemistry:"LiFePO₄",battery:"https://betaweb.syscom.mx/products/219713",pair:"Kit comercial SYSCOM; no se obtuvo aprobación oficial específica de la batería."}
+ };
+ function hybridDocumentation(r){
+  var info=hybridEvidence(r);if(!info)return null;
+  var h=info.h,b=info.b,d=hybridDocSources[b.m.id],a=auditedModules[r.m.id];
+  var nominal=b.m.v===d.nominalV&&d.nominalV>=d.low&&d.nominalV<=d.high;
+  var rows=[
+   {title:"Ficha de entrada solar",status:"pass",badge:"Documentada",description:"La hoja oficial identifica los límites de tensión, corriente y seguimiento solar (MPPT). No se comparan conexiones del arreglo real."},
+   {title:"Familia del módulo solar",status:a.state==="manufacturer"?"pass":"pending",badge:a.state==="manufacturer"?"Ficha corroborada":"Variante por confirmar",description:a.state==="manufacturer"?"Parámetros de placa del módulo seleccionado respaldados por el fabricante.":"Datos de la familia disponibles; falta corroborar la variante comercial exacta."},
+   {title:"Tensión nominal de batería",status:nominal?"pass":"fail",badge:nominal?"Coincidencia nominal":"Revisar referencia",description:nominal?"La categoría de tensión nominal de la batería coincide con el rango de ficha del híbrido; no comprueba condiciones reales de operación.":"La referencia de tensión nominal no coincide con el documento consultado."},
+   {title:"Tecnología de batería",status:"pass",badge:"Familia documentada",description:d.chemistry+" pertenece a la tecnología de litio indicada en la ficha del híbrido. La comunicación, versión y límites reales no están comprobados."},
+   {title:"Pareja inversor y batería",status:h.proofLevel==="manufacturer"?"pass":"pending",badge:h.proofLevel==="manufacturer"?"Lista oficial":"Kit comercial",description:d.pair+" La evidencia corresponde a los modelos, no al sistema completo."},
+   {title:"Arreglo solar y suministro",status:"pending",badge:"Revisión profesional",description:"Tensiones y corrientes reales frente a límites del híbrido, temperatura, suministro, protecciones y comunicación de batería: pendientes de revisión del inmueble."}
+  ];
+  var documented=rows.filter(function(x){return x.status==="pass"}).length;
+  return {rows:rows,documented:documented,total:rows.length,h:h,d:d,summary:documented+" de "+rows.length+" categorías con evidencia o coincidencia nominal; faltan verificaciones del sistema real."};
  }
  // La evidencia de las fuentes es distinta de la validez de un escenario real.
  var sourceReview={
@@ -1595,6 +1628,17 @@ if("IntersectionObserver" in window){
  function evidenceCards(id,rows){
   var el=qs(id);el.replaceChildren();
   rows.forEach(function(row){var item=element("div","q-evidence-card");item.dataset.state=row[2]||"pending";item.append(element("small","",row[0]),element("b","",row[1]));el.append(item);});
+ }
+ function renderHybridDocumentation(r){
+  var doc=hybridDocumentation(r),panel=qs("q-hybrid-doc-inverter");
+  panel.hidden=!doc;panel.style.display=doc?"":"none";
+  ["inverter","bank"].forEach(function(place){
+   var prefix="q-hybrid-doc-"+place+"-",links=qs(prefix+"links");
+   links.replaceChildren();evidenceCards(prefix+"cards",doc?doc.rows.map(function(row){return [row.title,row.badge+" · "+row.description,row.status]}):[]);
+   label(prefix+"intro",doc?doc.h.name+" · "+doc.summary:"");
+   label(prefix+"limit",doc?"Helio: las fichas nos ayudan a identificar equipos de referencia. Todavía necesitamos revisión profesional antes de afirmar que funcionarán juntos en tu inmueble. Consulta documental: "+referenceDate+".":"");
+   if(doc){eLink(links,doc.h.spec,"Ficha oficial del híbrido");eLink(links,doc.d.battery,"Datos de la batería");eLink(links,doc.h.source,"Evidencia de la pareja");eLink(links,auditedModules[r.m.id].link,"Ficha del módulo seleccionado");}
+  });
  }
  function renderElectrical(r){
   var isHybrid=qs("q-storage").value!=="none",e=r&&r.electrical;
@@ -1754,7 +1798,7 @@ if("IntersectionObserver" in window){
    ["Paneles e inversor",!e?"Sin módulos":e.failures?"No supera todos los filtros":e.uncertain?"Controles superados; ficha pendiente":e.hybrid?"Comparación agregada consistente":"Filtros nominales superados",!e?"pending":e.failures?"fail":e.uncertain?"pending":"pass"],
    ["Almacenamiento",!info?"No solicitado":info.h.name+" · referencia del modelo",info?"pending":"pass"],
    ["Catálogo y precio","SKU Pallet y captura del profesor · "+referenceDate,a.state==="manufacturer"?"pass":"pending"]
-  ]);
+  ].concat(info?[["Verificación eléctrica del híbrido",hybridDocumentation(r).summary,"pending"]]:[]));
   label("q-final-disclaimer","El precio del pallet se tomó de las capturas en pesos y se distingue del precio público sugerido en dólares. "+(info?"La referencia híbrida del escenario aparece en la simulación y el presupuesto una sola vez; no confirma una instalación. ":"")+"El estudio completo es preliminar, no una autorización de instalación.");
   eLink(links,r.m.url,"Pallet SYSCOM");eLink(links,a.link,"Ficha / certificado del módulo");
   if(e)eLink(links,e.inv.spec,"Ficha del inversor");
@@ -1780,7 +1824,7 @@ if("IntersectionObserver" in window){
    {title:e&&e.hybrid?"Comparación agregada del híbrido":"Comparación nominal con inversor",status:!e?"pending":e.failures?"fail":e.uncertain||e.clipping?"pending":"pass",badge:!e?"Sin evaluar":e.failures?"Fuera del modelo":e.uncertain||e.clipping?"Revisar":e.hybrid?"Comparación agregada":"Evaluación nominal",description:!e?"No hay módulos para comparar.":e.failures?"No supera todos los filtros académicos.":e.uncertain?"Supera los filtros nominales; existen revisiones comerciales pendientes.":"Los filtros del modelo se evalúan con fuentes documentales, no con mediciones del inmueble."},
    {title:"Referencia de almacenamiento",status:!info?"na":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK||info.b.delivery+1e-8<info.b.target||info.b.load>r.scenario.chargeLimit+1e-8?"fail":info.h.proofLevel==="manufacturer"?"pass":"pending",badge:!info?"Sin batería":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK||info.b.delivery+1e-8<info.b.target||info.b.load>r.scenario.chargeLimit+1e-8?"Revisar":info.h.proofLevel==="manufacturer"?"Pareja documentada":"Referencia de proveedor",description:!info?"No se solicita almacenamiento.":!info.hasPanels||!info.demandOK||info.pvOK===false||!info.countOK||info.b.delivery+1e-8<info.b.target||info.b.load>r.scenario.chargeLimit+1e-8?"El escenario virtual no está cubierto por las referencias comparadas.":info.h.proofLevel==="manufacturer"?"La referencia seleccionada está en la lista oficial y las comprobaciones energéticas pasan; queda por validar el sistema real.":"El par figura en un kit comercial; falta confirmación oficial completa de la variante."},
    {title:"Revisión del inmueble",status:"pending",badge:"Por realizar",description:"Temperatura, condiciones de la red, revisión estructural, protecciones y requisitos locales se comprueban fuera del cotizador."}
-  ];
+  ].concat(info?[{title:"Verificación eléctrica del híbrido",status:"pending",badge:"Revisión documental realizada",description:hybridDocumentation(r).summary+" La compatibilidad eléctrica integral no se ha confirmado."}]:[]);
  }
  function hybridBudgetReference(r,fx){
   var info=hybridEvidence(r);if(!info||!Number.isFinite(fx)||fx<=0)return null;
@@ -2162,7 +2206,7 @@ if("IntersectionObserver" in window){
   var r=calculate();
   window.dispatchEvent(new CustomEvent("solar:quote",{detail:{kind:state.kind,step:state.step,result:r}}));
   qs("q-print").disabled=!r;
-  renderCatalog(r);renderEconomics(r);renderElectrical(r);renderStorage(r);renderClientSummary(r);renderFinalEvidence(r);renderQuality(r);renderGuided(r);
+  renderCatalog(r);renderEconomics(r);renderElectrical(r);renderStorage(r);renderHybridDocumentation(r);renderClientSummary(r);renderFinalEvidence(r);renderQuality(r);renderGuided(r);
   if(!r){
    label("q-recommend","Revisa los datos para actualizar la estimación.");
    qs("q-barconsumption").style.width=qs("q-bargeneration").style.width="0%";
@@ -2285,6 +2329,7 @@ scene.addEventListener("pointerup",function(){active=false});scene.addEventListe
   var hInfo=hybridEvidence(r);
   // Los renglones de la matriz se agregan al reporte generado desde la aplicación.
   validationMatrix(r).forEach(function(v){var tr=element("tr");tr.append(element("td","",v.title),element("td","",v.badge+" · "+v.description));tbody.append(tr)});
+  var hybridDoc=hybridDocumentation(r);if(hybridDoc){hybridDoc.rows.forEach(function(v){var tr=element("tr");tr.append(element("td","","Híbrido · "+v.title),element("td","",v.badge+" · "+v.description));tbody.append(tr)});}
   var hPrice=hybridBudgetReference(r,optional("q-fx")===null?budgetFX:num("q-fx"));
   if(hPrice){var tr=element("tr");tr.append(element("td","","Precio del híbrido de referencia (incluido en inversor)"),element("td","",hPrice.h.price+" · "+hPrice.h.priceURL+" · Consultado "+referenceDate+". Precio e IVA sujetos a confirmación."));tbody.append(tr);}
   label("q-print-source","Proveedor: SYSCOM. Consulta documental: "+referenceDate+". "+r.m.sku+" · "+r.m.pieces+" piezas · Captura del profesor: "+money(r.m.price)+" + IVA · MSRP público: "+inverterPrice({price:publicPalletUSD[r.m.id]})+" + IVA · "+r.m.url+" · Fabricante: "+auditedModules[r.m.id].link+" · "+auditedModules[r.m.id].note+(hInfo?" · Pareja híbrida de referencia: "+hInfo.h.name+" · "+hInfo.h.source+" · "+hInfo.h.spec+" · Precio y compatibilidad completa no confirmados.":""));
@@ -2296,5 +2341,5 @@ setKind("casa");step(1);rotate();
 </script>
 
 </body>
-<!-- Revision de experiencia interactiva: unificado-06b -->
+<!-- Revision de experiencia interactiva: hibrido-documental-07 -->
 </html>
