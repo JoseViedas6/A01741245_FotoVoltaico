@@ -538,9 +538,9 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
 @media print{.q-report tr{break-inside:avoid}.q-report .qe-print-source{overflow-wrap:anywhere}}
 
 /* Reporte técnico-comercial: diseño compartido entre vista previa y PDF. */
-@page{size:A4;margin:12mm}
+@page{size:letter;margin:12.7mm}
 .q-report{font:10pt/1.5 Poppins,Arial,sans-serif;color:#172536;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .q-preview-shell[open]{display:block;position:fixed;inset:0;margin:auto;width:min(210mm,calc(100vw - 24px));max-width:none;max-height:92vh;padding:8mm 10mm 12mm;border:0;border-radius:14px;overflow:auto;background:#fff;box-shadow:0 24px 90px #0B1F3A80}
+ .q-preview-shell[open]{display:block;position:fixed;inset:0;margin:auto;width:min(215.9mm,calc(100vw - 24px));max-width:none;max-height:92vh;padding:8mm 10mm 12mm;border:0;border-radius:14px;overflow:auto;background:#fff;box-shadow:0 24px 90px #0B1F3A80}
  .q-preview-shell::backdrop{background:#0B1F3AB8}
  .q-preview-shell .q-report{display:block;}
  .q-preview-shell .q-print-preview-tools{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding:3mm 0;border-bottom:1px solid #D4E0EA;margin-bottom:5mm}
@@ -555,54 +555,83 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
  .q-report *{box-sizing:border-box}
  .q-report h1,.q-report h2,.q-report h3{font-family:Montserrat,Arial,sans-serif;letter-spacing:0;line-height:1.15}
  .q-report p{font-size:10pt;line-height:1.5;margin:0 0 3mm}
- .q-report .q-print-cover{position:relative;min-height:267mm;background:#0B1F3A;color:#F4F7FA;padding:10mm;display:flex;flex-direction:column;break-after:page;page-break-after:always;overflow:hidden}
- .q-report .q-print-cover::before{content:"";position:absolute;right:-20mm;top:-35mm;width:100mm;height:100mm;border:1px solid #2473B8;border-radius:50%;pointer-events:none}
- .q-report .q-print-brand{position:relative;display:flex;align-items:center;gap:4mm;justify-content:space-between}
+ .q-report .q-print-cover{position:relative;min-height:240mm;background:#fff;color:#172536;padding:3mm 0;display:flex;flex-direction:column;overflow:hidden;border-top:2px solid #0B1F3A}
+ .q-report .q-print-brand{display:flex;align-items:center;gap:4mm;justify-content:space-between;padding:3mm 0 5mm;border-bottom:1px solid #D5DFE8}
  .q-report .q-print-brandmark{display:flex;align-items:center;gap:3.5mm;min-width:0}
- .q-report .q-print-brand img{width:17mm;height:17mm;object-fit:contain;padding:1.4mm;background:white;border-radius:3mm;flex:none}
- .q-report .q-print-brand strong{font:800 15pt Montserrat,Arial,sans-serif;display:block;line-height:1.15;color:white}
- .q-report .q-print-brand small{font-size:8pt;line-height:1.2;color:#D7E5F1;letter-spacing:.05em}
- .q-report .q-print-edition{font-size:8pt;font-weight:700;border:1px solid #728BA2;border-radius:2mm;padding:2.5mm 3mm;color:#F4F7FA;text-align:center}
- .q-report .q-print-gold-rule{width:26mm;height:1.8mm;background:#F5A623;margin:12mm 0 5mm}
- .q-report .q-print-cover-kicker{font-size:9pt;letter-spacing:.16em;text-transform:uppercase;color:#F5A623;font-weight:700}
- .q-report .q-print-cover h1{font:800 34pt/1.06 Montserrat,Arial,sans-serif;letter-spacing:-.035em;margin:3mm 0 4mm;color:#fff;max-width:154mm}
- .q-report .q-print-cover h1 span{color:#F5A623}
- .q-report .q-print-cover-desc{font:400 11pt/1.5 Poppins,Arial,sans-serif;color:#D7E5F1;max-width:147mm;margin:0 0 5mm}
- .q-report .q-print-cover-photo{position:relative;margin:5mm 0 4mm;background:#173A58;border-radius:2.5mm;overflow:hidden;flex:none}
- .q-report .q-print-cover-photo img{display:block;width:100%;height:77mm;object-fit:cover;object-position:center}
- .q-report .q-print-photo-caption{display:flex;align-items:center;justify-content:space-between;gap:2mm;padding:2.5mm 3mm;font:500 8pt Poppins,Arial,sans-serif;color:#D7E5F1;background:#173A58}
- .q-report .q-print-photo-caption b{color:#fff;letter-spacing:.03em}
- .q-report .q-print-project{margin-top:4mm;padding:4mm 0;border-top:1px solid #46637C;border-bottom:1px solid #46637C;display:grid;grid-template-columns:1fr 1fr;gap:4mm}
- .q-report .q-print-project small{font-size:8pt;letter-spacing:.06em;color:#A8C5DD;text-transform:uppercase;display:block}
- .q-report .q-print-project strong{font:700 13pt/1.3 Montserrat,Arial,sans-serif;display:block;color:white;margin-top:1mm}
- .q-report .q-print-cover-foot{margin-top:auto;padding-top:5mm;color:#D7E5F1;font:9pt/1.45 Poppins,Arial,sans-serif}
- .q-report .q-print-cover-foot strong{color:white}
- .q-report .q-print-cover-foot p{margin:2mm 0 0;font-size:8pt;color:#C5D8E8}
- .q-report .q-print-exec{min-height:0;break-after:page;page-break-after:always}
+ .q-report .q-print-brand img{width:18mm;height:18mm;object-fit:contain;flex:none}
+ .q-report .q-print-brand strong{font:800 15pt Montserrat,Arial,sans-serif;display:block;line-height:1.15;color:#0B1F3A}
+ .q-report .q-print-brand small{font-size:8pt;line-height:1.2;color:#45647b;letter-spacing:.05em}
+ .q-report .q-print-edition{font-size:8pt;font-weight:700;border-left:2px solid #F5A623;padding:1mm 3mm;color:#0B1F3A;text-align:right}
+ .q-report .q-print-gold-rule{width:25mm;height:1.3mm;background:#F5A623;margin:12mm 0 5mm}
+ .q-report .q-print-cover-kicker{font-size:9pt;letter-spacing:.11em;text-transform:uppercase;color:#2473B8;font-weight:700}
+ .q-report .q-print-cover h1{font:800 30pt/1.12 Montserrat,Arial,sans-serif;letter-spacing:-.025em;margin:3mm 0 4mm;color:#0B1F3A;max-width:175mm}
+ .q-report .q-print-cover h1 span{color:#2473B8}
+ .q-report .q-print-cover-desc{font:400 11pt/1.5 Poppins,Arial,sans-serif;color:#394C60;max-width:175mm;margin:0 0 5mm}
+ .q-report .q-print-cover-photo{position:relative;margin:5mm 0 4mm;background:white;overflow:hidden;flex:none;max-width:100%}
+ .q-report .q-print-cover-photo img{display:block;width:100%;height:67mm;object-fit:cover;object-position:center}
+ .q-report .q-print-photo-caption{display:flex;align-items:center;justify-content:space-between;gap:2mm;padding:2mm 0;font:500 8pt Poppins,Arial,sans-serif;color:#45647b;background:white;border-bottom:1px solid #D5DFE8}
+ .q-report .q-print-photo-caption b{color:#0B1F3A;letter-spacing:.03em}
+ .q-report .q-print-project{margin-top:4mm;padding:4mm 0;border-top:1px solid #D5DFE8;border-bottom:1px solid #D5DFE8;display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+ .q-report .q-print-project small{font-size:8pt;letter-spacing:.06em;color:#45647b;text-transform:uppercase;display:block}
+ .q-report .q-print-project strong{font:700 13pt/1.3 Montserrat,Arial,sans-serif;display:block;color:#0B1F3A;margin-top:1mm}
+ .q-report .q-print-cover-foot{margin-top:auto;padding-top:5mm;color:#394C60;font:9pt/1.45 Poppins,Arial,sans-serif}
+ .q-report .q-print-cover-foot strong{color:#0B1F3A}
+ .q-report .q-print-cover-foot p{margin:2mm 0 0;font-size:8pt;color:#45647b}
+ .q-report .q-print-exec{min-height:0}
  .q-report .q-print-mast{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #F5A623;padding:0 0 3mm;margin-bottom:6mm;gap:3mm;font-size:8.5pt;color:#45647b}
  .q-report .q-print-mast strong{font-family:Montserrat,Arial,sans-serif;color:#0B1F3A;letter-spacing:.04em}
  .q-report .q-print-exec h2{font:800 24pt/1.15 Montserrat,Arial,sans-serif;margin:2mm 0 3mm}
  .q-report .q-print-eyebrow{color:#2473B8;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:8pt}
  .q-report .q-print-intro{font-size:10pt;line-height:1.5}
  .q-report .q-print-metrics{display:grid;grid-template-columns:1fr 1fr;gap:3mm;margin:5mm 0 4mm;break-inside:avoid}
- .q-report .q-print-metric{border:1px solid #CCDBE7;border-top:2px solid #2473B8;background:#F4F7FA;border-radius:2mm;padding:3.5mm;min-width:0}
+ .q-report .q-print-metric{border:1px solid #CCDBE7;border-top:2px solid #2473B8;background:#fff;border-radius:2mm;padding:3.5mm;min-width:0}
  .q-report .q-print-metric:first-child{border-top-color:#F5A623}
  .q-report .q-print-metric small{display:block;font-size:8pt;font-weight:600;color:#45647b;line-height:1.35}
  .q-report .q-print-metric strong{display:block;font:800 16.5pt/1.2 Montserrat,Arial,sans-serif;color:#0B1F3A;margin:1.5mm 0;overflow-wrap:anywhere}
  .q-report .q-print-metric span{color:#45647b;font-size:8pt;display:block;line-height:1.35}
  .q-report .q-print-exec h3{font:700 12pt/1.25 Montserrat,Arial,sans-serif;margin:4.5mm 0 2mm;color:#0B1F3A}
- .q-report .q-print-comparison{background:#F4F7FA;border:1px solid #D4E0EA;border-radius:2mm;padding:3mm 4mm;margin:3mm 0;break-inside:avoid}
+ .q-report .q-print-comparison{background:#fff;border:1px solid #D4E0EA;border-radius:2mm;padding:3mm 4mm;margin:3mm 0;break-inside:avoid}
  .q-report .q-print-comparison-row{display:grid;grid-template-columns:1fr 1fr;gap:4mm;align-items:center}
  .q-report .q-print-comparison-row strong{display:block;color:#0B1F3A;font:700 13pt/1.2 Montserrat,Arial,sans-serif;margin:1mm 0;overflow-wrap:anywhere}
  .q-report .q-print-comparison-row small{color:#45647b;font-size:8pt}
- .q-report .q-print-exec-note{border-left:3px solid #F5A623;background:#F4F7FA;padding:3mm 4mm;margin-top:4mm;break-inside:avoid}
+ .q-report .q-print-exec-note{border-left:2px solid #F5A623;background:#fff;padding:3mm 4mm;margin-top:4mm;break-inside:avoid}
  .q-report .q-print-exec-note strong{font:700 10pt Montserrat,Arial,sans-serif;color:#0B1F3A}
  .q-report .q-print-exec-note p{font-size:9pt;margin:1.5mm 0 0;line-height:1.45}
  .q-report .q-print-detail h2{font:800 16pt/1.2 Montserrat,Arial,sans-serif;break-after:avoid;margin:4mm 0 2mm}
  .q-report .q-print-detail table{font-size:9pt;table-layout:fixed;overflow-wrap:anywhere}
  .q-report .q-print-detail td:first-child{width:38%;color:#0B1F3A;font-weight:600}
  .q-report .q-print-detail td{padding:2mm;vertical-align:top;line-height:1.45}
- .q-report .q-print-detail tr:nth-child(even){background:#F4F7FA}
+ .q-report .q-print-detail tr:nth-child(even){background:#fff}
+ .q-report .q-print-detail th{background:#fff;color:#0B1F3A;font-weight:700;border-bottom:2px solid #2473B8;padding:2.1mm;font-size:9pt}
+ .q-report .q-print-detail h3{font:700 12pt/1.25 Montserrat,Arial,sans-serif;margin:3mm 0 1mm;color:#0B1F3A;break-after:avoid}
+ .q-report .q-print-detail table{margin:2.5mm 0}
+ .q-report .q-print-detail table td{padding:1.4mm 2mm;font-size:8.5pt}
+ .q-report .q-print-detail .q-print-inventory th:first-child{width:36%}
+ .q-report .q-print-detail .q-print-inventory td:first-child{width:auto}
+ .q-report .q-print-detail .q-print-inventory th:not(:first-child),.q-report .q-print-detail .q-print-inventory td:not(:first-child){text-align:right}
+ .q-report .q-print-detail .q-print-fine{font-size:8.5pt;color:#45647b;line-height:1.4}
+ .q-report .q-print-chart{margin:3mm 0 3.5mm;break-inside:avoid;border-top:1px solid #D5DFE8;padding-top:2mm}
+ .q-report .q-print-chart h3{display:flex;justify-content:space-between;align-items:baseline;gap:2mm}
+ .q-report .q-print-chart h3 small{font:500 8pt Poppins,Arial,sans-serif;color:#45647b;text-align:right}
+ .q-report .q-print-chart p{font-size:8.5pt;color:#45647b;margin:1mm 0;line-height:1.35}
+ .q-report .q-print-svg{display:block;width:100%;height:auto;max-width:100%;overflow:visible}
+ .q-report .q-print-legend{display:flex;flex-wrap:wrap;gap:2mm 5mm;margin:1mm 0 1.5mm;font-size:8pt;color:#394C60}
+ .q-report .q-print-legend span{display:flex;align-items:center;gap:1.5mm}
+ .q-report .q-print-legend i{display:inline-block;width:5mm;height:1mm}
+ .q-report .q-print-assumptions,.q-report .q-print-sources{padding-left:5mm;margin:2mm 0 4mm}
+ .q-report .q-print-assumptions li{font-size:9pt;line-height:1.4;margin:1.4mm 0}
+ .q-report .q-print-sources li{font-size:8.5pt;line-height:1.3;margin:2mm 0;overflow-wrap:anywhere;break-inside:avoid}
+ .q-report .q-print-sources li strong,.q-report .q-print-sources li span,.q-report .q-print-sources li a{display:block}
+ .q-report .q-print-sources li a{color:#1D5B8C;text-decoration:underline}
+ .q-report [hidden]{display:none!important}
+ .q-preview-shell .q-print-page:not(:first-child){border-top:1px solid #D5DFE8;margin-top:8mm;padding-top:4mm}
+ @media print{
+  .q-report .q-print-page:not(:first-child){break-before:page;page-break-before:always}
+  .q-report .q-print-page{break-after:auto;page-break-after:auto}
+  .q-report thead{display:table-header-group}
+  .q-report tr{break-inside:avoid}
+ }
+
  .q-report .qe-print-source{overflow-wrap:anywhere}
  @media print{
    body{margin:0!important;background:white!important}
@@ -1483,19 +1512,19 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
  <div id="q-preview-body" class="q-report"></div>
 </dialog>
 <div id="q-print-report" class="q-report" aria-label="Propuesta técnico-comercial para imprimir">
- <section class="q-print-cover" aria-label="Portada de la propuesta">
+ <section class="q-print-page q-print-cover" aria-label="Portada de la propuesta">
   <div class="q-print-brand"><div class="q-print-brandmark"><img src="a01741245-logo.svg" alt="Logotipo A01741245"><div><strong>A01741245</strong><small>SOLUCIONES FOTOVOLTAICAS</small></div></div><span class="q-print-edition">PROPUESTA<br>TÉCNICO-COMERCIAL</span></div>
   <div class="q-print-gold-rule"></div>
-  <span class="q-print-cover-kicker">La energía de un nuevo comienzo</span>
+  <span class="q-print-cover-kicker">Propuesta de aprovechamiento solar</span>
   <h1>Haz que el sol<br>trabaje <span>a tu favor.</span></h1>
-  <p class="q-print-cover-desc">Descubre cómo la energía solar podría transformar tu consumo, tu gasto de electricidad y tu forma de aprovechar el día.</p>
+  <p class="q-print-cover-desc">Estudio personalizado del consumo, la generación fotovoltaica y el ahorro estimado para tu inmueble.</p>
   <figure class="q-print-cover-photo"><img id="q-print-cover-image" src="./antes-casa.webp" alt="Visualización arquitectónica ilustrativa de una casa residencial"><figcaption class="q-print-photo-caption"><b id="q-print-cover-scene">HOGAR</b><span>Imagen ilustrativa del entorno del proyecto</span></figcaption></figure>
   <div class="q-print-project"><div><small>Proyecto</small><strong id="q-print-cover-project">Casa residencial</strong></div><div><small>Fecha de elaboración</small><strong id="q-print-cover-date">—</strong></div></div>
   <div class="q-print-cover-foot"><strong>José Daniel Viedas Gomez · A01741245</strong><br>Responsable del desarrollo de la propuesta<p>Estudio preliminar · Estimaciones para fines académicos. La instalación y el precio definitivo requieren validación profesional.</p></div>
  </section>
- <section class="q-print-exec" aria-labelledby="q-print-exec-title">
+ <section class="q-print-page q-print-exec" aria-labelledby="q-print-exec-title">
   <div class="q-print-mast"><strong>A01741245 · SOLUCIONES FOTOVOLTAICAS</strong><span>01 / RESUMEN EJECUTIVO</span></div>
-  <span class="q-print-eyebrow">Tu propuesta en pocas palabras</span><h2 id="q-print-exec-title">Conoce el impacto de tu energía solar.</h2>
+  <span class="q-print-eyebrow">Información comercial</span><h2 id="q-print-exec-title">Resumen ejecutivo de la propuesta</h2>
   <p class="q-print-intro" id="q-print-intro"></p>
   <div class="q-print-metrics">
    <div class="q-print-metric"><small>Energía que dejarías de comprar</small><strong id="q-print-exec-coverage">—</strong><span id="q-print-exec-coverage-note"></span></div>
@@ -1508,13 +1537,74 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
   <h3>La solución que estamos evaluando</h3><p id="q-print-exec-system"></p><p id="q-print-exec-storage"></p>
   <div class="q-print-exec-note"><strong>Antes de tomar una decisión</strong><p id="q-print-exec-review"></p></div>
  </section>
- <section class="q-print-detail" aria-labelledby="q-print-detail-title">
- <div class="q-print-mast"><strong>A01741245 · SOLUCIONES FOTOVOLTAICAS</strong><span>02 / DETALLE DE LA PROPUESTA</span></div>
- <h2 id="q-print-detail-title">Resultados y especificaciones</h2>
- <table><tbody id="q-print-body"></tbody></table>
-  <h2>Supuestos y limitaciones</h2><p>Estimación didáctica, no una oferta comercial. Se utilizan las horas solares pico indicadas por el usuario, 30 días por mes, rendimiento global supuesto de 78% y dimensiones de referencia del modelo. El máximo por superficie es exclusivamente teórico. No se supone ganancia bifacial, no se valorizan excedentes y no se incluyen cargos fijos, cambios tarifarios, mantenimiento, degradación ni financiamiento. La selección eléctrica del inversor, baterías, arreglo y compatibilidad está pendiente de validar. Los precios de los módulos proceden de capturas del 04/12/2026; no representan una cotización vigente. Los demás importes son referencias o provisiones estimadas, editables por el usuario.</p>
-  <p id="q-print-source" class="qe-print-source"></p>
- <p id="q-print-note"></p>
+ <section class="q-print-page q-print-detail" aria-labelledby="q-print-use-title">
+  <div class="q-print-mast"><strong>A01741245 · SOLUCIONES FOTOVOLTAICAS</strong><span>02 / CONSUMO Y GENERACIÓN</span></div>
+  <h2 id="q-print-use-title">Consumo y energía aprovechada</h2>
+  <p id="q-print-consumption-intro"></p>
+  <div class="q-print-chart" aria-label="Comparación de energía de red mensual">
+   <h3>Electricidad comprada a la red <small>kWh/mes</small></h3><div id="q-print-grid-chart"></div><p id="q-print-grid-note"></p>
+  </div>
+  <div class="q-print-chart" aria-label="Comparación de gasto mensual">
+   <h3>Gasto mensual de electricidad <small>MXN/mes</small></h3><div id="q-print-cost-chart"></div><p id="q-print-cost-note"></p>
+  </div>
+  <div class="q-print-chart" aria-label="Recorrido energético del día simulado">
+   <h3>¿Cuándo funciona la energía solar? <small>kW</small></h3><div class="q-print-legend"><span><i style="background:#C17C16"></i>Generación solar</span><span><i style="background:#0B1F3A"></i>Consumo</span><span><i style="background:#2473B8"></i>Red eléctrica</span></div><div id="q-print-day-chart"></div>
+   <p>Potencia media en intervalos de 15 minutos del último día modelado. La generación solar disminuye al atardecer; no es un pronóstico meteorológico.</p>
+  </div>
+ </section>
+ <section class="q-print-page q-print-detail" id="q-print-inventory-page" hidden aria-labelledby="q-print-inventory-title">
+  <div class="q-print-mast"><strong>A01741245 · SOLUCIONES FOTOVOLTAICAS</strong><span>ANEXO DE CONSUMO / AULA</span></div>
+  <h2 id="q-print-inventory-title">Inventario eléctrico del aula</h2>
+  <p id="q-print-inventory-mode"></p>
+  <table class="q-print-inventory"><thead><tr><th>Equipo</th><th>Cantidad</th><th>Potencia (W)</th><th>Horas/día</th><th>kWh/mes</th></tr></thead><tbody id="q-print-inventory-data"></tbody></table>
+  <table><tbody id="q-print-inventory-totals"></tbody></table>
+  <p>El consumo de cada equipo se calcula con su cantidad, potencia, horas de operación y días de uso. Se distingue el consumo calculado del dato manual utilizado para la cotización.</p>
+ </section>
+ <section class="q-print-page q-print-detail" aria-labelledby="q-print-solution-title">
+  <div class="q-print-mast"><strong>A01741245 · SOLUCIONES FOTOVOLTAICAS</strong><span>03 / SOLUCIÓN PROPUESTA</span></div>
+  <h2 id="q-print-solution-title">Equipos y solución fotovoltaica</h2>
+  <p id="q-print-solution-intro"></p>
+  <table><thead><tr><th>Concepto</th><th>Resultado preliminar</th></tr></thead><tbody id="q-print-solution-data"></tbody></table>
+  <div id="q-print-battery-section" hidden>
+   <div class="q-print-chart"><h3>Energía guardada durante el día <small>kWh útiles almacenados</small></h3><div class="q-print-legend"><span><i style="background:#2473B8"></i>Energía almacenada</span></div><div id="q-print-battery-chart"></div><p id="q-print-battery-note"></p></div>
+  </div>
+  <div class="q-print-exec-note"><strong>Alcance de la propuesta</strong><p id="q-print-solution-note"></p></div>
+ </section>
+ <section class="q-print-page q-print-detail" aria-labelledby="q-print-budget-title">
+  <div class="q-print-mast"><strong>A01741245 · SOLUCIONES FOTOVOLTAICAS</strong><span>04 / INVERSIÓN Y AHORRO</span></div>
+  <h2 id="q-print-budget-title">Presupuesto y ahorro estimado</h2>
+  <table><thead><tr><th>Concepto</th><th>Importe / base de cálculo</th></tr></thead><tbody id="q-print-budget-data"></tbody></table>
+  <div class="q-print-chart"><h3>Ahorro estimado <small>MXN</small></h3><div id="q-print-savings-chart"></div></div>
+  <div class="q-print-chart"><h3>Recuperación simple de la inversión <small>miles de MXN</small></h3><div id="q-print-payback-legend" class="q-print-legend"><span><i style="background:#2473B8"></i>Ahorro acumulado</span><span><i style="background:#0B1F3A"></i>Inversión inicial</span></div><div id="q-print-payback-chart"></div><p id="q-print-payback-note"></p></div>
+  <p class="q-print-fine">Estimación sin actualización de tarifas, mantenimiento, degradación, financiamiento ni valor de dinero en el tiempo. No es una garantía de ahorro ni de rendimiento financiero.</p>
+ </section>
+ <section class="q-print-page q-print-detail" aria-labelledby="q-print-spec-title">
+  <div class="q-print-mast"><strong>A01741245 · SOLUCIONES FOTOVOLTAICAS</strong><span>ANEXO A / ESPECIFICACIONES</span></div>
+  <h2 id="q-print-spec-title">Especificaciones de referencia</h2>
+  <p>Datos nominales y referencias comerciales de los equipos elegidos. No constituyen un esquema de conexiones ni un diseño definitivo de instalación.</p>
+  <table><thead><tr><th>Parámetro</th><th>Valor / referencia nominal</th></tr></thead><tbody id="q-print-spec-data"></tbody></table>
+  <p id="q-print-spec-note" class="q-print-fine"></p>
+ </section>
+ <section class="q-print-page q-print-detail" aria-labelledby="q-print-validation-title">
+  <div class="q-print-mast"><strong>A01741245 · SOLUCIONES FOTOVOLTAICAS</strong><span>ANEXO B / VERIFICACIÓN</span></div>
+  <h2 id="q-print-validation-title">Revisión documental y control de calidad</h2>
+  <p id="q-print-validation-note"></p>
+  <table><thead><tr><th>Aspecto evaluado</th><th>Evidencia y alcance</th></tr></thead><tbody id="q-print-validation-data"></tbody></table>
+  <p>La validación del inmueble, las condiciones de la red, las variaciones de temperatura, las protecciones y la compatibilidad eléctrica real corresponde a personal calificado.</p>
+ </section>
+ <section class="q-print-page q-print-detail" aria-labelledby="q-print-sources-title">
+  <div class="q-print-mast"><strong>A01741245 · SOLUCIONES FOTOVOLTAICAS</strong><span>ANEXO C / FUENTES Y ALCANCE</span></div>
+  <h2 id="q-print-sources-title">Supuestos, limitaciones y referencias</h2>
+  <ul class="q-print-assumptions">
+   <li>Se consideran las horas solares pico, superficie, consumo y tarifa introducidos en el cotizador; 30 días equivalentes por mes y rendimiento global supuesto del 78%.</li>
+   <li>La superficie calculada es teórica; requiere revisión estructural, de sombras y del espacio real. No se supone ganancia bifacial ni se valorizan excedentes.</li>
+   <li>El perfil horario es ilustrativo y el almacenamiento se modela de forma virtual. No representa mediciones, respaldo continuo durante fallas ni compatibilidad física.</li>
+   <li>Los costos de módulos corresponden a las capturas del catálogo SYSCOM del 04/12/2026. Los demás componentes y montaje son referencias o provisiones editables, no una oferta vigente.</li>
+   <li>Las cifras no incluyen cargos fijos adicionales, cambios tarifarios, mantenimiento, degradación ni financiamiento. La recuperación es simple y se supone ahorro constante.</li>
+  </ul>
+  <h3>Referencias de la propuesta</h3><p id="q-print-source-date" class="q-print-fine"></p>
+  <ol id="q-print-sources" class="q-print-sources"></ol>
+  <p id="q-print-source-note" class="q-print-fine"></p>
  </section>
 </div>
 
@@ -2440,37 +2530,103 @@ scene.addEventListener("pointerup",function(){active=false});scene.addEventListe
   label("q-print-exec-storage",r.storage?"Con almacenamiento: el modelo explora el uso de parte de la energía guardada después de que disminuye el sol. La autonomía depende de la carga y el consumo; no garantiza respaldo en apagones.":"Sin almacenamiento: cuando la luz solar no cubra el consumo, la red seguirá suministrando electricidad.");
   label("q-print-exec-review",(!ready?"El escenario no está confirmado por el modelo. No debe interpretarse como una propuesta de instalación. ":"La propuesta es preliminar. ")+(r.investment===null?"Confirma los costos pendientes. ":"Confirma los precios estimados. ")+"Un profesional debe verificar el inmueble, la compatibilidad eléctrica y los equipos reales. Los resultados dependen del sol, el consumo y la tarifa.");
  }
+ // El reporte utiliza exclusivamente el resultado del mismo cotizador, sin recalcular el modelo.
+ function reportRows(id,rows){var body=qs(id);body.replaceChildren();rows.forEach(function(pair){var tr=element("tr");pair.forEach(function(value){tr.append(element("td","",String(value)))});body.append(tr);});}
+ function reportSvg(tag,attrs,txt){var n=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.keys(attrs||{}).forEach(function(k){n.setAttribute(k,String(attrs[k]))});if(txt!==undefined)n.textContent=txt;return n;}
+ function reportChartRoot(id,h,desc){
+  var root=qs(id);root.replaceChildren();
+  var svg=reportSvg("svg",{viewBox:"0 0 640 "+h,role:"img","aria-label":desc,class:"q-print-svg",xmlns:"http://www.w3.org/2000/svg"});
+  svg.append(reportSvg("title",{},desc));root.append(svg);return svg;
+ }
+ function reportText(svg,x,y,t,attr){svg.append(reportSvg("text",Object.assign({x:x,y:y,fill:"#263648","font-size":12,"font-family":"Poppins, Arial, sans-serif"},attr||{}),String(t)));}
+ function reportBars(id,rows,format,desc){
+  var svg=reportChartRoot(id,84,desc),max=Math.max(1,...rows.map(function(r){return r[1]}));
+  rows.forEach(function(r,i){
+   var y=9+i*37,w=305*Math.max(0,r[1])/max;
+   reportText(svg,0,y+15,r[0],{"font-size":12,"font-weight":600});
+   svg.append(reportSvg("rect",{x:116,y:y,width:305,height:20,fill:"#F0F3F6",stroke:"#D4DCE4","stroke-width":.6}));
+   if(w>0)svg.append(reportSvg("rect",{x:116,y:y,width:w,height:20,fill:r[2]}));
+   reportText(svg,635,y+15,format(r[1]),{"text-anchor":"end","font-weight":700,fill:"#0B1F3A"});
+  });
+ }
+ function reportLine(id,series,end,ticks,unit,desc,maxOverride){
+  var svg=reportChartRoot(id,168,desc),left=56,right=630,top=9,bottom=135;
+  var max=Math.max(.001,maxOverride||0,...series.flatMap(function(s){return s.points.map(function(p){return p[1]})}));
+  var step=max/4,dec=step<.1?3:step<1?2:step<10?1:0;
+  function x(v){return left+(right-left)*v/end} function y(v){return bottom-(bottom-top)*v/max}
+  for(var i=0;i<=4;i++){var v=step*i,yy=y(v);svg.append(reportSvg("line",{x1:left,y1:yy,x2:right,y2:yy,stroke:i===0?"#75869A":"#DCE3E9","stroke-width":i===0?1:.7}));reportText(svg,left-6,yy+4,fmt(v,dec),{"text-anchor":"end","font-size":10});}
+  ticks.forEach(function(t){var xx=x(t[0]);svg.append(reportSvg("line",{x1:xx,y1:bottom,x2:xx,y2:bottom+4,stroke:"#75869A"}));reportText(svg,xx,bottom+17,t[1],{"text-anchor":t[0]===0?"start":t[0]===end?"end":"middle","font-size":10});});
+  series.forEach(function(s){var d=s.points.map(function(p,i){return (i?"L":"M")+x(p[0]).toFixed(2)+" "+y(p[1]).toFixed(2)}).join(" ");svg.append(reportSvg("path",{d:d,fill:"none",stroke:s.color,"stroke-width":2.2,"stroke-linejoin":"round","stroke-linecap":"round","stroke-dasharray":s.dash||"none"}));});
+ }
+ function reportSource(list,title,url,note){
+  if(!url)return;var li=element("li","");li.append(element("strong","",title));
+  if(note)li.append(element("span","",note));
+  var a=element("a","",url);a.href=url;a.target="_blank";a.rel="noopener noreferrer";li.append(a);list.append(li);
+ }
+ function reportCharts(r){
+  var t=r.scenario.tot,d=r.scenario.day,dayTicks=[[0,"00:00"],[6,"06:00"],[12,"12:00"],[18,"18:00"],[24,"24:00"]];
+  reportBars("q-print-grid-chart",[["Antes",r.kwh,"#70859A"],["Después",r.remaining,"#2473B8"]],function(v){return fmt(v,2)+" kWh"},"Consumo de red mensual antes y después");
+  reportBars("q-print-cost-chart",[["Antes",r.before,"#70859A"],["Después",r.after,"#2473B8"]],money,"Estimación de gasto mensual antes y después");
+  label("q-print-grid-note",fmt(r.covered,2)+" kWh/mes de la red podrían ser sustituidos por energía solar aprovechada; consumo total sin cambio.");
+  label("q-print-cost-note","Ahorro mensual estimado: "+money(r.savings)+". No se supone una reducción de cargos fijos.");
+  reportLine("q-print-day-chart",[
+    {color:"#C17C16",points:d.map(function(p){return [(p.start+p.end)/2,p.pv]})},
+    {color:"#0B1F3A",points:d.map(function(p){return [(p.start+p.end)/2,p.load]})},
+    {color:"#2473B8",dash:"5 3",points:d.map(function(p){return [(p.start+p.end)/2,p.grid]})}
+   ],24,dayTicks,"kW","Generación solar, demanda y red durante el día modelado");
+  qs("q-print-battery-section").hidden=!r.storage;
+  qs("q-print-battery-chart").replaceChildren();
+  if(r.storage){var b=r.storage,points=[[0,d[0].socStart]].concat(d.map(function(p){return [p.end,p.socEnd]}));
+   reportLine("q-print-battery-chart",[{color:"#2473B8",points:points}],24,dayTicks,"kWh","Energía almacenada en el último día del modelo",b.usable);
+   label("q-print-battery-note","Capacidad de almacenamiento útil del modelo: "+fmt(b.usable,2)+" kWh. La curva representa energía almacenada antes de las pérdidas de descarga. La autonomía no es un respaldo garantizado.");
+  }
+  reportBars("q-print-savings-chart",[["Un mes",r.savings,"#70859A"],["Doce meses",r.annual,"#2473B8"]],money,"Ahorro estimado mensual y anual; escala común");
+  var ready=r.investment!==null&&r.annual>0&&r.years!==null&&Number.isFinite(r.years);
+  qs("q-print-payback-legend").hidden=!ready;qs("q-print-payback-chart").replaceChildren();
+  if(ready){
+   var years=Math.min(25,Math.max(5,Math.ceil(r.years/5)*5)),ticks=Array.from({length:6},function(_,i){var v=i*years/5;return [v,fmt(v,0)+" a"]});
+   reportLine("q-print-payback-chart",[{color:"#2473B8",points:[[0,0],[years,r.annual*years/1000]]},{color:"#0B1F3A",dash:"5 3",points:[[0,r.investment/1000],[years,r.investment/1000]]}],years,ticks,"miles de MXN","Ahorro acumulado simple frente a inversión inicial");
+   label("q-print-payback-note","Recuperación simple estimada: "+fmt(r.years,1)+" años. "+(r.years>years?"El cruce queda fuera del horizonte mostrado de "+years+" años. ":"")+"Proyección ilustrativa con ahorro anual constante.");
+  }else label("q-print-payback-note",r.investment===null?"No se grafica la recuperación: falta completar el costo o dimensionar la propuesta.":"No se grafica la recuperación: el modelo no estima ahorro positivo.");
+ }
  function prepareReport(){
   var r=calculate();if(!r)return false;
-  var tbody=qs("q-print-body");tbody.replaceChildren();
-  var rows=[["Tipo de proyecto",kinds[state.kind].name],["Consumo mensual usado",fmt(r.kwh,2)+" kWh · "+(state.kind==="aula"&&state.linked?"Inventario vinculado":"Dato de consumo ingresado o demostrativo")]];
-  if(r.inventory){
-   rows.push(["Potencia conectada teórica",fmt(r.inventory.demand,3)+" kW"],["Consumo por día de uso",fmt(r.inventory.day,2)+" kWh"],["Consumo mensual del inventario",fmt(r.inventory.month,2)+" kWh en "+r.inventory.days+" días"]);
-   r.inventory.loads.forEach(function(load){rows.push([load.name,load.count+" × "+fmt(load.watts,2)+" W × "+fmt(load.hours,2)+" h/día = "+fmt(load.month,2)+" kWh/mes"])});
-  }
-  rows.push(["Horas solares pico",fmt(r.hsp,1)+" h/día"],["Área útil de techo",fmt(r.area,1)+" m²"],["Modelo comercial",r.m.name+" · "+r.m.sku],["Potencia nominal del módulo",r.m.w+" W"],["Dimensiones",fmt(r.m.l,3)+" × "+fmt(r.m.width,3)+" m"],["Cantidad propuesta",r.count+" paneles (meta requiere "+r.needed+")"],["Superficie de módulos",fmt(r.space,2)+" m²"],["Potencia instalada",fmt(r.power,3)+" kWp"],["Generación estimada",fmt(r.generation,2)+" kWh/mes"],["Aprovechamiento supuesto",r.share+"% de la generación"],["Energía de red sustituida",fmt(r.covered,2)+" kWh/mes"],["Cobertura estimada",fmt(r.covered/r.kwh*100,1)+"%"],["Energía solar sin valor económico",fmt(r.excess,2)+" kWh/mes"],["Costo por kWh ingresado",money(r.rate)+"/kWh"],["Importe mensual previo",money(r.before)+(r.bill===null?" (estimación)":" (capturado)")],["Importe mensual posterior estimado",money(r.after)],["Ahorro potencial mensual",money(r.savings)],["Ahorro potencial anual",money(r.annual)],
-   ["Precio del pallet de "+r.m.pieces+" módulos (sin IVA)",money(r.m.price)],["Costo unitario equivalente (sin IVA)",money(r.m.price/r.m.pieces)],["Pallets completos / sobrantes",r.pallets+" / "+r.leftover+" módulos"],["Base seleccionada",r.basis==="pallet"?"Compra de pallets completos":"Prorrateo de inventario"],["Impuesto supuesto sobre módulos ("+r.iva+"%)",money(r.tax)],["Subtotal módulos con IVA",money(r.panelCost)],["Inversor",budgetAmount(r,0)],["Baterías",budgetAmount(r,1)],["Montaje, protecciones, cableado e instalación",budgetAmount(r,2)],["Tipo de cambio usado",fmt(optional("q-fx")===null?budgetFX:optional("q-fx"),2)+" MXN/USD · referencia inicial FIX Banxico 04/12/2026"],["Supuesto de montaje","50% del precio de paneles instalados e inversor, mínimo $12,000 MXN, redondeado a $100; provisión, no precio oficial"],["Subtotal conocido",money(r.known)],["Inversión inicial completa estimada",r.investment===null?"Pendiente":money(r.investment)],["Recuperación simple",r.years===null?(r.investment===null?"Pendiente":"Sin recuperación"):fmt(r.years,1)+" años"]);
-  var e=r.electrical;
-  if(e&&e.hybrid){
-   rows.push(["Referencia de conversión del escenario",e.inv.name+" · híbrido, "+fmt(e.inv.ac/1000,2)+" kW nominales"],["Comparación académica",electricalStatus(e)+" · "+(e.checks.length-e.failures)+"/"+e.checks.length+" controles; no es un diseño de instalación"],["Precio de referencia",e.info.h.price+" · incluido una sola vez"],["Ficha del inversor",e.inv.spec],["Proveedor del inversor",e.inv.url],["Evidencia de pareja y capacidad",e.info.h.source+" · "+e.info.h.capacitySource]);
-  }else if(e){
-   rows.push(["Modelo conceptual STC",e.series+" en serie × "+e.groups+" grupos ideales; no es esquema de conexión"],["Vmp / Voc equivalentes",fmt(e.vmp,2)+" / "+fmt(e.voc,2)+" V"],["Imp / Isc equivalentes",fmt(e.imp,2)+" / "+fmt(e.isc,2)+" A"],["Imp por grupo virtual",fmt(e.m.imp,2)+" A"],["Inversor comercial evaluado",e.inv.name+" · "+fmt(e.inv.ac/1000,2)+" kW CA"],["Comparación nominal",electricalStatus(e)+" · "+(7-e.failures)+"/7 filtros STC; no es una aprobación de instalación"],["Precio de lista del inversor",inverterPrice(e.inv)+" antes de IVA; se convierte automáticamente salvo edición"],["Ficha eléctrica del módulo",e.m.url],["Ficha del inversor",e.inv.spec],["Proveedor del inversor",e.inv.url]);
-   if(e.m.note)rows.push(["Dato de módulo por confirmar",e.m.note]);
-   if(e.inv.note)rows.push(["Nota de ficha de inversor",e.inv.note]);
-   if(e.clipping)rows.push(["Potencia CA", "Posible recorte de potencia no estimado."]);
-  }else rows.push(["Comparación nominal", "No hay módulos para evaluar"]);
-  rows.push(["Método de análisis horario","30 días equivalentes; perfiles hipotéticos de demanda, intervalos 15 min; sin valoración de exportaciones."],["Generación aprovechada directamente",fmt(r.scenario.tot.direct,2)+" kWh/mes"],["Compra de red después",fmt(r.remaining,2)+" kWh/mes"],["Generación limitada por inversor",fmt(r.scenario.tot.clipping,2)+" kWh/mes de recorte modelado"],["Escenario de almacenamiento",r.storage?r.storage.m.name+" (simulación virtual; referencia híbrida seleccionada)":"Sin baterías"]);
-  if(r.storage){var b=r.storage;rows.push(["Banco virtual",b.count+" módulos · "+fmt(b.nominal,2)+" kWh nominales · "+b.m.v+" V y "+b.ah+" Ah equivalentes ideales"],["Energía útil a carga completa",fmt(b.delivery,2)+" kWh"],["Autonomía teórica",fmt(b.autonomy,1)+" h a "+fmt(b.load,2)+" kW; capacidad real no garantizada"],["Descarga útil modelada",fmt(r.scenario.tot.discharge,2)+" kWh/mes"],["Costo de módulos batería",inverterPrice({price:b.price})+" sin IVA; se convierte automáticamente salvo edición"],["Proveedor de batería",b.m.url],["Datos técnicos batería",b.m.spec]);}
-  rows.forEach(function(pair){var tr=element("tr");pair.forEach(function(v){tr.append(element("td","",v))});tbody.append(tr)});
-  reportExecutive(r);
-  var hInfo=hybridEvidence(r);
-  // Los renglones de la matriz se agregan al reporte generado desde la aplicación.
-  validationMatrix(r).forEach(function(v){var tr=element("tr");tr.append(element("td","",v.title),element("td","",v.badge+" · "+v.description));tbody.append(tr)});
-  var hybridDoc=hybridDocumentation(r);if(hybridDoc){hybridDoc.rows.forEach(function(v){var tr=element("tr");tr.append(element("td","","Híbrido · "+v.title),element("td","",v.badge+" · "+v.description));tbody.append(tr)});}
-  var hPrice=hybridBudgetReference(r,optional("q-fx")===null?budgetFX:num("q-fx"));
-  if(hPrice){var tr=element("tr");tr.append(element("td","","Precio del híbrido de referencia (incluido en inversor)"),element("td","",hPrice.h.price+" · "+hPrice.h.priceURL+" · Consultado "+referenceDate+". Precio e IVA sujetos a confirmación."));tbody.append(tr);}
-  label("q-print-source","Proveedor: SYSCOM. Consulta documental: "+referenceDate+". "+r.m.sku+" · "+r.m.pieces+" piezas · Captura del profesor: "+money(r.m.price)+" + IVA · MSRP público: "+inverterPrice({price:publicPalletUSD[r.m.id]})+" + IVA · "+r.m.url+" · Fabricante: "+auditedModules[r.m.id].link+" · "+auditedModules[r.m.id].note+(hInfo?" · Pareja híbrida de referencia: "+hInfo.h.name+" · "+hInfo.h.source+" · "+hInfo.h.spec+" · Precio y compatibilidad completa no confirmados.":""));
-  label("q-print-note",reviewState(r).title+". "+reviewState(r).desc+" "+qs("q-summary").textContent+" "+qs("cs-energy").textContent+" "+qs("cs-budgetnote").textContent+" "+qs("cs-review").textContent);
+  reportExecutive(r);reportCharts(r);
+  var e=r.electrical,b=r.storage,t=r.scenario.tot,a=auditedModules[r.m.id],h=hybridEvidence(r);
+  label("q-print-consumption-intro","Consumo de referencia: "+fmt(r.kwh,2)+" kWh/mes. "+(state.kind==="aula"&&state.linked?"Se utiliza el inventario vinculado del aula.":"Se utiliza el dato ingresado o ilustrativo del cotizador.")+" Tarifa de referencia: "+money(r.rate)+"/kWh.");
+  qs("q-print-inventory-page").hidden=!r.inventory;
+  if(r.inventory){var inv=r.inventory;
+   label("q-print-inventory-mode",state.linked?"Inventario vinculado: sus resultados alimentan el consumo de la cotización.":"Inventario ilustrativo; el cálculo económico usa el consumo mensual manual.");
+   reportRows("q-print-inventory-data",inv.loads.map(function(l){return [l.name,l.count,fmt(l.watts,2),fmt(l.hours,2),fmt(l.month,2)]}));
+   reportRows("q-print-inventory-totals",[["Potencia conectada teórica",fmt(inv.demand,3)+" kW"],["Consumo diario de uso",fmt(inv.day,2)+" kWh"],["Días de operación al mes",inv.days],["Consumo mensual del inventario",fmt(inv.month,2)+" kWh"],["Consumo empleado en la propuesta",fmt(r.kwh,2)+" kWh/mes"]]);
+  }else {qs("q-print-inventory-data").replaceChildren();qs("q-print-inventory-totals").replaceChildren();}
+  label("q-print-solution-intro",r.count?"Selección preliminar a partir del consumo, las horas de sol, la superficie disponible y las alternativas del catálogo Pallet.":"No se dimensionaron paneles en el área indicada; los equipos y beneficios no representan una propuesta confirmada.");
+  var solution=[["Módulos considerados",r.count?r.count+" × "+r.m.name+" · "+r.m.w+" W":"No dimensionados"],["Meta de cobertura",fmt(r.target*100,0)+"%"],["Horas solares pico",fmt(r.hsp,1)+" h/día"],["Superficie indicada / módulos",fmt(r.area,1)+" / "+fmt(r.space,2)+" m²"],["Potencia solar nominal",fmt(r.power,3)+" kWp"],["Generación solar mensual",fmt(r.generation,2)+" kWh"],["Energía aprovechada directamente",fmt(t.direct,2)+" kWh/mes"],["Red sustituida por energía solar",fmt(r.covered,2)+" kWh/mes"],["Conversión de referencia",e?e.inv.name+" · "+(e.hybrid?"Híbrido":"De red"):"Por evaluar"],["Almacenamiento",b?b.count+" módulos virtuales · "+b.m.name+" · "+fmt(b.nominal,2)+" kWh nominales":"No solicitado"]];
+  if(b)solution.push(["Energía útil a carga completa",fmt(b.delivery,2)+" kWh"],["Autonomía teórica (no garantizada)",fmt(b.autonomy,1)+" h a carga completa y consumo constante de "+fmt(b.load,2)+" kW"],["Energía aprovechada desde batería",fmt(t.discharge,2)+" kWh/mes"]);
+  reportRows("q-print-solution-data",solution);
+  label("q-print-solution-note",reviewState(r).title+". "+reviewState(r).desc);
+  var budget=[["Módulos solares (base: "+(r.basis==="pallet"?"pallet completo":"prorrateo")+")",money(r.panelCost)+" · IVA supuesto "+fmt(r.iva,0)+"%"],["Inversor"+(e&&e.hybrid?" híbrido":""),budgetAmount(r,0)]];
+  if(b)budget.push(["Almacenamiento",budgetAmount(r,1)]);
+  budget.push(["Materiales y mano de obra",budgetAmount(r,2)],["Subtotal conocido",money(r.known)],["Inversión inicial estimada",r.investment===null?"Pendiente":money(r.investment)],["Ahorro mensual / anual estimado",money(r.savings)+" / "+money(r.annual)],["Recuperación simple",r.years===null?(r.investment===null?"Por confirmar":"Sin recuperación estimada"):fmt(r.years,1)+" años"]);
+  reportRows("q-print-budget-data",budget);
+  var m=moduleElectrical[r.m.id],spec=[["Fabricante / modelo Pallet",r.m.name+" · "+r.m.sku],["Tecnología / potencia frontal",r.m.tech+" · "+r.m.w+" W"],["Dimensiones de referencia",fmt(r.m.l,3)+" × "+fmt(r.m.width,3)+" m"],["Presentación comercial",r.m.pieces+" piezas / pallet"],["Precio del pallet (antes de IVA)",money(r.m.price)],["Costo unitario prorrateado (antes de IVA)",money(r.m.price/r.m.pieces)],["Pallets completos / sobrantes",r.pallets+" / "+r.leftover+" módulos"],["Impuesto de módulos ("+fmt(r.iva,0)+"%)",money(r.tax)],["Parámetros de ficha del módulo individual",m?"Vmp "+fmt(m.vmp,2)+" V · Voc "+fmt(m.voc,2)+" V · Imp "+fmt(m.imp,2)+" A · Isc "+fmt(m.isc,2)+" A":"Pendientes de corroborar"],["Inversor de referencia",e?e.inv.name+" · "+fmt(e.inv.ac/1000,2)+" kW CA nominales":"Por evaluar"],["Comparación del escenario",e?electricalStatus(e)+" · "+(e.checks.length-e.failures)+"/"+e.checks.length+" controles académicos":"Sin módulos para evaluar"],["Aprovechamiento supuesto",fmt(r.share,0)+"%"],["Energía solar sin valor económico",fmt(r.excess,2)+" kWh/mes"],["Recorte por conversión (modelo)",fmt(t.clipping,2)+" kWh/mes"]];
+  if(b){spec.push(["Batería de referencia",b.m.name+" · "+b.m.sku],["Tecnología / capacidad nominal por unidad","LiFePO₄ · "+fmt(b.m.kwh,2)+" kWh"],["Capacidad nominal del escenario virtual",fmt(b.nominal,2)+" kWh"],["Energía útil entregable (modelo)",fmt(b.delivery,2)+" kWh"]);}
+  spec.push(["Tipo de cambio utilizado",fmt(optional("q-fx")===null?budgetFX:optional("q-fx"),2)+" MXN/USD · referencia inicial FIX Banxico 04/12/2026"],["Provisión de montaje","50% de paneles instalados e inversor, mínimo $12,000 MXN, redondeo a $100. Supuesto editable, no precio verificado."]);
+  reportRows("q-print-spec-data",spec);
+  label("q-print-spec-note",a.note+(e&&e.inv.note?" "+e.inv.note:"")+(b?" "+b.m.note.split(" El proveedor")[0]:""));
+  var val=validationMatrix(r).map(function(v){return [v.title,v.badge+" · "+v.description]});
+  var doc=hybridDocumentation(r);if(doc)doc.rows.forEach(function(v){val.push(["Híbrido · "+v.title,v.badge+" · "+v.description])});
+  reportRows("q-print-validation-data",val);
+  label("q-print-validation-note",reviewState(r).title+". "+reviewState(r).desc+" La documentación no acredita una instalación real.");
+  var sources=qs("q-print-sources");sources.replaceChildren();
+  label("q-print-source-date","Fuentes comerciales y técnicas consultadas: "+referenceDate+". Se incluyen solo referencias correspondientes al escenario elegido.");
+  reportSource(sources,"SYSCOM · módulo Pallet "+r.m.sku,r.m.url,"Captura base: "+money(r.m.price)+" + IVA; precio público de referencia: "+inverterPrice({price:publicPalletUSD[r.m.id]})+" + IVA.");
+  reportSource(sources,"Ficha o certificado del fabricante del módulo",a.link,a.state==="manufacturer"?"Fuente nominal corroborada.":"Variante comercial por confirmar.");
+  if(a.detail)reportSource(sources,"Detalle comercial del módulo",a.detail,"Referencia de proveedor.");
+  if(e){reportSource(sources,"Ficha del inversor "+e.inv.name,e.inv.spec,"Datos de referencia para el modelo académico.");reportSource(sources,"Referencia de precio del inversor",e.inv.url,h?h.h.price:"Precio de lista publicado; conversión con IVA del ejercicio.");}
+  if(h){reportSource(sources,"Evidencia de la pareja híbrido / batería",h.h.source,h.h.proof);reportSource(sources,"Capacidad nominal documentada",h.h.capacitySource,h.h.capacityNote);}
+  if(b){reportSource(sources,"Batería seleccionada · proveedor",b.m.url);if(b.m.spec!==b.m.url)reportSource(sources,"Ficha de la batería",b.m.spec);}
+  label("q-print-source-note","Los precios, tarifas y parámetros introducidos pueden variar. El reporte conserva el resultado del cotizador al momento de generarse y no sustituye una inspección o cotización definitiva.");
   return true;
  }
  async function printReport(){
@@ -2495,5 +2651,5 @@ setKind("casa");step(1);rotate();
 </script>
 
 </body>
-<!-- Revision de experiencia interactiva: reporte-portada-resumen-08b -->
+<!-- Revision de experiencia interactiva: reporte-carta-formal-09 -->
 </html>
