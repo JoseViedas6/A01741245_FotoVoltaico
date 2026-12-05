@@ -1872,7 +1872,7 @@ if("IntersectionObserver" in window){
    if(p.m.spec){var spec=element("a","","Ficha fabricante ↗");spec.href=p.m.spec;spec.target="_blank";spec.rel="noopener noreferrer";card.append(spec)}
    var audit=auditedModules[p.m.id],mSpec=moduleElectrical[p.m.id];
    var badge=element("span","q-verify-tag",audit.state==="manufacturer"?"Ficha de fabricante corroborada":audit.state==="provider"?"Ficha del proveedor corroborada":"Datos por confirmar");badge.dataset.state=audit.state;left.append(badge);
-   var proof=element("details","q-catalog-proof");proof.append(element("summary","","Ver ficha, procedencia y revisión"));proof.append(element("p","","Valores nominales STC: Vmp "+fmt(mSpec.vmp,2)+" V · Voc "+fmt(mSpec.voc,2)+" V · Imp "+fmt(mSpec.imp,2)+" A · Isc "+fmt(mSpec.isc,2)+" A. "+(audit.state==="manufacturer"?"": "Datos sujetos a confirmación. ")+audit.note),element("p","","Consulta documental: "+referenceDate+". Precio utilizado: "+money(p.m.price)+" MXN por pallet, captura del profesor, sin IVA. MSRP público separado: "+inverterPrice({price:publicPalletUSD[p.m.id]})+" + IVA. No son precios en vivo."));
+   var proof=element("details","q-catalog-proof");proof.append(element("summary","","Ver ficha, procedencia y revisión"));proof.append(element("p","","Valores nominales STC: Vmp "+fmt(mSpec.vmp,2)+" V · Voc "+fmt(mSpec.voc,2)+" V · Imp "+fmt(mSpec.imp,2)+" A · Isc "+fmt(mSpec.isc,2)+" A. "+(audit.state==="manufacturer"?"": "Datos sujetos a confirmación. ")+audit.note),element("p","","Consulta documental: "+referenceDate+". Precio utilizado: "+money(p.m.price)+" por pallet, captura del profesor, sin IVA. MSRP público separado: "+inverterPrice({price:publicPalletUSD[p.m.id]})+" + IVA. No son precios en vivo."));
    var refs=element("div","qe-source");eLink(refs,audit.link,"Fabricante / certificado");eLink(refs,audit.detail||mSpec.url,"Ficha técnica");proof.append(refs);card.append(proof);
    list.append(card);
   });
@@ -1998,7 +1998,7 @@ if("IntersectionObserver" in window){
  function renderAudit(){
   var list=qs("q-source-audit");list.replaceChildren();catalog.forEach(function(m){
    var a=auditedModules[m.id],item=element("div","q-source-item");
-   item.append(element("strong","",m.name+" · "+m.w+" W"),element("p","q-source-code",m.sku+" · "+m.pieces+" unidades por pallet"),element("p","q-source-price","Captura del profesor: "+money(m.price)+" MXN + IVA"),element("p","q-source-price","MSRP público SYSCOM: "+inverterPrice({price:publicPalletUSD[m.id]})+" + IVA"),element("p","","Consulta documental: "+referenceDate+". El precio público sugerido no sustituye el precio de la captura."),element("p","",(a.state==="manufacturer"?"FICHA NOMINAL CORROBORADA · ":"FICHA DE PROVEEDOR / VARIANTE POR CONFIRMAR · ")+a.note));
+   item.append(element("strong","",m.name+" · "+m.w+" W"),element("p","q-source-code",m.sku+" · "+m.pieces+" unidades por pallet"),element("p","q-source-price","Captura del profesor: "+money(m.price)+" + IVA"),element("p","q-source-price","MSRP público SYSCOM: "+inverterPrice({price:publicPalletUSD[m.id]})+" + IVA"),element("p","","Consulta documental: "+referenceDate+". El precio público sugerido no sustituye el precio de la captura."),element("p","",(a.state==="manufacturer"?"FICHA NOMINAL CORROBORADA · ":"FICHA DE PROVEEDOR / VARIANTE POR CONFIRMAR · ")+a.note));
    eLink(item,m.url,"Proveedor");eLink(item,a.link,"Fabricante / certificado");if(a.detail)eLink(item,a.detail,"Ficha del proveedor");list.append(item);
   });
  }
@@ -2125,7 +2125,7 @@ scene.addEventListener("pointerup",function(){active=false});scene.addEventListe
   rows.forEach(function(pair){var tr=element("tr");pair.forEach(function(v){tr.append(element("td","",v))});tbody.append(tr)});
   label("q-print-intro","Fecha: "+new Date().toLocaleDateString("es-MX")+". Proyecto: "+kinds[state.kind].name+". Información para un análisis preliminar.");
   var hInfo=hybridEvidence(r);
-  label("q-print-source","Proveedor: SYSCOM. Consulta documental: "+referenceDate+". "+r.m.sku+" · "+r.m.pieces+" piezas · Captura del profesor: "+money(r.m.price)+" MXN + IVA · MSRP público: "+inverterPrice({price:publicPalletUSD[r.m.id]})+" + IVA · "+r.m.url+" · Fabricante: "+auditedModules[r.m.id].link+" · "+auditedModules[r.m.id].note+(hInfo?" · Pareja híbrida de referencia: "+hInfo.h.name+" · "+hInfo.h.source+" · "+hInfo.h.spec+" · Precio y compatibilidad completa no confirmados.":""));
+  label("q-print-source","Proveedor: SYSCOM. Consulta documental: "+referenceDate+". "+r.m.sku+" · "+r.m.pieces+" piezas · Captura del profesor: "+money(r.m.price)+" + IVA · MSRP público: "+inverterPrice({price:publicPalletUSD[r.m.id]})+" + IVA · "+r.m.url+" · Fabricante: "+auditedModules[r.m.id].link+" · "+auditedModules[r.m.id].note+(hInfo?" · Pareja híbrida de referencia: "+hInfo.h.name+" · "+hInfo.h.source+" · "+hInfo.h.spec+" · Precio y compatibilidad completa no confirmados.":""));
   label("q-print-note",reviewState(r).title+". "+reviewState(r).desc+" "+qs("q-summary").textContent+" "+qs("cs-energy").textContent+" "+qs("cs-budgetnote").textContent+" "+qs("cs-review").textContent);
   window.print();
  });
@@ -2134,5 +2134,5 @@ setKind("casa");step(1);rotate();
 </script>
 
 </body>
-<!-- Revision de experiencia interactiva: tecnico-04 -->
+<!-- Revision de experiencia interactiva: tecnico-04b -->
 </html>
