@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const real=$("solar-real"), model=$("q-scene"), slider=$("solar-range"), play=$("solar-play"), photo=$("solar-scene-image");
 const night=$("solar-night-image"), picture=$("solar-picture"), graphEl=$("solar-graph");
-const names={casa:["Casa residencial","escena-casa.svg","Casa con paneles solares en el techo y entorno residencial","escena-casa-noche.svg"],negocio:["Negocio","escena-negocio.svg","Negocio con módulos solares en el techo","escena-negocio-noche.svg"],aula:["Escuela","escena-escuela.svg","Escuela con salones, patio, cancha y paneles solares en los techos","escena-escuela-noche.svg"]};
+const names={casa:["Casa residencial","antes-casa.webp","Casa residencial","antes-casa-noche.webp"],negocio:["Negocio","antes-negocio.webp","Negocio","antes-negocio-noche.webp"],aula:["Escuela","antes-escuela.webp","Escuela","antes-escuela-noche.webp"]};
 let result=null,kind="casa",time=12,timer=null,scale=0,topicIndex=-1,firstPlay=true,wasQuote=false;
 const smooth=(a,b,t)=>{const x=clamp((t-a)/(b-a),0,1);return x*x*(3-2*x)};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
@@ -29,6 +29,88 @@ function graph(){
 }
 function phase(t){return t<5.25||t>=19.25?"Noche":t<7.5?"Amanecer":t<11?"Mañana":t<14?"Mediodía":t<17?"Tarde":"Atardecer";}
 function num(n,d=1){return Number(n).toLocaleString("es-MX",{maximumFractionDigits:d});}
+const roof={
+ casa:[{q:[[550,188],[965,202],[907,258],[466,239]],cols:5,rows:2}],
+ negocio:[{q:[[475,201],[1174,217],[1095,277],[361,247]],cols:8,rows:3}],
+ aula:[{q:[[62,249],[780,198],[846,222],[123,295]],cols:12,rows:2},{q:[[1000,207],[1240,204],[1260,228],[1013,232]],cols:5,rows:2}]
+};
+let stage="before",quoteStep=1,lastStep=1,drawKey="";
+const svgns="http://www.w3.org/2000/svg";
+const cash=n=>Number(n).toLocaleString("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:2});
+const out=(id,value)=>{$(id).textContent=value};
+function nodeActive(id,active){$(id).dataset.active=String(active)}
+function svgElement(tag,attrs){const el=document.createElementNS(svgns,tag);Object.entries(attrs).forEach(([k,v])=>el.setAttribute(k,v));return el;}
+function point(q,u,v){return [(q[0][0]*(1-u)+q[1][0]*u)*(1-v)+(q[3][0]*(1-u)+q[2][0]*u)*v,(q[0][1]*(1-u)+q[1][1]*u)*(1-v)+(q[3][1]*(1-u)+q[2][1]*u)*v];}
+function drawRoof(){
+ const key=kind+"/"+stage+"/"+(result?result.count:0);
+ if(key===drawKey)return;drawKey=key;
+ const g=$("st-panel-group");g.replaceChildren();let count=stage==="after"&&result?result.count:0,drawn=0;
+ (roof[kind]||roof.casa).forEach(region=>{
+  const {q,cols,rows}=region;
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+   if(drawn>=count)continue;drawn++;
+   const u=(i+.04)/cols,v=(j+.07)/rows,w=.92/cols,h=.86/rows;
+   const p=[point(q,u,v),point(q,u+w,v),point(q,u+w,v+h),point(q,u,v+h)];
+   const pts=p.map(a=>a.join(",")).join(" ");
+   g.append(svgElement("polygon",{points:p.map(a=>[a[0]+2,a[1]+4].join(",")).join(" "),fill:"#101e2e","fill-opacity":".4"}));
+   g.append(svgElement("polygon",{points:pts,fill:"url(#st-panel-fill)",stroke:"#b3d0e3","stroke-width":".9"}));
+   for(let k=1;k<6;k++){const a=point(q,u+w*k/6,v),b=point(q,u+w*k/6,v+h);g.append(svgElement("path",{d:"M"+a.join(" ")+" L"+b.join(" "),stroke:"#9cc0e4","stroke-opacity":".44","stroke-width":".5"}));}
+   for(let k=1;k<4;k++){const a=point(q,u,v+h*k/4),b=point(q,u+w,v+h*k/4);g.append(svgElement("path",{d:"M"+a.join(" ")+" L"+b.join(" "),stroke:"#a3c4e6","stroke-opacity":".42","stroke-width":".5"}));}
+  }
+ });
+ $("st-scene-badge").dataset.after=String(stage==="after");
+ out("st-scene-text",stage==="before"?"ANTES · Sin paneles":count+" módulos en propuesta"+(drawn<count?" · "+drawn+" visibles":""));
+ $("q-scene").dataset.stage=stage;
+ photo.alt=names[kind][0]+(stage==="before"?" sin paneles solares":" con representación de "+count+" módulos solares");
+}
+function updateComparison(){
+ const available=quoteStep>=3&&!!result; $("cotizador").dataset.proposalAvailable=String(available);
+ $("st-after").disabled=!available;
+ ["before","after"].forEach(s=>$("st-"+s).setAttribute("aria-pressed",String(stage===s)));
+ if(!result){
+  ["st-prev-cost","st-prev-energy","st-next-cost","st-next-energy"].forEach(id=>out(id,"—"));
+  out("st-saving","Revisa los datos de la propuesta");$("st-saving-fill").style.width="0%";
+ }else{
+  out("st-prev-cost",cash(result.before));out("st-prev-energy",num(result.kwh,1)+" kWh/mes de red");
+  out("st-next-cost",available?cash(result.after):"Por calcular");
+  out("st-next-energy",available?num(result.remaining,1)+" kWh/mes de red":"Avanza al paso 3");
+  out("st-saving",available?cash(result.savings)+" / mes · "+num(100*result.covered/result.kwh,1)+"% menos energía de red":"Captura tu consumo para comenzar");
+  $("st-saving-fill").style.width=available?100*Math.min(1,result.covered/result.kwh)+"%":"0%";
+ }
+ out("st-guide",quoteStep<3?"Comienza con tu propiedad actual: toda la energía proviene de la red. Al elegir tu propuesta se desbloquea «Después».":stage==="before"?"Estás viendo la situación actual, sin modificar tu consumo. Alterna a «Después» para visualizar los paneles y el funcionamiento de tu propuesta.":"Así funcionaría tu propuesta en el escenario simulado. Mueve el reloj: observa los flujos de energía y compara el recibo.");
+ drawRoof();
+}
+function chooseStage(s){if(s==="after"&&$("st-after").disabled)return;stage=s;updateComparison();update();}
+$("st-before").addEventListener("click",()=>chooseStage("before"));$("st-after").addEventListener("click",()=>chooseStage("after"));
+function displayFlow(daytime){
+ const p=result&&SolarScenario.at(result.scenario,time),active=stage==="after",b=active&&result&&result.storage,inv=active&&result&&result.electrical;
+ const load=p?p.load:0,pv=active&&p?p.pv:0,direct=active&&p?p.direct:0,grid=p?(active?p.grid:p.load):0,charge=b&&p?p.charge:0,discharge=b&&p?p.discharge:0,excess=active&&p?p.excess:0;
+ const kw=v=>num(Math.max(0,v),2)+" kW",kwh=v=>num(Math.max(0,v),2)+" kWh";
+ $("st-panel-overlay").style.filter="brightness("+(.46+.54*daytime).toFixed(3)+") saturate("+(.65+.35*daytime).toFixed(3)+")";
+ out("st-flow-mode",stage==="before"?"Antes · red":b?"Después · almacenamiento virtual":inv&&inv.failures?"Después · inversor no validado":"Después · solar + red");
+ out("st-live-pv",p?kw(pv):"—");out("st-live-panels",active&&result?result.count+" · "+result.m.w+" W c/u":"Sin módulos");
+ out("st-live-inv",inv?inv.inv.name.replace("Growatt ",""):"Sin inversor");
+ out("st-live-load",p?kw(load):"—");out("st-live-loadfrom",!active?"Red":direct>0&&discharge>0?"Sol + batería"+(grid>0?" + red":""):direct>0?"Sol"+(grid>0?" + red":""):discharge>0?"Batería"+(grid>0?" + red":""):grid>0?"Red":"Sin carga");
+ out("st-live-grid",p?kw(grid):"—");out("st-live-gridlabel",grid>.0001?"Compra de energía":excess>.0001?"Excedente sin valor":"Sin compra en este intervalo");
+ out("st-live-batt",b?(charge>.0001?"Cargando "+kw(charge):discharge>.0001?"Entregando "+kw(discharge):"En espera"):"Sin batería");
+ out("st-live-battstate",b?b.count+" módulo(s) · "+num(b.nominal,2)+" kWh nominales":"No seleccionado");
+ nodeActive("st-node-solar",pv>.0001);nodeActive("st-node-inverter",pv>.0001);nodeActive("st-node-load",load>.0001);nodeActive("st-node-grid",grid>.0001);nodeActive("st-node-batt",charge+discharge>.0001);
+ $("st-soc-card").hidden=!b;
+ if(b&&p){
+  const socPct=100*(p.soc+(b.nominal-b.usable))/b.nominal;
+  out("st-live-soc",num(socPct,1)+"%");$("st-soc-fill").style.width=Math.min(100,Math.max(0,socPct))+"%";
+  out("st-soc-detail",kwh(p.soc)+" disponibles sobre la reserva del modelo · conversión adicional compatible pendiente");
+ }
+ out("st-day-use",p?kwh(p.accum.load):"—");out("st-day-grid",p?kwh(active?p.accum.grid:p.accum.load):"—");out("st-day-excess",p?kwh(active?p.accum.excess:0):"—");
+ out("solar-power",p?kw(pv):"—");out("solar-energy",p?kwh(active?p.accum.pv:0):"—");
+ if(!p){out("st-live-tip","Completa los datos para observar el recorrido.");return}
+ let tip=!active?"Antes, el inmueble usa "+kw(load)+" de la red. La luz solar está disponible, pero no hay módulos que la transformen.":charge>.0001?"Los módulos convierten la luz en corriente continua. El inversor la convierte en CA: abastece las cargas y el excedente disponible alimenta el almacenamiento virtual.":discharge>.0001?"La energía almacenada cubre "+kw(discharge)+" de tu demanda. Si no alcanza, la red complementa el consumo.":pv>.0001?"La energía generada se convierte en CA. "+(grid>.0001?"La red aporta la diferencia que el sol no alcanza a cubrir.":"En este intervalo el sol cubre la demanda; los excedentes no se valoran."): "Sin irradiancia no hay generación solar. "+(b?"La batería no tiene energía útil disponible en este intervalo o no hay demanda; la red complementa.":"El consumo se abastece desde la red.");
+ if(inv&&inv.failures)tip+=" Los filtros nominales del inversor no se cumplen; escena sólo ilustrativa.";
+ out("st-live-tip",tip);
+ out("solar-state-note",stage==="before"?"Sin paneles, no hay generación fotovoltaica aunque exista irradiancia.":time<=6||time>=18?"No hay generación por el sol en este momento; observa la red y el almacenamiento.":"Mueve el reloj para comparar la potencia solar y la demanda. La potencia CA se limita al inversor seleccionado.");
+ $("solar-explanation").firstChild.textContent=stage==="before"?"Día idealizado: el sol aporta irradiancia, pero sin paneles la producción es 0. ":"Generación CA media diaria del escenario: "+num(result.scenario.tot.generation/30,2)+" kWh. Día idealizado; no es una predicción meteorológica. ";
+}
+
 function update(){
  let mins=Math.round(time*60);const hh=String(Math.floor(mins/60)).padStart(2,"0"),mm=String(mins%60).padStart(2,"0");
  $("solar-time").textContent=hh+":"+mm;$("solar-photo-time").textContent=hh+":"+mm; slider.value=time;slider.setAttribute("aria-valuetext",hh+":"+mm);
@@ -56,6 +138,7 @@ function update(){
  $("solar-energy").textContent=result?num(result.power*.78*integrated(time,scale),2)+" kWh":"—";
  if(!result)$("solar-explanation").firstChild.textContent="Revisa los datos del cotizador para ver la curva de generación. ";
  if(result){$("solar-explanation").firstChild.textContent="Día idealizado (6–18 h): "+num(result.hsp,1)+" horas solares pico equivalen a "+num(result.hsp,1)+" kWh/m² de irradiación diaria. La energía diaria estimada es "+num(result.generation/30,2)+" kWh. No es una predicción meteorológica. ";}
+ displayFlow(daytime);
 }
 function stop(){if(timer!==null){clearInterval(timer);timer=null;}play.textContent="▶ Reproducir día";play.setAttribute("aria-pressed","false");$("solar-fullplay").textContent="▶ Reproducir";}
 function goto(t){time=clamp(t,0,24);update();}
@@ -89,11 +172,13 @@ $("solar-helio").addEventListener("click",()=>{$("helioGuide").dataset.collapsed
 $("solar-real-mode").addEventListener("click",()=>changeMode(true));
 $("solar-model-mode").addEventListener("click",()=>changeMode(false));
 window.addEventListener("solar:quote",e=>{
- const d=e.detail;result=d.result;
+ const d=e.detail;result=d.result;quoteStep=d.step||1;
+ if(quoteStep<3)stage="before";else if(quoteStep===4&&lastStep!==4&&result)stage="after";
+ if(!result)stage="before";lastStep=quoteStep;
  const next=names[d.kind]||names.casa;
- if(kind!==d.kind){kind=d.kind;photo.src="./"+next[1];photo.alt=next[2];night.src="./"+next[3];$("solar-place").textContent=next[0];}
+ if(kind!==d.kind){kind=d.kind;stage="before";photo.src="./"+next[1];photo.alt=next[2];night.src="./"+next[3];$("solar-place").textContent=next[0];}
  document.querySelectorAll("[data-solar-kind]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.solarKind===kind)));
- scale=result?normalize(result.hsp):0;graph();update();
+ scale=result?result.scenario.scale:0;graph();updateComparison();update();
 });
 function route(){
  const hash=location.hash||"#inicio", quote=hash==="#cotizador";
@@ -128,5 +213,5 @@ $("helioNext").addEventListener("click",fact);
 window.addEventListener("helio:context",()=>{$("helioTopic").textContent="Tu guía solar";$("helioSource").hidden=true;lastManual=Date.now();});
 setInterval(()=>{if(!document.hidden&&$("helioGuide").dataset.collapsed!=="true"&&Date.now()-lastManual>18000)fact();},2000);
 document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();});
-graph();update();
+graph();updateComparison();update();
 })();

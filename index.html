@@ -568,6 +568,7 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
 #cotizador #q-inv-budget{display:block;margin-top:4px;color:#536981}
 @media(max-width:540px){#cotizador .qe-e-visual{padding:12px}#cotizador .qe-e-tile{width:17px;height:24px}}
 </style>
+<link rel="stylesheet" href="./solar-transform.css">
 </head>
 <body>
 <header class="topbar">
@@ -616,7 +617,7 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
 
 <section id="cotizador" aria-labelledby="q-heading">
  <div class="container">
-  <a class="solar-back" href="#inicio">← Volver al inicio</a><div class="section-head"><div class="eyebrow">Herramienta de precotización · A01741245</div><h2 id="q-heading">Calcula tu sistema solar con Helio.</h2><p>Elige tu inmueble, ajusta el consumo y explora cómo cambia la energía solar durante el día. Obtén una propuesta preliminar adaptada a tus parámetros.</p></div>
+  <a class="solar-back" href="#inicio">← Volver al inicio</a><div class="section-head"><div class="eyebrow">Herramienta de precotización · A01741245</div><h2 id="q-heading">Calcula tu sistema solar con Helio.</h2><p>Elige un inmueble, captura tu consumo y observa el antes y después de una propuesta solar preliminar adaptada a tus parámetros.</p></div>
   <div class="q-layout">
    <div class="q-card" id="q-form" tabindex="-1">
     <div class="q-topline"><strong id="q-stepname" style="font-size:13px;color:#0B1F3A">Paso 1 de 4</strong><span class="q-status">Tus datos se procesan en este navegador</span></div>
@@ -712,6 +713,34 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
         <div class="qe-helio"><img src="helio-mascot.svg" alt=""><div><strong>Helio te explica</strong><p id="q-e-tip">El inversor convierte la corriente continua en corriente alterna. El número de módulos no basta para evaluar su funcionamiento.</p></div></div>
         <p class="qe-price-note">Comparación nominal STC (irradiancia 1,000 W/m² y célula a 25 °C), no verificación del sistema real. No considera temperatura extrema, tolerancias, ganancia bifacial, sombras, protecciones, cableado, red de suministro ni normativa. Nunca uses el resultado como instrucción de conexión o instalación. Solicita revisión profesional de las fichas definitivas y del proyecto.</p>
       </div>
+      <div class="qe-section st-bank" aria-labelledby="st-bank-heading">
+        <span class="qe-kicker">Almacenamiento opcional · Laboratorio virtual</span>
+        <h4 id="st-bank-heading">¿Quieres aprovechar energía solar después del atardecer?</h4>
+        <p>Compara un sistema conectado a la red con un escenario que almacena excedentes solares. Los inversores X2 ya seleccionados son de red y no admiten conexión directa de estas baterías; el escenario con almacenamiento supone un equipo de conversión bidireccional compatible aún por seleccionar. No es un diseño eléctrico real.</p>
+        <div class="q-field"><label for="q-storage">Escenario de almacenamiento</label><select id="q-storage"><option value="none">Sin baterías · sistema de red</option><option value="alp">Growatt ALP 5.0L-E2-US · 5.12 kWh</option><option value="ritar">EPCOM Power Line RES20010K · 10.24 kWh</option></select></div>
+        <div id="st-bank-fields" hidden>
+          <div class="q-formgrid">
+            <div class="q-field"><label for="q-batt-load">Carga prioritaria hipotética (kW)</label><input id="q-batt-load" type="number" required min=".1" max="10" step=".1" value=".5"><small>Potencia constante de un ejemplo educativo.</small></div>
+            <div class="q-field"><label for="q-batt-hours">Autonomía que quieres explorar (h)</label><input id="q-batt-hours" type="number" required min="1" max="24" step=".5" value="4"></div>
+          </div>
+          <div id="st-bank-info" aria-live="polite">
+            <div class="st-bank-chips" id="st-bank-specs"></div>
+            <div class="qe-grid">
+              <div class="qe-stat"><small>Energía de carga prioritaria deseada</small><strong id="st-bank-need">—</strong></div>
+              <div class="qe-stat"><small>Módulos virtuales de almacenamiento</small><strong id="st-bank-count">—</strong></div>
+              <div class="qe-stat"><small>Capacidad nominal</small><strong id="st-bank-capacity">—</strong></div>
+              <div class="qe-stat"><small>Energía útil entregable, carga completa</small><strong id="st-bank-usable">—</strong></div>
+              <div class="qe-stat qe-feature"><small>Autonomía teórica con carga completa</small><strong id="st-bank-autonomy">—</strong></div>
+              <div class="qe-stat"><small>Equivalente académico en paralelo ideal</small><strong id="st-bank-equivalent">—</strong></div>
+            </div>
+            <div class="st-bank-price"><span>Precio de referencia de módulos</span><strong id="st-bank-price">—</strong><small>USD, antes de IVA · no incluye conversión ni instalación.</small></div>
+            <p id="st-bank-note" class="qe-caption"></p>
+            <div class="qe-source" id="st-bank-links"></div>
+          </div>
+          <details><summary>Fórmulas y supuestos</summary><p>Energía requerida = potencia prioritaria × horas. Energía útil entregable = capacidad nominal × profundidad de descarga × 0.95 (rendimiento de descarga supuesto). En el equivalente paralelo ideal se conserva el voltaje nominal y se suman las capacidades en Ah; no indica una conexión física. La carga y descarga en el recorrido horario tienen una eficiencia supuesta de 95% cada una. El modelo no acredita respaldo ante cortes.</p></details>
+        </div>
+        <div class="qe-helio"><img src="helio-mascot.svg" alt=""><div><strong>Helio te explica</strong><p id="st-bank-tip">Sin batería, por la noche la electricidad procede de la red. Con almacenamiento, algunos excedentes del día pueden utilizarse más tarde.</p></div></div>
+      </div>
       <div class="q-note">Supuestos: 30 días/mes, factor global de rendimiento 0.78 y dimensiones del modelo seleccionado. El techo útil debe descontar obstáculos y separaciones. Dividir áreas solo estima un máximo teórico; se requiere diseño y revisión estructural.</div>
     </div>
     <div class="q-view" data-qstep="4" hidden>
@@ -731,27 +760,28 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
            <div class="qe-budget-line qe-total"><span>Subtotal de módulos con IVA</span><b id="q-budget-panels">—</b></div>
          </div>
          <h4>Completa los demás costos</h4>
-         <p>Introduce importes cotizados con impuestos incluidos. Si cambias el modelo o la cantidad, revisa estos importes. No asignamos precios sin verificar. Consulta el modelo y precio de referencia del inversor en el paso 3; el banco de baterías y la validación definitiva siguen pendientes.</p>
+         <div class="st-cost-reference"><strong>Usa las referencias comerciales (opcional)</strong><p>Si tienes un tipo de cambio en MXN/USD, puedes convertir los precios de lista del inversor y los módulos de batería a pesos con el IVA supuesto. No incluye la conversión bidireccional, accesorios ni montaje.</p><div class="q-formgrid"><div class="q-field"><label for="q-fx">Tipo de cambio capturado (MXN/USD)</label><input id="q-fx" type="number" min=".01" max="1000" step=".01" placeholder="Introduce tu referencia"></div><button type="button" class="q-lightbtn" id="st-price-apply">Usar precios de referencia</button></div><small id="st-price-msg" role="status">No se supone un tipo de cambio ni se consulta una cotización automática.</small></div>
+         <p>Introduce importes cotizados con impuestos incluidos. Si cambias el modelo o la cantidad, revisa estos importes. No asignamos precios sin verificar. Consulta los precios de referencia del inversor y las baterías en el paso 3. En el escenario con almacenamiento falta cotizar el equipo de conversión adicional compatible y validar el diseño.</p>
          <div class="q-formgrid">
            <div class="q-field"><label for="q-cost-inverter">Inversor (MXN)</label><input id="q-cost-inverter" type="number" min="0.01" max="1000000000" step=".01" placeholder="Por cotizar"><small id="q-inv-budget"></small></div>
-           <div class="q-field"><label for="q-cost-battery">Baterías (MXN)</label><input id="q-cost-battery" type="number" min="0" max="1000000000" step=".01" placeholder="Por cotizar"><small>Ingresa 0 si el proyecto no incluye baterías.</small></div>
-           <div class="q-field"><label for="q-cost-install">Montaje, protecciones, cableado e instalación (MXN)</label><input id="q-cost-install" type="number" min="0.01" max="1000000000" step=".01" placeholder="Por cotizar"></div>
+           <div class="q-field"><label for="q-cost-battery">Baterías (MXN)</label><input id="q-cost-battery" type="number" min="0" max="1000000000" step=".01" placeholder="Por cotizar"><small>Sin baterías, el costo es cero; si exploras almacenamiento, captura el importe de los módulos con IVA.</small></div>
+           <div class="q-field" id="st-converter-cost" hidden><label for="q-cost-converter">Conversión para almacenamiento (MXN)</label><input id="q-cost-converter" type="number" min=".01" max="1000000000" step=".01" placeholder="Por cotizar"><small>Equipo adicional compatible, aún no seleccionado. No se suma un precio sin verificar.</small></div><div class="q-field"><label for="q-cost-install">Montaje, protecciones, cableado e instalación (MXN)</label><input id="q-cost-install" type="number" min="0.01" max="1000000000" step=".01" placeholder="Por cotizar"></div>
          </div>
          <div class="qe-budget-list"><div class="qe-budget-line"><span>Subtotal conocido (módulos + importes capturados)</span><b id="q-budget-known">—</b></div><div class="qe-budget-line qe-total"><span>Inversión inicial completa, estimada</span><b id="q-budget-total">Pendiente</b></div></div>
          <p id="q-budget-state" class="qe-caption">Completa los costos para estimar la inversión y recuperación.</p>
        </div>
        <div class="qe-section" aria-labelledby="qe-savings-heading">
          <span class="qe-kicker">Beneficio económico</span><h4 id="qe-savings-heading">¿Cuánto podrías ahorrar?</h4>
-         <div class="q-field"><label for="q-share">Generación que supones aprovechable (%)</label><div class="qe-range"><input id="q-share" type="range" min="0" max="100" step="5" value="100" aria-describedby="q-share-help"><output id="q-share-label" for="q-share">100%</output></div><small id="q-share-help">100% supone balance mensual ideal; no es autoconsumo medido. Reduce el porcentaje para explorar un escenario más conservador. No valoramos excedentes.</small></div>
+         <div class="q-field"><label for="q-share">Producción solar disponible para el modelo (%)</label><div class="qe-range"><input id="q-share" type="range" min="0" max="100" step="5" value="100" aria-describedby="q-share-help"><output id="q-share-label" for="q-share">100%</output></div><small id="q-share-help">100% usa toda la energía generada como disponible. El perfil horario determina el autoconsumo real del modelo; reduce el porcentaje para explorar pérdidas o restricciones adicionales. No se valoran excedentes.</small></div>
          <div class="qe-grid">
            <div class="qe-stat"><small>Energía de red sustituida / mes</small><strong id="q-energy-offset">—</strong></div>
-           <div class="qe-stat"><small>Energía solar no valorizada / mes</small><strong id="q-energy-excess">—</strong></div>
+           <div class="qe-stat"><small>Energía solar no valorizada / mes (incluye pérdidas)</small><strong id="q-energy-excess">—</strong></div>
            <div class="qe-stat qe-feature"><small>Ahorro potencial al año</small><strong id="q-saving-year">—</strong></div>
            <div class="qe-stat"><small>Energía de red restante / mes</small><strong id="q-energy-remain">—</strong></div>
          </div>
          <h4>Antes y después</h4><div id="q-savingchart" class="qe-bars" aria-label="Comparación de costo eléctrico mensual"></div>
          <div class="qe-helio"><img src="helio-mascot.svg" alt=""><div><strong>Helio te explica</strong><p id="q-saving-tip">No toda la generación se convierte en ahorro. Compara tu consumo con la energía que puedes aprovechar.</p></div></div>
-         <details><summary>Ver fórmula y límites</summary><p>Red sustituida = mínimo(consumo, generación × porcentaje aprovechable). Ahorro mensual = energía sustituida × costo por kWh, limitado al importe del recibo si se capturó. Ahorro anual = 12 × ahorro mensual. Recuperación simple = inversión completa ÷ ahorro anual. No incluye compensación de excedentes, cargos fijos, cambios de tarifa ni mantenimiento.</p></details>
+         <details><summary>Ver fórmula y límites</summary><p>Red sustituida = energía solar consumida directamente + descarga útil del almacenamiento virtual. El modelo simula 30 días equivalentes en intervalos de 15 minutos. Ahorro mensual = energía sustituida × costo por kWh, limitado al importe del recibo capturado. Ahorro anual = 12 × ahorro mensual. Recuperación simple = inversión completa ÷ ahorro anual. No incluye compensación de excedentes, cargos fijos, cambios de tarifa ni mantenimiento.</p></details>
        </div>
        <div class="q-note"><strong>Interpretación de Helio</strong><div id="q-summary" style="margin-top:8px">El resultado se actualizará al ingresar tus datos.</div></div>
       <div class="q-note"><strong>Antes de elegir un sistema real</strong><div>Debemos verificar las fichas eléctricas definitivas, la compatibilidad real del inversor y baterías, configuración eléctrica, sombras, tarifa aplicable, instalación, ubicación y precios con el proveedor. Esta propuesta es preliminar.</div></div>
@@ -763,11 +793,24 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
    </div>
    <div class="q-side">
     <div class="q-scene-card">
-      <div class="solar-scene-head"><div><span class="solar-kicker">Experiencia interactiva · 24 horas</span><h3>El sol cambia. Tu energía también.</h3><p>Elige un entorno y recorre un día completo para descubrir cuándo genera electricidad tu instalación.</p></div><div class="solar-head-actions"><button type="button" id="solar-helio">Consejos de Helio</button><button type="button" class="solar-jump" id="solar-toquote">Ajustar mi cotización ↓</button></div></div>
+      <div class="solar-scene-head"><div><span class="solar-kicker">Experiencia interactiva · 24 horas</span><h3>El sol cambia. Tu energía también.</h3><p>Compara tu inmueble actual con la propuesta solar personalizada. Recorre las 24 horas y observa cómo cambia el origen de tu electricidad.</p></div><div class="solar-head-actions"><button type="button" id="solar-helio">Consejos de Helio</button><button type="button" class="solar-jump" id="solar-toquote">Ajustar mi cotización ↓</button></div></div>
 <div class="solar-projects" role="group" aria-label="Selecciona el entorno de la instalación"><button type="button" data-solar-kind="casa" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10H3zM9 21v-7h6v7"/></svg><span>Hogar<small>Residencial</small></span></button><button type="button" data-solar-kind="negocio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v11H3zM2 10l2-6h16l2 6M8 21v-6h8v6M7 10v2m5-2v2m5-2v2"/></svg><span>Negocio<small>Comercial</small></span></button><button type="button" data-solar-kind="aula" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12M2 21h20M9 21v-6h6v6M7 10h1m4-1h1m4 1h1"/></svg><span>Escuela<small>Educativo</small></span></button></div>
 <p class="solar-reset-note">Al cambiar de entorno, se cargan los valores iniciales de demostración del nuevo proyecto.</p>
+<div class="st-compare" aria-labelledby="st-compare-title">
+ <div class="st-compare-head"><div><span class="solar-kicker">TRANSFORMA TU ENERGÍA</span><h4 id="st-compare-title">Tu propiedad, dos escenarios</h4></div><span class="st-live"><i></i> Simulación conectada a tu cotización</span></div>
+ <div class="st-phases" role="group" aria-label="Antes y después de la propuesta">
+  <button type="button" id="st-before" aria-pressed="true"><span class="st-index">01</span><span><strong>Antes</strong><small>Sin paneles · red eléctrica</small></span></button>
+  <button type="button" id="st-after" aria-pressed="false"><span class="st-index">02</span><span><strong>Después</strong><small>Con tu solución solar</small></span></button>
+ </div>
+ <div class="st-bills" aria-label="Comparativa mensual de consumo de red y recibo">
+   <div class="st-bill"><span>Antes · gasto energético</span><strong id="st-prev-cost">—</strong><small id="st-prev-energy">—</small></div>
+   <div class="st-bill st-bill-next"><span>Después · estimación</span><strong id="st-next-cost">—</strong><small id="st-next-energy">—</small></div>
+ </div>
+ <div class="st-saving"><span>Red eléctrica y ahorro estimados</span><strong id="st-saving">Completa la propuesta</strong><div class="st-saving-track"><i id="st-saving-fill"></i></div><small id="st-economy-note">Tu consumo del inmueble no cambia; cambia el origen de la electricidad.</small></div>
+ <p class="st-guide" id="st-guide">Comienza sin paneles, captura tu consumo y avanza para visualizar tu propuesta.</p>
+</div>
 <div class="solar-mode" role="group" aria-label="Vista del proyecto"><button type="button" id="solar-real-mode" aria-pressed="true">Escena realista</button><button type="button" id="solar-model-mode" aria-pressed="false">Modelo 3D</button><button type="button" id="solar-expand" class="solar-expand">⛶ Ampliar escena</button></div>
-<div id="solar-real" class="solar-hidden"><div class="solar-picture" id="solar-picture"><img id="solar-scene-image" src="./escena-casa.svg" alt="Visualización arquitectónica de una casa con paneles solares" width="1280" height="720"><img id="solar-night-image" src="./escena-casa-noche.svg" alt="" aria-hidden="true" width="1280" height="720"><div class="solar-grade" id="solar-grade"></div><div class="solar-light" id="solar-light"></div><div class="solar-photo-time" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><span id="solar-photo-time">12:00</span><small>Hora simulada</small></div></div><div class="solar-picture-label"><span id="solar-place">Casa residencial</span><span id="solar-photo-phase">Mediodía</span></div><div class="solar-full-controls" aria-label="Controles de la vista ampliada"><button id="solar-fullprev" type="button" aria-label="Retroceder una hora">−1 h</button><button id="solar-fullplay" type="button">▶ Reproducir</button><button id="solar-fullnext" type="button" aria-label="Avanzar una hora">+1 h</button></div><button type="button" class="solar-close-expanded" id="solar-close-expanded">✕ Cerrar vista ampliada</button></div><p class="solar-note">Visualización arquitectónica ilustrativa generada por IA, con escenas diurnas y nocturnas. La transición es artística; no representa sombras físicas ni la cantidad exacta de módulos.</p></div>
+<div id="solar-real" class="solar-hidden"><div class="solar-picture" id="solar-picture"><img id="solar-scene-image" src="./antes-casa.webp" alt="Visualización arquitectónica de una casa antes de instalar paneles" width="1280" height="720"><img id="solar-night-image" src="./antes-casa-noche.webp" alt="" aria-hidden="true" width="1280" height="720"><div class="solar-grade" id="solar-grade"></div><div class="solar-light" id="solar-light"></div><svg class="st-panel-overlay" id="st-panel-overlay" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><linearGradient id="st-panel-fill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37628d"/><stop offset=".46" stop-color="#173a67"/><stop offset="1" stop-color="#0a2246"/></linearGradient></defs><g id="st-panel-group"></g></svg><div class="st-scene-badge" id="st-scene-badge" data-after="false"><i></i><span id="st-scene-text">ANTES · Sin paneles</span></div><div class="solar-photo-time" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2" stroke-linecap="round" stroke-linejoin="round"/></svg><div><span id="solar-photo-time">12:00</span><small>Hora simulada</small></div></div><div class="solar-picture-label"><span id="solar-place">Casa residencial</span><span id="solar-photo-phase">Mediodía</span></div><div class="solar-full-controls" aria-label="Controles de la vista ampliada"><button id="solar-fullprev" type="button" aria-label="Retroceder una hora">−1 h</button><button id="solar-fullplay" type="button">▶ Reproducir</button><button id="solar-fullnext" type="button" aria-label="Avanzar una hora">+1 h</button></div><button type="button" class="solar-close-expanded" id="solar-close-expanded">✕ Cerrar vista ampliada</button></div><p class="solar-note">Escenas arquitectónicas ilustrativas generadas por IA. Al elegir «Después», los módulos se dibujan en perspectiva según tu propuesta, hasta la capacidad visual del techo. No representan ubicación, escala o diseño constructivo exactos.</p></div>
       <div class="q-scene" hidden id="q-scene" data-kind="casa" aria-label="Escena tridimensional interactiva de un techo con módulos solares">
         <div class="q-grid-floor"></div><div class="q-sun" id="q-sun"></div>
         <div class="q-world"><div class="q-model" id="q-model">
@@ -781,16 +824,30 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
 <label for="solar-range">Control del tiempo · mueve el marcador o elige un momento</label><input type="range" id="solar-range" min="0" max="24" step="0.0833333333" value="12"><div class="solar-ticks" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
 <div class="solar-presets" role="group" aria-label="Momentos del día"><button type="button" data-solartime="6" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M5 21h14M7 17a5 5 0 0 1 10 0M12 3v5m-3-2 3-3 3 3"/></svg>Amanecer</button><button type="button" data-solartime="12" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Mediodía</button><button type="button" data-solartime="17.5" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h20M5 21h14M7 17a5 5 0 0 1 10 0M12 3v5m-3-3 3 3 3-3"/></svg>Atardecer</button><button type="button" data-solartime="21" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15a8 8 0 0 1-11-11A9 9 0 1 0 20 15z"/></svg>Noche</button></div>
 <div class="solar-clock-stats"><div><small>Irradiancia</small><b id="solar-irr">—</b></div><div><small>Potencia estimada</small><b id="solar-power">—</b></div><div><small>Energía acumulada</small><b id="solar-energy">—</b></div></div>
-<div class="solar-statusline" id="solar-statusline"><i></i><span id="solar-state-note">En las horas centrales se alcanza una mayor irradiancia en este día idealizado.</span></div><div class="solar-chart-wrapper"><div class="solar-chart-heading"><strong>Curva de irradiancia del día</strong><small>Haz clic en la gráfica para explorar esa hora · W/m²</small></div><svg id="solar-graph" class="solar-graph" viewBox="0 0 360 116" role="slider" aria-label="Hora en la curva de irradiancia" aria-valuemin="0" aria-valuemax="24" aria-valuenow="12" tabindex="0"><defs><linearGradient id="solarGraphFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#F5A623" stop-opacity=".45"/><stop offset="100%" stop-color="#F5A623" stop-opacity=".02"/></linearGradient></defs><g stroke="#ffffff24" stroke-width="1"><path d="M28 14H350 M28 50H350 M28 86H350"/></g><g fill="#b7ccdf" font-size="9" font-family="Poppins,Arial"><text x="0" y="17">1000</text><text x="8" y="53">500</text><text x="17" y="89">0</text><text x="28" y="107">00h</text><text x="103" y="107">06h</text><text x="182" y="107">12h</text><text x="262" y="107">18h</text><text x="333" y="107">24h</text></g><path id="solar-area" fill="url(#solarGraphFill)"/><path id="solar-line" fill="none" stroke="#F5A623" stroke-width="2.5" stroke-linejoin="round"/><path id="solar-marker" stroke="#edf7ff" stroke-dasharray="3 3" stroke-width="1.5"/><circle id="solar-dot" fill="#fff" r="4" stroke="#F5A623" stroke-width="2"/></svg>
+<div class="solar-statusline" id="solar-statusline"><i></i><span id="solar-state-note">En las horas centrales se alcanza una mayor irradiancia en este día idealizado.</span></div><div class="st-flow" aria-labelledby="st-flow-heading">
+ <div class="st-flow-head"><div><span class="solar-kicker">FLUJO ENERGÉTICO EN TIEMPO SIMULADO</span><h4 id="st-flow-heading">¿De dónde viene tu electricidad?</h4></div><span class="st-flow-live" id="st-flow-mode">Antes · red</span></div>
+ <div class="st-plant" id="st-plant" aria-label="Flujos de energía, no diagrama de instalación">
+  <div class="st-node st-solar" id="st-node-solar"><span>☀</span><small>Paneles solares</small><b id="st-live-pv">0 kW</b><em id="st-live-panels">Sin módulos</em></div>
+  <div class="st-node st-converter" id="st-node-inverter"><span>↔</span><small>Inversor / conversión</small><b id="st-live-inv">—</b><em>CC → CA</em></div>
+  <div class="st-node st-home" id="st-node-load"><span>⌂</span><small>Consumo del inmueble</small><b id="st-live-load">—</b><em id="st-live-loadfrom">Red</em></div>
+  <div class="st-node st-grid" id="st-node-grid"><span>▥</span><small>Red eléctrica</small><b id="st-live-grid">—</b><em id="st-live-gridlabel">Compra</em></div>
+  <div class="st-node st-battery" id="st-node-batt"><span>▰</span><small>Almacenamiento virtual</small><b id="st-live-batt">Sin batería</b><em id="st-live-battstate">No seleccionado</em></div>
+ </div>
+ <div class="st-soc" id="st-soc-card" hidden><div><span>Estado de carga estimado (SOC)</span><strong id="st-live-soc">—</strong></div><div class="st-soc-track"><i id="st-soc-fill"></i></div><small id="st-soc-detail"></small></div>
+ <div class="st-today"><div><small>Demanda acumulada</small><b id="st-day-use">—</b></div><div><small>Comprada a la red</small><b id="st-day-grid">—</b></div><div><small>Excedente no valorizado</small><b id="st-day-excess">—</b></div></div>
+ <div class="st-helio"><img src="helio-mascot.svg" alt=""><div><strong>Helio te explica</strong><p id="st-live-tip">Antes de instalar paneles, la energía consumida proviene de la red.</p></div></div>
+ <details class="st-details"><summary>Cómo se estima esta experiencia</summary><p>El consumo del recibo se reparte en un perfil horario ilustrativo para casa, negocio o aula. Se simulan 30 días equivalentes, intervalos de 15 min, desde batería vacía. El reloj muestra el día 30; el recibo estimado resume los 30 días. Se limita la generación al valor nominal CA del inversor evaluado, y se usa el factor global 0.78 sin duplicar pérdidas. La energía nocturna solo procede de la red o del almacenamiento virtual previamente cargado. No se valoran exportaciones ni se garantiza respaldo ante apagones. Los resultados no representan mediciones ni un proyecto ejecutivo.</p><a href="https://www.energy.gov/cmei/systems/solar-integration-solar-energy-and-storage-basics" target="_blank" rel="noopener noreferrer">Fundamento de almacenamiento y red ↗</a></details>
+</div>
+<div class="solar-chart-wrapper"><div class="solar-chart-heading"><strong>Curva de irradiancia del día</strong><small>Haz clic en la gráfica para explorar esa hora · W/m²</small></div><svg id="solar-graph" class="solar-graph" viewBox="0 0 360 116" role="slider" aria-label="Hora en la curva de irradiancia" aria-valuemin="0" aria-valuemax="24" aria-valuenow="12" tabindex="0"><defs><linearGradient id="solarGraphFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#F5A623" stop-opacity=".45"/><stop offset="100%" stop-color="#F5A623" stop-opacity=".02"/></linearGradient></defs><g stroke="#ffffff24" stroke-width="1"><path d="M28 14H350 M28 50H350 M28 86H350"/></g><g fill="#b7ccdf" font-size="9" font-family="Poppins,Arial"><text x="0" y="17">1000</text><text x="8" y="53">500</text><text x="17" y="89">0</text><text x="28" y="107">00h</text><text x="103" y="107">06h</text><text x="182" y="107">12h</text><text x="262" y="107">18h</text><text x="333" y="107">24h</text></g><path id="solar-area" fill="url(#solarGraphFill)"/><path id="solar-line" fill="none" stroke="#F5A623" stroke-width="2.5" stroke-linejoin="round"/><path id="solar-marker" stroke="#edf7ff" stroke-dasharray="3 3" stroke-width="1.5"/><circle id="solar-dot" fill="#fff" r="4" stroke="#F5A623" stroke-width="2"/></svg>
 <p class="solar-note" id="solar-explanation">La curva representa un día idealizado de 6 a 18 h. Las horas solares pico equivalen a la energía solar acumulada a 1,000 W/m², no a horas de reloj. <a href="https://www.energy.gov/cmei/systems/solar-radiation-basics" target="_blank" rel="noopener noreferrer">Fundamento técnico</a>.</p></div>
 </div>
     </div>
     <div class="q-result-card" aria-live="polite">
-      <h3>Resultados actualizados</h3><p>Estimaciones con los parámetros que selecciones, no una cotización comercial definitiva.</p>
+      <h3>Resultados de tu propuesta</h3><p>Estimaciones con los parámetros que selecciones, no una cotización comercial definitiva.</p>
       <div class="q-metrics">
         <div class="q-metric"><small>Paneles del modelo elegido</small><strong id="q-panelsout">—</strong></div>
         <div class="q-metric"><small>Potencia instalada</small><strong id="q-kwpout">— kWp</strong></div>
-        <div class="q-metric"><small>Generación mensual</small><strong id="q-generation">— kWh</strong></div>
+        <div class="q-metric"><small>Generación CA mensual modelada</small><strong id="q-generation">— kWh</strong></div>
         <div class="q-metric"><small>Cobertura estimada del consumo</small><strong id="q-coverout">— %</strong></div>
         <div class="q-metric"><small>Inversión completa estimada</small><strong id="q-investout">Pendiente</strong></div>
         <div class="q-metric"><small>Ahorro potencial/mes</small><strong id="q-saving">— MXN</strong></div>
@@ -988,6 +1045,7 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
 </script>
 <script src="./solar-lab.js"></script>
 
+<script src="./solar-scenario.js"></script>
 <script src="./solar-cycle-v2.js"></script>
 <script>
 (function(){
@@ -1115,7 +1173,25 @@ if("IntersectionObserver" in window){
   label("q-inv-budget",inv.name+" · "+inverterPrice(inv)+" sin IVA (referencia, "+electricalStatus(e)+"). Captura una cotización confirmada en MXN; no se añade automáticamente.");
   label("q-e-tip",e.failures?"Este escenario no supera "+e.failures+" de los filtros nominales. Explora otras opciones en el modelo virtual; no interpretes el resultado como instrucciones para conectar equipos.":e.uncertain?"Los cálculos nominales pasan los filtros, pero hay diferencias entre fichas. ¡Un buen consultor verifica los datos antes de prometer compatibilidad!":"En serie se acumula voltaje y en paralelo ideal se acumula corriente. Los filtros nominales son solo un primer paso; aún falta revisar condiciones reales y seguridad.");
  }
- var costIds=["q-cost-inverter","q-cost-battery","q-cost-install"];
+  function storageFields(){
+  var active=qs("q-storage").value!=="none";
+  qs("st-bank-fields").hidden=!active;qs("q-batt-load").disabled=!active;qs("q-batt-hours").disabled=!active;
+  qs("q-cost-battery").disabled=!active;qs("q-cost-battery").min=active?".01":"0";qs("q-cost-converter").disabled=!active;qs("st-converter-cost").hidden=!active;
+  if(!active){qs("q-cost-battery").value="0";qs("q-cost-converter").value="";}
+  return active;
+ }
+ function renderStorage(r){
+  var b=r&&r.storage;qs("st-bank-info").hidden=!b;
+  if(!b){label("st-bank-tip","Sin batería, durante la noche no se produce energía solar. Activa un escenario virtual de almacenamiento para explorar la autonomía.");return}
+  var chips=qs("st-bank-specs");chips.replaceChildren();[b.m.name,b.m.sku,"LiFePO₄",b.m.kwh+" kWh",b.m.v+" V",b.m.ah+" Ah","DoD "+b.m.dod*100+"%"].forEach(function(v){chips.append(element("span","",v))});
+  label("st-bank-need",fmt(b.target,2)+" kWh");label("st-bank-count",b.count+" unidad(es)");label("st-bank-capacity",fmt(b.nominal,2)+" kWh");
+  label("st-bank-usable",fmt(b.delivery,2)+" kWh");label("st-bank-autonomy",fmt(b.autonomy,1)+" h");label("st-bank-equivalent",b.m.v+" V · "+b.ah+" Ah");
+  label("st-bank-price",inverterPrice({price:b.price}));label("st-bank-note",b.m.note+" "+(b.limited?"El límite didáctico de 20 módulos no alcanza la meta. ":"")+"Precio SYSCOM consultado 04/12/2026. El equivalente no valida compatibilidad entre unidades o inversores. Autonomía a carga completa: no garantiza autonomía real.");
+  qs("st-bank-links").replaceChildren();eLink(qs("st-bank-links"),b.m.url,"Producto SYSCOM");eLink(qs("st-bank-links"),b.m.spec,"Ficha / datos del fabricante");
+  label("st-bank-tip","Con "+fmt(b.delivery,2)+" kWh entregables en el modelo, una carga prioritaria constante de "+fmt(b.load,2)+" kW tendría hasta "+fmt(b.autonomy,1)+" h teóricas si el banco está lleno. En el reloj, la carga disponible depende de los excedentes solares reales del modelo.");
+ }
+
+ var costIds=["q-cost-inverter","q-cost-battery","q-cost-install","q-cost-converter"];
  function fmt(v,dec){return Number(v).toLocaleString("es-MX",{maximumFractionDigits:dec===undefined?1:dec,minimumFractionDigits:0})}
  function money(v){return Number(v).toLocaleString("es-MX",{style:"currency",currency:"MXN",minimumFractionDigits:2,maximumFractionDigits:2})+" MXN"}
  function num(id){return Number(qs(id).value)}
@@ -1140,8 +1216,8 @@ if("IntersectionObserver" in window){
     ||a.panelCost-b.panelCost||a.space-b.space||a.count-b.count||b.generation-a.generation||a.m.id.localeCompare(b.m.id);
   });
  }
- function economic(kwh,generation,share,rate,bill,panelCost,costs,count){
-  var covered=Math.min(kwh,generation*share/100);
+ function economic(kwh,scenario,rate,bill,panelCost,costs,count){
+  var generation=scenario.tot.generation,covered=Math.min(kwh,scenario.tot.offset);
   var before=bill===null?kwh*rate:bill;
   var savings=Math.min(covered*rate,before),annual=savings*12;
   var known=panelCost+costs.reduce(function(sum,c){return sum+(c===null?0:c)},0);
@@ -1162,8 +1238,8 @@ if("IntersectionObserver" in window){
   var d=kinds[kind];
   qs("q-target").value=".85";qs("q-module").value="auto";qs("q-array").value="auto";qs("q-inverter").value="auto";qs("q-priority").value="cost";qs("q-tariff").value="3.00";
   qs("q-days").value=22;qs("q-area").value=d.area;qs("q-hsp").value=d.hsp;qs("q-bill").value="";
-  qs("q-basis").value="allocated";qs("q-iva").value=16;qs("q-share").value=100;
-  costIds.forEach(function(id){qs(id).value=""});
+  qs("q-basis").value="allocated";qs("q-iva").value=16;qs("q-share").value=100;qs("q-storage").value="none";qs("q-batt-load").value=".5";qs("q-batt-hours").value="4";qs("q-fx").value="";label("st-price-msg","No se supone un tipo de cambio ni se consulta una cotización automática.");
+  costIds.forEach(function(id){qs(id).value=""});storageFields();
   qs("q-kwh").value=d.kwh;
   renderLoads();
   qs("q-school").hidden=kind!=="aula";
@@ -1246,20 +1322,25 @@ if("IntersectionObserver" in window){
   return !field;
  }
  function calculate(){
-  if(!valid())return null;
+  var storageActive=storageFields();if(!valid())return null;
   var kwh=num("q-kwh"),hsp=num("q-hsp"),area=num("q-area"),target=num("q-target"),iva=num("q-iva"),
    basis=qs("q-basis").value,priority=qs("q-priority").value,selection=qs("q-module").value;
   var projects=compareProjects(catalog.map(function(m){return projectFor(m,kwh,hsp,area,target,basis,iva)}),priority);
   var selected=selection==="auto"?projects[0]:projects.find(function(p){return p.m.id===selection})||projects[0];
   var costs=costIds.map(optional),rate=num("q-tariff"),bill=optional("q-bill"),share=num("q-share");
-  var econ=economic(kwh,selected.generation,share,rate,bill,selected.panelCost,costs,selected.count);
-  return Object.assign({kwh,hsp,area,target,iva,basis,priority,selection,projects,pw:selected.m.w,rate,bill,share,costs,inventory:state.kind==="aula"?inventory():null},selected,econ);
+  if(!storageActive){costs[1]=0;costs[3]=0;}
+  var storage=storageActive?SolarScenario.bank(qs("q-storage").value,num("q-batt-load"),num("q-batt-hours")):null;
+  if(storageActive&&!storage)return null;
+  var electrical=electricalResult(selected,qs("q-array").value,qs("q-inverter").value);
+  var scenario=SolarScenario.simulate({kind:state.kind,kwh,power:selected.power,hsp,inverterAC:electrical?electrical.inv.ac/1000:0,share,storage});
+  var econ=economic(kwh,scenario,rate,bill,selected.panelCost,costs,selected.count);
+  return Object.assign({kwh,hsp,area,target,iva,basis,priority,selection,projects,pw:selected.m.w,rate,bill,share,costs,storage,electrical,scenario,inventory:state.kind==="aula"?inventory():null},selected,{potentialGeneration:selected.generation,generation:scenario.tot.generation},econ);
  }
  function reason(r){
   if(!r.count)return "No cabe ningún módulo con el área útil indicada. Ajusta la superficie y vuelve a comparar.";
   if(!r.meets)return "Con esta superficie solo caben "+r.maxFit+" módulos de este modelo; no se alcanza la cobertura deseada. Revisa las alternativas.";
   if(r.selection!=="auto")return "Elegiste este modelo manualmente. Helio mantiene visibles las demás opciones para que compares.";
-  return "Helio lo recomienda porque alcanza la meta de generación por balance mensual y "+({cost:"minimiza el costo estimado de módulos",area:"ocupa la menor superficie de módulos",count:"requiere la menor cantidad de módulos"}[r.priority])+" entre las alternativas que alcanzan la meta. Revisa la comparación eléctrica nominal más abajo.";
+  return "Helio lo recomienda porque alcanza la meta de generación por balance mensual y "+({cost:"minimiza el costo estimado de módulos",area:"ocupa la menor superficie de módulos",count:"requiere la menor cantidad de módulos"}[r.priority])+" entre las alternativas que alcanzan la meta nominal de energía antes de pérdidas horarias y recortes. Revisa la comparación eléctrica y el resultado horario.";
  }
  function renderCatalog(r){
   var selected=qs("q-selected"),list=qs("q-catalog-list");
@@ -1272,7 +1353,7 @@ if("IntersectionObserver" in window){
   var title=element("div");title.append(element("span","qe-kicker",r.selection==="auto"?"Recomendación preliminar de Helio":"Tu selección"),element("br"),element("strong","",r.m.name+" · "+r.m.w+" W"),element("div","qe-modelcode",r.m.sku));top.append(icon,title);selected.append(top);
   selected.append(element("p","qe-caption",reason(r)),element("p","qe-caption","Base de precio: "+(r.basis==="pallet"?"compra de pallets completos":"prorrateo de inventario")+" · IVA supuesto: "+fmt(r.iva,2)+"%. Puedes modificar ambos en el paso 4."));
   var g=element("div","qe-grid");
-  [["Cantidad propuesta",r.count+" módulos"],["Superficie de módulos",fmt(r.space,2)+" m²"],["Generación mensual",fmt(r.generation,2)+" kWh"],["Costo de módulos con IVA",money(r.panelCost)]].forEach(function(pair){var x=element("div","qe-stat");x.append(element("small","",pair[0]),element("strong","",pair[1]));g.append(x)});selected.append(g);
+  [["Cantidad propuesta",r.count+" módulos"],["Superficie de módulos",fmt(r.space,2)+" m²"],["Generación CA mensual modelada",fmt(r.generation,2)+" kWh"],["Costo de módulos con IVA",money(r.panelCost)]].forEach(function(pair){var x=element("div","qe-stat");x.append(element("small","",pair[0]),element("strong","",pair[1]));g.append(x)});selected.append(g);
   r.projects.forEach(function(p,i){
    var card=element("div","qe-option");card.dataset.selected=String(p.m.id===r.m.id);
    var left=element("div");left.append(element("b","",p.m.name+" · "+p.m.w+" W"));
@@ -1306,7 +1387,7 @@ if("IntersectionObserver" in window){
   label("q-budget-panels",money(r.panelCost));
   label("q-budget-known",money(r.known));
   label("q-budget-total",r.investment===null?"Pendiente":money(r.investment));
-  var pending=costIds.filter(function(id){return optional(id)===null}).length;
+  var pending=r.costs.filter(function(value){return value===null}).length;
   label("q-budget-state",r.count===0?"No hay una instalación dimensionada.":r.investment===null?"Faltan "+pending+" importes. El subtotal no es el precio total de la instalación.":"Estimación total con los importes que introdujiste. No sustituye una cotización comercial ni valida la compatibilidad eléctrica.");
   label("q-energy-offset",fmt(r.covered,2)+" kWh");
   label("q-energy-excess",fmt(r.excess,2)+" kWh");
@@ -1314,14 +1395,14 @@ if("IntersectionObserver" in window){
   label("q-saving-year",money(r.annual));
   bar(qs("q-savingchart"),r.bill===null?"Antes · costo energético estimado":"Antes · importe ingresado",r.before,r.before,money(r.before));
   bar(qs("q-savingchart"),"Después · estimación",r.after,r.before,money(r.after));
-  label("q-saving-tip",r.share===100?"El 100% es un escenario ideal de aprovechamiento por balance mensual. No se monetiza la energía que excede tu consumo. ¡Reduce el porcentaje para probar otro escenario!":"Con "+r.share+"% de aprovechamiento supuesto, sustituirías "+fmt(r.covered,2)+" kWh de red al mes. La energía no aprovechada no genera ahorro en este modelo.");
+  label("q-saving-tip","En el perfil horario del modelo, aprovechas "+fmt(r.scenario.tot.direct,2)+" kWh directamente del sol"+(r.storage?" y "+fmt(r.scenario.tot.discharge,2)+" kWh del almacenamiento virtual":"")+". La generación no utilizada no produce ahorro en este escenario.");
   label("q-panelout",r.m.name+" · "+r.m.w+" W");label("q-panelcostout",money(r.panelCost));label("q-offsetout",fmt(r.covered,2)+" kWh");label("q-yearout",money(r.annual));
  }
  function refresh(){
   var r=calculate();
-  window.dispatchEvent(new CustomEvent("solar:quote",{detail:{kind:state.kind,result:r}}));
+  window.dispatchEvent(new CustomEvent("solar:quote",{detail:{kind:state.kind,step:state.step,result:r}}));
   qs("q-print").disabled=!r;
-  renderCatalog(r);renderEconomics(r);renderElectrical(r);
+  renderCatalog(r);renderEconomics(r);renderElectrical(r);renderStorage(r);
   if(!r){
    label("q-summary","Completa los campos para ver la propuesta.");
    label("q-recommend","Revisa los datos para actualizar la estimación.");
@@ -1341,7 +1422,7 @@ if("IntersectionObserver" in window){
   qs("q-barconsumption").style.width=Math.min(100,100*r.kwh/max)+"%";
   qs("q-bargeneration").style.width=Math.min(100,100*r.generation/max)+"%";
   label("q-barconslabel",fmt(r.kwh,1)+" kWh");label("q-bargenlabel",fmt(r.generation,1)+" kWh");
-  var rec="Pre-dimensionamiento: "+r.count+" módulos "+r.m.name+" de "+r.m.w+" W ("+fmt(r.power,3)+" kWp). "+reason(r)+" "+(r.generation>r.kwh?"La generación supera el consumo en "+fmt(r.generation-r.kwh,2)+" kWh/mes. ":"")+"El costo de módulos es referencial. Consulta la evaluación nominal del inversor en el paso 3; las baterías y la validación definitiva siguen pendientes.";
+  var rec="Pre-dimensionamiento: "+r.count+" módulos "+r.m.name+" de "+r.m.w+" W ("+fmt(r.power,3)+" kWp). "+reason(r)+" "+(r.generation>r.kwh?"La generación supera el consumo en "+fmt(r.generation-r.kwh,2)+" kWh/mes. ":"")+"El costo de módulos es referencial. Consulta la evaluación nominal del inversor en el paso 3; la compatibilidad definitiva sigue pendiente. "+(r.storage?"El almacenamiento es un escenario virtual con conversión adicional por confirmar.":"Sistema sin almacenamiento.")+"";
   label("q-recommend",rec);
   label("q-summary",rec+" Generación estimada: "+fmt(r.generation,2)+" kWh/mes; energía sustituida: "+fmt(r.covered,2)+" kWh/mes. "+(r.investment===null?"La inversión completa y la recuperación quedan pendientes de los demás costos.":r.years===null?"Con ahorro cero no se recupera la inversión en este escenario.":"Recuperación simple estimada: "+fmt(r.years,1)+" años; no considera mantenimiento ni cambios tarifarios."));
   qs("q-panels").replaceChildren();
@@ -1352,7 +1433,7 @@ if("IntersectionObserver" in window){
  function step(n){
   state.step=Math.max(1,Math.min(4,n));
   document.querySelectorAll(".q-view").forEach(function(v){v.hidden=Number(v.dataset.qstep)!==state.step});
-  var names={1:["¿Dónde instalarías los paneles?","Selecciona un tipo de proyecto para personalizar el recorrido."],2:["¿Cuánta electricidad utilizas?","Introduce tus datos o usa el inventario del aula."],3:["Encuentra tu sistema solar","Compara módulos Pallet y explora la evaluación nominal del inversor."],4:["Explora tu inversión y ahorro","Revisa el presupuesto, prueba escenarios y genera tu propuesta preliminar."]};
+  var names={1:["¿Dónde instalarías los paneles?","Selecciona un tipo de proyecto para personalizar el recorrido."],2:["¿Cuánta electricidad utilizas?","Introduce tus datos o usa el inventario del aula."],3:["Encuentra tu sistema solar","Compara módulos Pallet, evaluación nominal del inversor y almacenamiento opcional."],4:["Explora tu inversión y ahorro","Revisa el presupuesto, prueba escenarios y genera tu propuesta preliminar."]};
   label("q-stepname","Paso "+state.step+" de 4");label("q-steptitle",names[state.step][0]);label("q-stepdesc",names[state.step][1]);
   qs("q-progressfill").style.width=state.step*25+"%";
   qs("q-back").disabled=state.step===1;qs("q-next").textContent=state.step===4?"Volver al inicio":"Siguiente paso";
@@ -1362,7 +1443,10 @@ if("IntersectionObserver" in window){
   refresh();
  }
  inverterCatalog.forEach(function(inv){var opt=element("option","",inv.name+" · "+fmt(inv.ac/1000,1)+" kW");opt.value=inv.id;qs("q-inverter").append(opt)});
- ["q-array","q-inverter"].forEach(function(id){qs(id).addEventListener("change",refresh)});
+ ["q-array","q-inverter","q-storage"].forEach(function(id){qs(id).addEventListener("change",function(){
+  if(id==="q-storage"){qs("q-cost-battery").value=qs("q-storage").value==="none"?"0":"";qs("q-cost-converter").value="";}
+  refresh();
+ })});
  catalog.forEach(function(m){var option=element("option","",m.name+" · "+m.w+" W");option.value=m.id;qs("q-module").append(option)});
  document.querySelectorAll("[data-qkind]").forEach(function(b){b.addEventListener("click",function(){setKind(b.dataset.qkind)})});
  qs("q-next").addEventListener("click",function(){
@@ -1371,12 +1455,20 @@ if("IntersectionObserver" in window){
   step(state.step===4?1:state.step+1);
  });
  qs("q-back").addEventListener("click",function(){step(state.step-1)});
- ["q-kwh","q-bill","q-hsp","q-area","q-target","q-tariff","q-days","q-priority","q-module","q-basis","q-iva","q-share"].concat(costIds).forEach(function(id){
+ ["q-kwh","q-bill","q-hsp","q-area","q-target","q-tariff","q-days","q-priority","q-module","q-basis","q-iva","q-share","q-batt-load","q-batt-hours"].concat(costIds).forEach(function(id){
   qs(id).addEventListener("input",function(){
    if(id==="q-kwh"&&state.kind==="aula"){state.linked=false;renderInventory()}
    if(id==="q-days")renderInventory();refresh();
   });
   qs(id).addEventListener("change",refresh);
+ });
+ qs("st-price-apply").addEventListener("click",function(){
+  var fx=optional("q-fx"),r=calculate();
+  if(fx===null||!qs("q-fx").validity.valid||!(fx>0)){label("st-price-msg","Captura un tipo de cambio válido para convertir las referencias.");qs("q-fx").focus();return}
+  if(!r||!r.electrical){label("st-price-msg","Primero completa una propuesta con al menos un módulo.");return}
+  qs("q-cost-inverter").value=(r.electrical.inv.price*fx*(1+r.iva/100)).toFixed(2);
+  if(r.storage)qs("q-cost-battery").value=(r.storage.price*fx*(1+r.iva/100)).toFixed(2);
+  label("st-price-msg","Importes estimados con "+fmt(fx,2)+" MXN/USD y "+r.iva+"% de IVA. Revisa los importes si cambia el escenario. No hay precio de conversión adicional ni instalación.");refresh();
  });
  qs("q-copyloads").addEventListener("click",function(){
   var total=inventoryKwh();if(total===null||qs("q-copyloads").disabled)return;
@@ -1412,6 +1504,8 @@ scene.addEventListener("pointerup",function(){active=false});scene.addEventListe
    if(e.inv.note)rows.push(["Nota de ficha de inversor",e.inv.note]);
    if(e.clipping)rows.push(["Potencia CA", "Posible recorte de potencia no estimado."]);
   }else rows.push(["Comparación nominal", "No hay módulos para evaluar"]);
+  rows.push(["Método de análisis horario","30 días equivalentes; perfiles hipotéticos de demanda, intervalos 15 min; sin valoración de exportaciones."],["Generación aprovechada directamente",fmt(r.scenario.tot.direct,2)+" kWh/mes"],["Compra de red después",fmt(r.remaining,2)+" kWh/mes"],["Generación limitada por inversor",fmt(r.scenario.tot.clipping,2)+" kWh/mes de recorte modelado"],["Escenario de almacenamiento",r.storage?r.storage.m.name+" (simulación virtual; conversión bidireccional aún por seleccionar)":"Sin baterías"]);
+  if(r.storage){var b=r.storage;rows.push(["Banco virtual",b.count+" módulos · "+fmt(b.nominal,2)+" kWh nominales · "+b.m.v+" V y "+b.ah+" Ah equivalentes ideales"],["Energía útil a carga completa",fmt(b.delivery,2)+" kWh"],["Autonomía teórica",fmt(b.autonomy,1)+" h a "+fmt(b.load,2)+" kW; capacidad real no garantizada"],["Descarga útil modelada",fmt(r.scenario.tot.discharge,2)+" kWh/mes"],["Costo de módulos batería",inverterPrice({price:b.price})+" sin IVA; referencia no sumada al presupuesto"],["Proveedor de batería",b.m.url],["Datos técnicos batería",b.m.spec],["Equipo de conversión adicional",r.costs[3]===null?"Pendiente de selección y cotización":money(r.costs[3])]);}
   rows.forEach(function(pair){var tr=element("tr");pair.forEach(function(v){tr.append(element("td","",v))});tbody.append(tr)});
   label("q-print-intro","Fecha: "+new Date().toLocaleDateString("es-MX")+". Proyecto: "+kinds[state.kind].name+". Información para un análisis preliminar.");
   label("q-print-source","Proveedor: SYSCOM. Referencia consultada: 04/12/2026. "+r.m.url+(r.m.spec?" · Ficha del fabricante: "+r.m.spec:""));
