@@ -54,6 +54,7 @@ function update(){
  $("solar-irr").textContent=result?num(1000*fraction,0)+" W/m²":"—";
  $("solar-power").textContent=result?num(result.power*.78*fraction,2)+" kW":"—";
  $("solar-energy").textContent=result?num(result.power*.78*integrated(time,scale),2)+" kWh":"—";
+ if(!result)$("solar-explanation").firstChild.textContent="Revisa los datos del cotizador para ver la curva de generación. ";
  if(result){$("solar-explanation").firstChild.textContent="Día idealizado (6–18 h): "+num(result.hsp,1)+" horas solares pico equivalen a "+num(result.hsp,1)+" kWh/m² de irradiación diaria. La energía diaria estimada es "+num(result.generation/30,2)+" kWh. No es una predicción meteorológica. ";}
 }
 function stop(){if(timer!==null){clearInterval(timer);timer=null;}play.textContent="▶ Reproducir día";play.setAttribute("aria-pressed","false");$("solar-fullplay").textContent="▶ Reproducir";}

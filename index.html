@@ -440,24 +440,24 @@ body.solar-lock{overflow:hidden}
     <div class="q-view" data-qstep="2" hidden>
       <div class="q-formgrid">
         <div class="q-field"><label for="q-kwh">Consumo mensual (kWh)</label><input id="q-kwh" type="number" min="1" max="1000000" step=".01" value="450" required><small>Escribe el dato de tu recibo de CFE si lo tienes.</small></div>
-        <div class="q-field"><label for="q-bill">Importe mensual del recibo (MXN, opcional)</label><input id="q-bill" type="number" min="0" step=".01" placeholder="Ej.: 1,400"><small>No se convierte automáticamente en una tarifa oficial.</small></div>
+        <div class="q-field"><label for="q-bill">Importe mensual del recibo (MXN, opcional)</label><input id="q-bill" type="number" min="0" step=".01" placeholder="Ej.: 1,400"><small>Si lo ingresas, el ahorro estimado se limita al importe de tu recibo.</small></div>
       </div>
       <div id="q-school" hidden>
         <p style="font-weight:700;margin:19px 0 6px;color:#0B1F3A">Inventario de aula demostrativa (editable)</p>
         <p class="q-description" style="margin:0">Equipos y valores hipotéticos para practicar, no provienen de mediciones de tu salón.</p>
         <div class="q-table-wrap"><table class="q-loadtable"><thead><tr><th>Equipo</th><th>Cantidad</th><th>Potencia W</th><th>Horas/día</th></tr></thead><tbody id="q-loadrows"></tbody></table></div>
-        <div class="q-formgrid" style="margin-top:10px"><div class="q-field"><label for="q-days">Días de uso al mes</label><input id="q-days" type="number" min="1" max="31" value="22"></div><div class="q-field"><label>Consumo calculado del inventario</label><strong id="q-inventory" style="color:#0B1F3A;padding:10px 0">— kWh/mes</strong></div></div>
+        <div class="q-formgrid" style="margin-top:10px"><div class="q-field"><label for="q-days">Días de uso al mes</label><input id="q-days" type="number" required min="1" max="31" value="22"></div><div class="q-field"><label>Consumo calculado del inventario</label><strong id="q-inventory" style="color:#0B1F3A;padding:10px 0">— kWh/mes</strong></div></div>
         <div class="q-tools"><button class="q-lightbtn" type="button" id="q-copyloads">Usar consumo del inventario</button></div>
       </div>
     </div>
     <div class="q-view" data-qstep="3" hidden>
       <div class="q-formgrid">
-        <div class="q-field"><label for="q-hsp">Horas solares pico (h/día)</label><input id="q-hsp" type="number" min="1" max="8" step=".1" value="5"><small>Valor ilustrativo editable; sustitúyelo por un dato local verificado.</small></div>
-        <div class="q-field"><label for="q-area">Área útil de techo (m²)</label><input id="q-area" type="number" min="0" max="100000" step=".1" value="45"></div>
+        <div class="q-field"><label for="q-hsp">Horas solares pico (h/día)</label><input id="q-hsp" type="number" required min="1" max="8" step=".1" value="5"><small>Valor ilustrativo editable; sustitúyelo por un dato local verificado.</small></div>
+        <div class="q-field"><label for="q-area">Área útil de techo (m²)</label><input id="q-area" type="number" required min="0" max="100000" step=".1" value="45"></div>
         <div class="q-field"><label for="q-target">Cobertura energética deseada</label><select id="q-target"><option value=".7">70%</option><option value=".85" selected>85%</option><option value="1">100%</option></select></div>
-        <div class="q-field"><label for="q-tariff">Costo de electricidad (MXN/kWh)</label><input id="q-tariff" type="number" min="0.01" step=".01" value="3.00"><small>Ejemplo didáctico: $3/kWh; no es una tarifa oficial.</small></div>
+        <div class="q-field"><label for="q-tariff">Costo de electricidad (MXN/kWh)</label><input id="q-tariff" type="number" required min="0.01" step=".01" value="3.00"><small>Ejemplo didáctico: $3/kWh; no es una tarifa oficial.</small></div>
         <div class="q-field"><label for="q-investment">Costo de instalación cotizado (MXN)</label><input id="q-investment" type="number" min="0.01" step=".01" placeholder="Pendiente de precios reales"><small>Déjalo vacío hasta contar con precios verificables.</small></div>
-        <div class="q-field"><label for="q-panelw">Potencia de módulo de referencia (W)</label><input id="q-panelw" type="number" min="1" max="1000" step="1" value="550"><small>550 W es solo referencia matemática, no un producto seleccionado.</small></div>
+        <div class="q-field"><label for="q-panelw">Potencia de módulo de referencia (W)</label><input id="q-panelw" type="number" required min="1" max="1000" step="1" value="550"><small>550 W es solo referencia matemática, no un producto seleccionado.</small></div>
       </div>
       <div class="q-note">Supuestos: 30 días/mes, factor global de rendimiento 0.78 y 2.4 m² por panel, solo para orientar el dimensionamiento. Deben comprobarse con los equipos y ubicación reales.</div>
     </div>
@@ -506,7 +506,7 @@ body.solar-lock{overflow:hidden}
         <div class="q-metric"><small>Recuperación simple</small><strong id="q-payback">Pendiente</strong></div>
         <div class="q-metric"><small>Horas solares pico</small><strong id="q-hspout">— h/día</strong></div>
       </div>
-      <div class="q-bars"><div class="q-bar-row"><span>Recibo actual</span><span class="q-bar-track"><i id="q-barconsumption"></i></span><span id="q-barconslabel">— kWh</span></div><div class="q-bar-row"><span>Generación FV</span><span class="q-bar-track"><i id="q-bargeneration"></i></span><span id="q-bargenlabel">— kWh</span></div></div>
+      <div class="q-bars"><div class="q-bar-row"><span>Consumo mensual</span><span class="q-bar-track"><i id="q-barconsumption"></i></span><span id="q-barconslabel">— kWh</span></div><div class="q-bar-row"><span>Generación FV</span><span class="q-bar-track"><i id="q-bargeneration"></i></span><span id="q-bargenlabel">— kWh</span></div></div>
       <p class="q-suggestion" id="q-recommend">Recomendación: sistema fotovoltaico interconectado preliminar, sujeto a la revisión del equipo real, espacio, ubicación y tarifas.</p>
     </div>
    </div>
@@ -544,7 +544,7 @@ body.solar-lock{overflow:hidden}
     <div class="chart"><h3>Curva I-V</h3><p>Corriente en función del voltaje.</p><div class="chart-wrap"><canvas id="iv"></canvas></div></div>
     <div class="chart"><h3>Curva P-V</h3><p>Potencia en función del voltaje.</p><div class="chart-wrap"><canvas id="pv"></canvas></div></div>
   </div>
-  <div class="notice"><strong>Modelo educativo:</strong> muestra tendencias físicas mediante relaciones simplificadas. No sustituye fichas técnicas, software especializado ni un proyecto ejecutivo.</div>
+  <div class="notice"><strong>Modelo educativo:</strong> considera solo la luz directa sobre la cara frontal. A partir de 90° de incidencia o con sombra total, la generación simulada es cero. No sustituye fichas técnicas, software especializado ni un proyecto ejecutivo.</div>
 </div>
 </section>
 
@@ -620,12 +620,12 @@ body.solar-lock{overflow:hidden}
 <script>
 const $=id=>document.getElementById(id), irr=$('irr'),ang=$('ang'),temp=$('temp'),shade=$('shade'),panel=$('panel'),motion=$('motion'),ctx=motion.getContext('2d'),pres=[...document.querySelectorAll('.preset')];let particles=[];
 const clamp=(v,a,b)=>Math.min(Math.max(v,a),b);const fmt=a=>a<.001?(a*1e6).toFixed(0)+' µA':a<1?(a*1000).toFixed(1)+' mA':a.toFixed(2)+' A';
-function model(){const G=+irr.value,A=+ang.value,T=+temp.value,S=+shade.value/100,inc=Math.max(0,Math.cos(A*Math.PI/180)),opt=clamp(inc*(1-S),0,1);let Isc=4.2*(G/1000)*opt*(1+.0005*(T-25)),Voc=22*(1-.0032*(T-25));Voc*=clamp(.76+.24*Math.log10(1+9*G*opt/1000),.30,1.04);if(opt<.03){Voc*=.52;Isc*=.18}Isc=Math.max(0,Isc);Voc=Math.max(0,Voc);const Vm=.8*Voc,Im=.91*Isc,P=Vm*Im;let state='Óptimo';if(S>.45||A>120)state='Muy limitado';else if(A>55||S>.15||T>50)state='Parcial';return{G,A,T,S,inc,opt,Isc,Voc,Vm,Im,P,state}}
+function model(){const G=+irr.value,A=+ang.value,T=+temp.value,S=+shade.value/100,inc=A>=90?0:Math.cos(A*Math.PI/180),opt=clamp(inc*(1-S),0,1);let Isc=4.2*(G/1000)*opt*(1+.0005*(T-25)),Voc=22*(1-.0032*(T-25));Voc*=Math.log1p(999*G*opt/1000)/Math.log(1000);Isc=Math.max(0,Isc);Voc=Math.max(0,Voc);const Vm=Voc*Math.pow(1/9,1/8),Im=Isc*8/9,P=Vm*Im;let state='Óptimo';if(opt===0)state='Sin luz directa';else if(S>.45)state='Muy limitado';else if(A>55||S>.15||T>50)state='Parcial';return{G,A,T,S,inc,opt,Isc,Voc,Vm,Im,P,state}}
 function rays(m){const box=$('rays');box.innerHTML='';const n=Math.round(7+m.G/1100*5);for(let i=0;i<n;i++){const r=document.createElement('div');r.className='ray';const sp=-26+52*(i/(n-1||1));r.style.transform=`rotate(${sp}deg) scaleY(${.35+.9*m.inc})`;r.style.opacity=.14+.78*m.opt;box.appendChild(r)}}
 function resize(){const r=motion.getBoundingClientRect(),d=window.devicePixelRatio||1;motion.width=r.width*d;motion.height=r.height*d;ctx.setTransform(d,0,0,d,0,0)}
-function reset(m){particles=[];const r=motion.getBoundingClientRect(),n=Math.round(clamp(10+38*m.opt,0,48));for(let i=0;i<n;i++)particles.push({x:r.width*.44+Math.random()*r.width*.18,y:r.height*.55+Math.random()*55,s:.5+Math.random()*1.3,a:.35+Math.random()*.55})}
+function reset(m){particles=[];const r=motion.getBoundingClientRect(),n=Math.round(48*m.opt);for(let i=0;i<n;i++)particles.push({x:r.width*.44+Math.random()*r.width*.18,y:r.height*.55+Math.random()*55,s:.5+Math.random()*1.3,a:.35+Math.random()*.55})}
 function loop(){const m=model(),r=motion.getBoundingClientRect();ctx.clearRect(0,0,r.width,r.height);particles.forEach(p=>{p.x+=p.s*(.5+m.opt);p.y-=p.s*.28;if(p.x>r.width*.78||p.y<r.height*.28){p.x=r.width*.44+Math.random()*70;p.y=r.height*.57+Math.random()*50}ctx.beginPath();ctx.fillStyle=`rgba(88,191,255,${p.a})`;ctx.shadowBlur=10;ctx.shadowColor='rgba(88,191,255,.55)';ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill()});requestAnimationFrame(loop)}
-function chart(c,type,m){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(300,r.width*d);c.height=Math.max(220,r.height*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);const W=r.width,H=r.height,p={l:45,r:13,t:15,b:34},pw=W-p.l-p.r,ph=H-p.t-p.b;x.clearRect(0,0,W,H);x.strokeStyle='rgba(255,255,255,.07)';for(let i=0;i<=5;i++){let y=p.t+ph*i/5;x.beginPath();x.moveTo(p.l,y);x.lineTo(W-p.r,y);x.stroke();let xx=p.l+pw*i/5;x.beginPath();x.moveTo(xx,p.t);x.lineTo(xx,H-p.b);x.stroke()}const xmax=Math.max(1,m.Voc),ymax=type==='iv'?Math.max(.2,m.Isc*1.18):Math.max(1,m.P*1.18);x.strokeStyle=type==='iv'?'#3F95DD':'#F5A623';x.lineWidth=3;x.beginPath();for(let i=0;i<=100;i++){const v=xmax*i/100,rr=v/xmax,cur=i===100?0:m.Isc*Math.max(0,1-Math.pow(rr,8)),yy=type==='iv'?cur:v*cur,px=p.l+v/xmax*pw,py=p.t+ph-yy/ymax*ph;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.fillStyle='#90A9BE';x.font='11px Arial';x.textAlign='center';x.fillText('Voltaje (V)',p.l+pw/2,H-8)}
+function chart(c,type,m){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=Math.max(300,r.width*d);c.height=Math.max(220,r.height*d);const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);const W=r.width,H=r.height,p={l:45,r:13,t:15,b:34},pw=W-p.l-p.r,ph=H-p.t-p.b;x.clearRect(0,0,W,H);x.strokeStyle='rgba(255,255,255,.07)';for(let i=0;i<=5;i++){let y=p.t+ph*i/5;x.beginPath();x.moveTo(p.l,y);x.lineTo(W-p.r,y);x.stroke();let xx=p.l+pw*i/5;x.beginPath();x.moveTo(xx,p.t);x.lineTo(xx,H-p.b);x.stroke()}const xmax=Math.max(1,m.Voc),ymax=type==='iv'?Math.max(.2,m.Isc*1.18):Math.max(1,m.P*1.18);x.strokeStyle=type==='iv'?'#3F95DD':'#F5A623';x.lineWidth=3;x.beginPath();for(let i=0;i<=100;i++){const rr=i/100,v=m.Voc*rr,cur=i===100?0:m.Isc*Math.max(0,1-Math.pow(rr,8)),yy=type==='iv'?cur:v*cur,px=p.l+v/xmax*pw,py=p.t+ph-yy/ymax*ph;i?x.lineTo(px,py):x.moveTo(px,py)}x.stroke();x.fillStyle='#90A9BE';x.font='11px Arial';x.textAlign='center';x.fillText('Voltaje (V)',p.l+pw/2,H-8)}
 function update(){const m=model();$('irrVal').textContent=m.G+' W/m²';$('angVal').textContent=m.A+'°';$('tempVal').textContent=m.T+' °C';$('shadeVal').textContent=Math.round(m.S*100)+'%';$('voc').textContent=m.Voc.toFixed(2)+' V';$('isc').textContent=fmt(m.Isc);$('pmax').textContent=m.P.toFixed(1)+' W';$('factor').textContent=(m.inc*100).toFixed(0)+'%';$('meter').textContent=m.Vm.toFixed(2);$('oIrr').textContent=m.G+' W/m²';$('oState').textContent=m.state;panel.style.transform=`rotateX(${24+m.A}deg) rotateZ(-4deg)`;panel.style.setProperty('--light',String(.48+.75*m.opt));panel.style.setProperty('--shade',String(m.S*100)+'%');pres.forEach(b=>{const active=+b.dataset.a===m.A&&+b.dataset.s===Math.round(m.S*100)&&+b.dataset.i===m.G&&+b.dataset.t===m.T;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});rays(m);reset(m);chart($('iv'),'iv',m);chart($('pv'),'pv',m)}
 [irr,ang,temp,shade].forEach(e=>e.addEventListener('input',update));pres.forEach(b=>b.addEventListener('click',()=>{ang.value=b.dataset.a;shade.value=b.dataset.s;irr.value=b.dataset.i;temp.value=b.dataset.t;update()}));window.addEventListener('resize',()=>{resize();update()});resize();update();loop();
 </script>
@@ -660,13 +660,15 @@ aula:{kwh:310.46,area:60,hsp:5,name:"Aula escolar",tip:"Este ejemplo de aula es 
 };
 var sampleLoads=[["Luminarias LED",12,18,6],["Minisplit",1,1200,6],["Proyector",1,180,4],["Computadoras",20,60,4],["Router",1,12,8]];
 function fmt(v,dec){return Number(v).toLocaleString("es-MX",{maximumFractionDigits:dec===undefined?1:dec,minimumFractionDigits:0})}
-function money(v){return "$"+Math.round(v).toLocaleString("es-MX")+" MXN"}
+function money(v){return "$"+fmt(v,2)+" MXN"}
 function num(id){return Number(qs(id).value)}
 function label(id,value){qs(id).textContent=value}
 function setKind(kind){
  state.kind=kind;state.dataMode="demo";
  document.querySelectorAll("[data-qkind]").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.qkind===kind))});
- var d=kinds[kind];qs("q-kwh").value=d.kwh;qs("q-area").value=d.area;qs("q-hsp").value=d.hsp;qs("q-bill").value="";qs("q-investment").value="";
+ var d=kinds[kind];qs("q-target").value=".85";qs("q-panelw").value=550;qs("q-tariff").value="3.00";
+ qs("q-days").value=22;renderLoads();
+ qs("q-kwh").value=kind==="aula"?inventoryKwh().toFixed(2):d.kwh;qs("q-area").value=d.area;qs("q-hsp").value=d.hsp;qs("q-bill").value="";qs("q-investment").value="";
  qs("q-school").hidden=kind!=="aula";
  qs("q-scene").dataset.kind=kind;
  label("q-scene-caption",d.name+" · demostración 3D");
@@ -678,29 +680,47 @@ function renderLoads(){
  var body=qs("q-loadrows");
  body.innerHTML="";
  sampleLoads.forEach(function(r,i){var tr=document.createElement("tr"),head=document.createElement("td");head.textContent=r[0];tr.appendChild(head);
-  [1,2,3].forEach(function(j){var td=document.createElement("td"),inp=document.createElement("input");inp.type="number";inp.min="0";inp.step=j===3?"0.5":"1";inp.value=r[j];inp.setAttribute("aria-label",r[0]+", "+["","cantidad","potencia en W","horas al día"][j]);inp.dataset.row=String(i);inp.dataset.col=String(j);inp.addEventListener("input",renderInventory);td.appendChild(inp);tr.appendChild(td)});body.appendChild(tr)});
+  [1,2,3].forEach(function(j){var td=document.createElement("td"),inp=document.createElement("input");inp.type="number";inp.min="0";inp.required=true;inp.step=j===1?"1":"any";if(j===3)inp.max="24";inp.value=r[j];inp.setAttribute("aria-label",r[0]+", "+["","cantidad","potencia en W","horas al día"][j]);inp.dataset.row=String(i);inp.dataset.col=String(j);inp.addEventListener("input",function(){renderInventory();refresh()});td.appendChild(inp);tr.appendChild(td)});body.appendChild(tr)});
  renderInventory();
 }
 function inventoryKwh(){
- var total=0,days=num("q-days");
- document.querySelectorAll("#q-loadrows input").forEach(function(input){var row=Number(input.dataset.row),col=Number(input.dataset.col);sampleLoads[row][col]=Math.max(0,Number(input.value)||0)});
- sampleLoads.forEach(function(r){total+=r[1]*r[2]*r[3]*days/1000});
- return total;
+ var days=qs("q-days");
+ if(!days.validity.valid)return null;
+ var total=0;
+ for(var row of qs("q-loadrows").rows){
+  var inputs=Array.from(row.querySelectorAll("input"));
+  if(inputs.some(function(input){return !input.validity.valid}))return null;
+  var [count,watts,hours]=inputs.map(function(input){return input.valueAsNumber});
+  total+=count*watts*hours*days.valueAsNumber/1000;
+ }
+ return Number.isFinite(total)?total:null;
 }
-function renderInventory(){label("q-inventory",fmt(inventoryKwh(),2)+" kWh/mes")}
+function renderInventory(){
+ var total=inventoryKwh();
+ label("q-inventory",total===null?"—":fmt(total,2)+" kWh/mes");
+ var input=qs("q-kwh"),rounded=total===null?0:Number(total.toFixed(2));
+ var usable=rounded>=Number(input.min)&&rounded<=Number(input.max);
+ qs("q-copyloads").disabled=!usable;
+ if(total!==null&&!usable)label("q-inventory",fmt(total,2)+" kWh/mes · fuera del rango de consumo permitido");
+}
+function invalidField(scope){
+ return Array.from(scope.querySelectorAll("input")).find(function(input){
+  return (state.kind==="aula"||!input.closest("#q-school"))&&!input.validity.valid;
+ });
+}
+function fieldMessage(field){
+ var name=field.getAttribute("aria-label")||field.labels[0].textContent;
+ if(field.validity.badInput||field.validity.valueMissing)return name+" requiere un número.";
+ if(field.validity.stepMismatch)return name+" admite incrementos de "+(field.step||"1")+".";
+ if(field.min!==""&&field.max!=="")return name+" debe estar entre "+field.min+" y "+field.max+".";
+ return name+" debe ser de al menos "+field.min+(field.step==="1"?" y entero.":".");
+}
 function valid(){
- var kwh=num("q-kwh"),hsp=num("q-hsp"),area=num("q-area"),pw=num("q-panelw"),rate=num("q-tariff"),bill=qs("q-bill").value,inv=qs("q-investment").value;
- var errmsg="";
- if(!Number.isFinite(kwh)||kwh<=0)errmsg="El consumo debe ser mayor que cero.";
- else if(!Number.isFinite(hsp)||hsp<1||hsp>8)errmsg="Las horas solares pico deben estar entre 1 y 8.";
- else if(!Number.isFinite(area)||area<0)errmsg="El área disponible debe ser mayor o igual a cero.";
- else if(!Number.isFinite(pw)||pw<=0||pw>1000)errmsg="La potencia del panel debe estar entre 1 y 1000 W.";
- else if(qs("q-tariff").value.trim()&&!Number.isFinite(rate))errmsg="Verifica el precio de electricidad.";
- else if(rate<0)errmsg="El precio de electricidad no puede ser negativo.";
- else if(inv&&(!Number.isFinite(Number(inv))||Number(inv)<=0))errmsg="El monto de inversión debe ser mayor que cero o quedar vacío.";
- else if(bill&&(!Number.isFinite(Number(bill))||Number(bill)<0))errmsg="El importe del recibo debe ser positivo o quedar vacío.";
- var alert=qs("q-error");alert.hidden=!errmsg;alert.textContent=errmsg;
- return !errmsg;
+ var field=invalidField(qs("q-form"));
+ var visible=invalidField(document.querySelector('[data-qstep="'+state.step+'"]'));
+ var alert=qs("q-error");
+ alert.hidden=!visible;alert.textContent=visible?fieldMessage(visible):"";
+ return !field;
 }
 function calculate(){
  if(!valid())return null;
@@ -712,22 +732,29 @@ function calculate(){
  var power=count*pw/1000;
  var generation=power*hsp*days*pr;
  var covered=Math.min(kwh,generation);
- var savings=covered*Math.max(0,num("q-tariff"));
+ var bill=qs("q-bill").value===""?null:num("q-bill");
+ var savings=covered*num("q-tariff");
+ if(bill!==null)savings=Math.min(savings,bill);
  var investment=qs("q-investment").value.trim()?Number(qs("q-investment").value):null;
  var years=investment!==null&&savings>0?investment/(savings*12):null;
- return {kwh:kwh,hsp:hsp,area:area,pw:pw,target:target,needed:needed,maxFit:maxFit,count:count,power:power,generation:generation,covered:covered,savings:savings,investment:investment,years:years,bill:qs("q-bill").value.trim()?Number(qs("q-bill").value):null,rate:num("q-tariff")};
+ return {kwh:kwh,hsp:hsp,area:area,pw:pw,target:target,needed:needed,maxFit:maxFit,count:count,power:power,generation:generation,covered:covered,savings:savings,investment:investment,years:years,bill:bill,rate:num("q-tariff")};
 }
 function refresh(){
  var r=calculate();
  window.dispatchEvent(new CustomEvent("solar:quote",{detail:{kind:state.kind,result:r}}));
- if(!r){["q-panelsout","q-kwpout","q-generation","q-coverout","q-investout","q-saving","q-payback"].forEach(function(id){label(id,"—")});qs("q-panels").innerHTML="";return}
+ qs("q-print").disabled=!r;
+ if(!r){
+  label("q-summary","Completa los campos para ver la propuesta.");
+  label("q-recommend","Revisa los datos para actualizar la estimación.");
+  qs("q-barconsumption").style.width=qs("q-bargeneration").style.width="0%";
+  ["q-barconslabel","q-bargenlabel","q-hspout","q-panelsout","q-kwpout","q-generation","q-coverout","q-investout","q-saving","q-payback"].forEach(function(id){label(id,"—")});qs("q-panels").innerHTML="";return}
  label("q-panelsout",fmt(r.count,0)+(r.count<r.needed?" / "+r.needed+" necesarios":""));
  label("q-kwpout",fmt(r.power,2)+" kWp");
  label("q-generation",fmt(r.generation,1)+" kWh");
- label("q-coverout",fmt(r.generation/r.kwh*100,0)+"%");
+ label("q-coverout",fmt(r.covered/r.kwh*100,0)+"%");
  label("q-investout",r.investment===null?"Pendiente":money(r.investment));
  label("q-saving",money(r.savings));
- label("q-payback",r.years===null?"Pendiente":fmt(r.years,1)+" años");
+ label("q-payback",r.years===null?(r.investment===null?"Pendiente":"Sin recuperación"):fmt(r.years,1)+" años");
  label("q-hspout",fmt(r.hsp,1)+" h/día");
  var max=Math.max(1,r.kwh,r.generation);
  qs("q-barconsumption").style.width=Math.min(100,100*r.kwh/max)+"%";
@@ -735,10 +762,11 @@ function refresh(){
  label("q-barconslabel",fmt(r.kwh,0)+" kWh");
  label("q-bargenlabel",fmt(r.generation,0)+" kWh");
  var warning=r.count<r.needed?"El área limita la cantidad de paneles: harían falta "+r.needed+" con el objetivo actual y caben "+r.maxFit+" según el supuesto de espacio. ":"";
- var rec="Propuesta preliminar: arreglo de "+r.count+" módulos de referencia ("+fmt(r.power,2)+" kWp). "+warning+"La selección de inversor y posible batería sigue pendiente de fichas técnicas y condiciones de conexión.";
+ var excess=r.generation>r.kwh?" La generación supera el consumo mensual en "+fmt(r.generation-r.kwh,2)+" kWh. El cálculo de ahorro excluye ese excedente.":"";
+ var rec="Propuesta preliminar: arreglo de "+r.count+" módulos de referencia ("+fmt(r.power,2)+" kWp). "+warning+"La selección de inversor y posible batería sigue pendiente de fichas técnicas y condiciones de conexión."+excess;
  label("q-recommend",rec);
  label("q-summary",rec+" Se estima que generaría "+fmt(r.generation,0)+" kWh/mes, frente a "+fmt(r.kwh,0)+" kWh/mes de consumo. "+
- (r.investment===null?"La inversión y la recuperación no se estiman hasta ingresar un costo real.":"La recuperación simple sería de "+fmt(r.years,1)+" años bajo el precio de electricidad seleccionado."));
+ (r.investment===null?"La inversión y la recuperación no se estiman hasta ingresar un costo real.":r.years===null?"Con ahorro cero no se recupera la inversión en este escenario.":"La recuperación simple sería de "+fmt(r.years,1)+" años bajo el precio de electricidad seleccionado."));
  qs("q-panels").innerHTML="";
  var tiles=Math.min(r.count,12);
  for(var i=0;i<tiles;i++){var tile=document.createElement("i");tile.className="q-solar";tile.title="Representación de un módulo de referencia";qs("q-panels").appendChild(tile)}
@@ -758,7 +786,7 @@ function step(n){
  refresh();
 }
 document.querySelectorAll("[data-qkind]").forEach(function(b){b.addEventListener("click",function(){setKind(b.dataset.qkind)})});
-qs("q-next").addEventListener("click",function(){step(state.step===4?1:state.step+1)});
+qs("q-next").addEventListener("click",function(){var field=invalidField(document.querySelector('[data-qstep="'+state.step+'"]'));if(field){field.focus();field.reportValidity();return}step(state.step===4?1:state.step+1)});
 qs("q-back").addEventListener("click",function(){step(state.step-1)});
 ["q-kwh","q-bill","q-hsp","q-area","q-target","q-tariff","q-investment","q-panelw","q-days"].forEach(function(id){qs(id).addEventListener("input",function(){if(id==="q-days")renderInventory();refresh()});qs(id).addEventListener("change",refresh)});
 qs("q-copyloads").addEventListener("click",function(){qs("q-kwh").value=inventoryKwh().toFixed(2);refresh();say("Usamos el consumo calculado del ejemplo de aula. Ajusta las potencias para representar tu salón real.")});
@@ -769,13 +797,13 @@ scene.addEventListener("pointermove",function(e){if(!active)return;state.angle=M
 scene.addEventListener("pointerup",function(){active=false});scene.addEventListener("pointercancel",function(){active=false});
 qs("q-print").addEventListener("click",function(){var r=calculate();if(!r)return;
  var tbody=qs("q-print-body");tbody.innerHTML="";
- var rows=[["Tipo de proyecto",kinds[state.kind].name],["Consumo mensual",fmt(r.kwh,2)+" kWh"],["Horas solares pico",fmt(r.hsp,1)+" h/día"],["Área útil estimada",fmt(r.area,1)+" m²"],["Potencia del módulo de referencia",fmt(r.pw,0)+" W"],["Cantidad propuesta",fmt(r.count,0)+" paneles"],["Potencia del arreglo",fmt(r.power,2)+" kWp"],["Generación estimada",fmt(r.generation,1)+" kWh/mes"],["Cobertura",fmt(r.generation/r.kwh*100,0)+" %"],["Costo de electricidad ingresado",money(r.rate)+"/kWh"],["Ahorro potencial mensual",money(r.savings)],["Inversión",r.investment===null?"Pendiente de equipos/precios reales":money(r.investment)],["Recuperación simple",r.years===null?"Pendiente":fmt(r.years,1)+" años"]];
+ var rows=[["Tipo de proyecto",kinds[state.kind].name],["Consumo mensual",fmt(r.kwh,2)+" kWh"],["Horas solares pico",fmt(r.hsp,1)+" h/día"],["Área útil estimada",fmt(r.area,1)+" m²"],["Potencia del módulo de referencia",fmt(r.pw,0)+" W"],["Cantidad propuesta",fmt(r.count,0)+" paneles"],["Potencia del arreglo",fmt(r.power,2)+" kWp"],["Generación estimada",fmt(r.generation,1)+" kWh/mes"],["Cobertura",fmt(r.covered/r.kwh*100,0)+" %"],["Costo de electricidad ingresado",money(r.rate)+"/kWh"],["Importe mensual del recibo",r.bill===null?"Sin capturar":money(r.bill)],["Ahorro potencial mensual",money(r.savings)],["Inversión",r.investment===null?"Pendiente de equipos/precios reales":money(r.investment)],["Recuperación simple",r.years===null?(r.investment===null?"Pendiente":"Sin recuperación"):fmt(r.years,1)+" años"]];
  rows.forEach(function(pair){var tr=document.createElement("tr");pair.forEach(function(v){var td=document.createElement("td");td.textContent=v;tr.appendChild(td)});tbody.appendChild(tr)});
  label("q-print-intro","Fecha: "+new Date().toLocaleDateString("es-MX")+". Proyecto: "+kinds[state.kind].name+". Información para un análisis preliminar.");
  label("q-print-note",qs("q-recommend").textContent);
  window.print();
 });
-renderLoads();setKind("casa");step(1);rotate();
+setKind("casa");step(1);rotate();
 })();
 </script>
 
