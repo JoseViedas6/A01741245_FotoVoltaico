@@ -712,6 +712,46 @@ body.quote-view #cotizador .q-guided{grid-template-columns:minmax(0,1.34fr) minm
 #cotizador .q-mobile-preview .q-preview-switch button{padding:8px 5px;font-size:10px}
 #cotizador .q-impact .q-preview-picture,#cotizador .q-impact .q-preview-switch,#cotizador .q-impact .q-preview-note{display:none}}
 @media(max-width:350px){body.quote-view #cotizador .q-mobile-preview{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr)}}
+
+/* La vista fija termina al acabar el formulario. */
+body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspace workspace" "scene scene" "results results"}
+#cotizador .q-guided-workspace{grid-area:workspace;display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,1fr);grid-template-areas:"form impact";align-items:start;gap:18px;min-width:0}
+@media(max-width:850px){body.quote-view #cotizador .q-guided{grid-template-areas:"guide" "workspace" "scene" "results"}#cotizador .q-guided-workspace{grid-template-columns:minmax(0,1fr);grid-template-areas:"form" "impact";gap:12px}}
+#cotizador .q-battery-impact{border:1px solid #cddfee;border-radius:18px;background:linear-gradient(145deg,#f4f7fa,#e8f2fa);padding:17px;margin:14px 0;color:#0B1F3A}
+#cotizador .q-battery-impact .q-battery-kicker{color:#2473B8;font-size:10px;letter-spacing:.09em;font-weight:700;text-transform:uppercase}
+#cotizador .q-battery-impact h5{font:700 17px/1.35 Montserrat,sans-serif;margin:5px 0 10px;color:#0B1F3A}
+#cotizador .q-battery-impact .q-storage-visual{padding:12px 0;margin:0;background:none;align-items:center}
+#cotizador .q-battery-impact .q-storage-icon{background:#fff}
+#cotizador .q-battery-impact .q-store-duration{font:800 clamp(23px,3vw,33px)/1.2 Montserrat,sans-serif;letter-spacing:-.025em;color:#0B1F3A}
+#cotizador .q-store-charge-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:600;margin-top:12px}
+#cotizador .q-store-charge-row output{background:#0B1F3A;color:#fff;border-radius:9px;padding:4px 8px}
+#cotizador .q-battery-impact input[type=range]{display:block;width:100%;accent-color:#2473B8;margin:8px 0 1px;cursor:pointer;padding:0;height:24px;min-height:0;box-shadow:none}
+#cotizador .q-store-ticks{display:flex;justify-content:space-between;color:#52687e;font-size:10px}
+#cotizador .q-store-goal{padding:10px 12px;background:#fff;border:1px solid #dbe6ef;border-radius:12px;margin-top:13px}
+#cotizador .q-store-goal strong{display:block;font-size:12px;color:#0B1F3A}
+#cotizador .q-store-track{height:9px;border-radius:99px;background:#e2e8f0;margin:8px 0;overflow:hidden}
+#cotizador .q-store-track i{display:block;width:0;height:100%;background:#16866B;border-radius:99px;transition:width .2s}
+#cotizador .q-store-goal[data-met=false] .q-store-track i{background:#F5A623}
+#cotizador .q-battery-impact p{font-size:12px;line-height:1.55;color:#385470;margin:5px 0}
+#cotizador .q-store-day{margin-top:12px;border-top:1px solid #cddfee;padding-top:10px}
+#cotizador .q-store-day b{color:#0B1F3A}
+#cotizador .q-store-link,#cotizador .cs-cost-action{display:block;width:100%;font:600 12px Poppins,sans-serif;background:#0B1F3A;color:#fff;border:0;border-radius:10px;padding:10px 12px;margin-top:10px;cursor:pointer}
+#cotizador .q-store-link:hover,#cotizador .cs-cost-action:hover{background:#2473B8}
+#cotizador .q-battery-impact .q-store-caution{font-size:10.5px;color:#536578;margin-top:9px}
+#cotizador .q-battery-impact .q-store-power{font-weight:600;color:#8c4309}
+#cotizador .cs-benefits{border:1px solid #dbe6ef;background:#f4f7fa;border-radius:15px;padding:14px;margin:14px 0}
+#cotizador .cs-benefits h5{margin:0 0 10px}
+#cotizador .cs-benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#cotizador .cs-benefit-grid>div{background:white;border:1px solid #e0e9f0;border-radius:11px;padding:11px;min-width:0}
+#cotizador .cs-benefit-grid small{display:block;color:#52687e;font-size:11px;line-height:1.35}
+#cotizador .cs-benefit-grid strong{display:block;font:700 19px/1.3 Montserrat,sans-serif;margin:5px 0;color:#0B1F3A;overflow-wrap:anywhere}
+#cotizador .cs-benefit-grid p,#cotizador .cs-benefits>p{font-size:11px;line-height:1.55;margin:4px 0;color:#385470}
+#cotizador .cs-benefits>p{margin-top:10px}
+#cotizador .cs-pending{background:#fff7e8;border:1px solid #f0d6a4;border-radius:12px;padding:12px;margin:10px 0;font-size:12px;color:#385470}
+#cotizador .cs-pending strong{color:#0B1F3A}#cotizador .cs-pending ul{padding-left:20px;margin:6px 0}
+#cotizador .cs-pending[hidden]{display:none!important}
+@media(max-width:480px){#cotizador .q-battery-impact{padding:12px}#cotizador .q-battery-impact .q-storage-visual{gap:10px}#cotizador .cs-benefit-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#cotizador .q-store-track i{transition:none}}
 </style></head>
 <body>
 <header class="topbar">
@@ -763,7 +803,7 @@ body.quote-view #cotizador .q-guided{grid-template-columns:minmax(0,1.34fr) minm
   <a class="solar-back" href="#inicio">← Volver al inicio</a><div class="section-head"><div class="eyebrow">Herramienta de precotización · A01741245</div><h2 id="q-heading">Calcula tu sistema solar con Helio.</h2><p>Elige un inmueble, captura tu consumo y observa el antes y después de una propuesta solar preliminar adaptada a tus parámetros.</p></div>
   <div class="q-layout q-guided">
    <div class="q-guide-top"><div class="q-guide-label"><span>RECORRIDO GUIADO</span><strong>Una decisión a la vez</strong></div><div class="q-guide-modes" role="group" aria-label="Nivel de información"><button type="button" id="q-mode-client" aria-pressed="true">Vista cliente</button><button type="button" id="q-mode-tech" aria-pressed="false">Vista técnica</button></div></div>
-   <div class="q-card" id="q-form" tabindex="-1">
+   <div class="q-guided-workspace"><div class="q-card" id="q-form" tabindex="-1">
     <div class="q-topline"><strong id="q-stepname" style="font-size:13px;color:#0B1F3A">Paso 1 de 4</strong><span class="q-status">Tus datos se procesan en este navegador</span></div>
     <div class="q-progress" aria-hidden="true"><span id="q-progressfill"></span></div>
     <h3 id="q-steptitle" class="q-steps-heading">¿Dónde instalarías los paneles?</h3>
@@ -870,11 +910,22 @@ body.quote-view #cotizador .q-guided{grid-template-columns:minmax(0,1.34fr) minm
         <div class="q-field"><label for="q-storage">Escenario de almacenamiento</label><select id="q-storage"><option value="none">Sin baterías · sistema de red</option><option value="alp">Growatt ALP 5.0L-E2-US · 5.12 kWh</option><option value="ritar">EPCOM Power Line RES20010K · 10.24 kWh</option></select></div>
         <div id="st-bank-fields" hidden>
           <div class="q-formgrid">
-            <div class="q-field"><label for="q-batt-load">Carga prioritaria hipotética (kW)</label><input id="q-batt-load" type="number" required min=".1" max="10" step=".1" value=".5"><small>Potencia constante de un ejemplo educativo.</small></div>
-            <div class="q-field"><label for="q-batt-hours">Autonomía que quieres explorar (h)</label><input id="q-batt-hours" type="number" required min="1" max="24" step=".5" value="4"></div>
+            <div class="q-field"><label for="q-batt-load">Potencia de los equipos que quieres mantener (kW)</label><input id="q-batt-load" type="number" required min=".1" max="10" step=".1" value=".5"><small>Ejemplo: equipos que en conjunto usan 500 W equivalen a 0.5 kW. Se supone un consumo constante.</small></div>
+            <div class="q-field"><label for="q-batt-hours">¿Cuántas horas quieres cubrir?</label><input id="q-batt-hours" type="number" required min="1" max="24" step=".5" value="4"></div>
           </div>
           <div id="st-bank-info" aria-live="polite">
-            <div class="q-storage-visual"><div class="q-storage-icon" aria-hidden="true"><i id="q-store-fill"></i></div><div><span>CAPACIDAD ÚTIL A CARGA COMPLETA</span><strong id="q-store-text">—</strong><p id="q-store-impact"></p></div></div>
+            <section class="q-battery-impact" aria-labelledby="q-store-heading">
+              <span class="q-battery-kicker">El beneficio en tu día a día</span>
+              <h5 id="q-store-heading">¿Cuánto tiempo podría durar la energía guardada?</h5>
+              <div class="q-storage-visual"><div class="q-storage-icon" aria-hidden="true"><i id="q-store-fill"></i></div><div><span>TIEMPO ESTIMADO CON ESTA CARGA</span><strong class="q-store-duration" id="q-store-duration">—</strong><p id="q-store-impact"></p><p id="q-store-text"></p></div></div>
+              <div class="q-store-charge-row"><label for="q-store-charge">Prueba otro nivel de carga útil</label><output id="q-store-percent" for="q-store-charge">100%</output></div>
+              <input type="range" id="q-store-charge" min="0" max="100" step="5" value="100" aria-describedby="q-store-impact">
+              <div class="q-store-ticks" aria-hidden="true"><span>Vacía · 0%</span><span>50%</span><span>Llena · 100%</span></div>
+              <div class="q-store-goal" id="q-store-goal"><strong id="q-store-goal-title">Tu meta de tiempo</strong><div class="q-store-track" aria-hidden="true"><i id="q-store-goal-fill"></i></div><p id="q-store-goal-note"></p></div>
+              <p class="q-store-power" id="q-store-power" hidden></p>
+              <div class="q-store-day"><p>En tu simulación, la batería aporta <b id="q-store-daily">—</b> al consumo por día, en promedio. Se recarga cuando hay excedentes solares.</p><button class="q-store-link" id="q-store-night" type="button">Ver qué ocurre a las 9 de la noche →</button></div>
+              <p class="q-store-caution">Ejemplo de uso continuo sin recarga. El porcentaje corresponde a energía útil, no a la carga nominal. No garantiza respaldo en un apagón; falta confirmar los equipos de conversión y sus límites reales.</p>
+            </section>
             <details data-technical><summary>Ver capacidad y equivalente académico del banco</summary><div class="st-bank-chips" id="st-bank-specs"></div>
             <div class="qe-grid">
               <div class="qe-stat"><small>Energía de carga prioritaria deseada</small><strong id="st-bank-need">—</strong></div>
@@ -945,7 +996,13 @@ body.quote-view #cotizador .q-guided{grid-template-columns:minmax(0,1.34fr) minm
           <div class="cs-saving"><small>Tu ahorro estimado / mes</small><strong id="cs-savings">—</strong></div>
          </div>
          <div class="cs-progress"><div><strong id="cs-coverage">—</strong><span>menos electricidad comprada a la red</span></div><div class="cs-track"><i id="cs-coverage-fill"></i></div><p id="cs-energy"></p></div>
-         <h5>¿Qué incluye tu propuesta?</h5>
+         <section class="cs-benefits" aria-labelledby="cs-benefits-title"><h5 id="cs-benefits-title">Así cambiaría tu día a día</h5><div class="cs-benefit-grid">
+            <div><small>Electricidad que dejarías de comprar al mes</small><strong id="cs-impact-grid">—</strong><p id="cs-impact-grid-note"></p></div>
+            <div><small>Ahorro estimado al año</small><strong id="cs-impact-year">—</strong><p>Con el consumo y tarifa que ingresaste.</p></div>
+            <div><small id="cs-impact-battery-label">Tiempo de uso con batería llena</small><strong id="cs-impact-battery">—</strong><p id="cs-impact-battery-note"></p></div>
+            <div><small>Energía solar aprovechada por día</small><strong id="cs-impact-daily">—</strong><p id="cs-impact-daily-note"></p></div>
+          </div><p>Resultados estimados en un perfil horario de ejemplo, no mediciones ni beneficios garantizados.</p><button class="q-store-link" id="cs-impact-explore" type="button">Explorar mi inmueble en 24 horas →</button></section>
+          <h5>¿Qué incluye tu propuesta?</h5>
          <div class="cs-offer">
           <div><span class="cs-number">01</span><div><strong>Paneles solares</strong><p id="cs-panels"></p></div></div>
           <div><span class="cs-number">02</span><div><strong>Conversión de energía</strong><p id="cs-inverter"></p></div></div>
@@ -954,7 +1011,7 @@ body.quote-view #cotizador .q-guided{grid-template-columns:minmax(0,1.34fr) minm
          </div>
          <h5>¿Cuánto costaría?</h5>
          <dl class="cs-cost"><div><dt>Paneles (con IVA supuesto)</dt><dd id="cs-panelcost">—</dd></div><div><dt>Subtotal con los demás costos capturados</dt><dd id="cs-known">—</dd></div><div><dt>Inversión completa estimada</dt><dd id="cs-total">—</dd></div><div><dt>Ahorro potencial al año</dt><dd id="cs-annual">—</dd></div><div><dt>Tiempo aproximado para recuperar el gasto</dt><dd id="cs-payback">—</dd></div></dl>
-         <p id="cs-budgetnote" class="cs-note"></p>
+         <p id="cs-budgetnote" class="cs-note"></p><div class="cs-pending" id="cs-pending" hidden><strong>¿Qué falta para calcular el total?</strong><ul id="cs-pending-list"></ul><button type="button" class="cs-cost-action" id="cs-complete-costs">Completar costos pendientes →</button></div>
          <p id="cs-review" class="cs-review"></p>
         </div>
         <footer><strong>¿Qué sigue?</strong><p>Guarda tu propuesta en PDF. El siguiente paso sería confirmar tus datos, el espacio del techo, la tarifa, los equipos y los precios con personal calificado. Esta es una estimación educativa, no una cotización definitiva ni un diseño de instalación.</p></footer>
@@ -966,7 +1023,7 @@ body.quote-view #cotizador .q-guided{grid-template-columns:minmax(0,1.34fr) minm
     <div id="q-mobile-impact" class="q-mobile-impact"><span>IMPACTO DE ESTA ELECCIÓN</span><div><small id="q-mobile-label">—</small><strong id="q-mobile-value">—</strong></div><p id="q-mobile-tip"></p></div>
     <div class="q-controls"><button type="button" class="btn" id="q-back" style="background:#E9F2FA;color:#0B1F3A">Anterior</button><button type="button" class="btn gold" id="q-next">Siguiente paso</button></div>
    </div>
-   <aside class="q-impact" aria-labelledby="q-impact-title"><span class="q-impact-kicker">LO QUE ESTÁ CAMBIANDO</span><h3 id="q-impact-title">Tu espacio, tu energía</h3><p id="q-impact-desc">Elige un inmueble para empezar.</p><div class="q-preview-picture"><img id="q-impact-picture" src="./antes-casa.webp" alt="Escena ilustrativa del inmueble actual" width="1280" height="720"><svg id="q-impact-overlay" viewBox="0 0 1280 720" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg><span class="q-preview-badge" id="q-impact-stage">ANTES · Sin paneles</span></div><div class="q-preview-switch" role="group" aria-label="Comparar vista del inmueble"><button type="button" data-preview-stage="before" aria-pressed="true">Antes</button><button type="button" data-preview-stage="after" aria-pressed="false" disabled>Después</button></div><p class="q-preview-note" id="q-impact-preview-note">La imagen sigue contigo mientras completas la cotización.</p><div class="q-impact-metrics"><div><small id="q-impact-label1">Tu elección</small><strong id="q-impact-value1">Hogar</strong></div><div><small id="q-impact-label2">Lo siguiente</small><strong id="q-impact-value2">Consumo</strong></div></div><div class="q-impact-helio"><img src="./helio-mascot.svg" alt=""><div><strong>Helio te acompaña</strong><p id="q-impact-tip">Cada elección cambia la propuesta.</p></div></div><button class="q-impact-button" id="q-explore" type="button">Explorar el simulador de 24 horas ↓</button><p class="q-impact-disclaimer" id="q-impact-warning">Estimaciones educativas, no cotización definitiva.</p></aside>
+   <aside class="q-impact" aria-labelledby="q-impact-title"><span class="q-impact-kicker">LO QUE ESTÁ CAMBIANDO</span><h3 id="q-impact-title">Tu espacio, tu energía</h3><p id="q-impact-desc">Elige un inmueble para empezar.</p><div class="q-preview-picture"><img id="q-impact-picture" src="./antes-casa.webp" alt="Escena ilustrativa del inmueble actual" width="1280" height="720"><svg id="q-impact-overlay" viewBox="0 0 1280 720" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg><span class="q-preview-badge" id="q-impact-stage">ANTES · Sin paneles</span></div><div class="q-preview-switch" role="group" aria-label="Comparar vista del inmueble"><button type="button" data-preview-stage="before" aria-pressed="true">Antes</button><button type="button" data-preview-stage="after" aria-pressed="false" disabled>Después</button></div><p class="q-preview-note" id="q-impact-preview-note">La imagen sigue contigo mientras completas la cotización.</p><div class="q-impact-metrics"><div><small id="q-impact-label1">Tu elección</small><strong id="q-impact-value1">Hogar</strong></div><div><small id="q-impact-label2">Lo siguiente</small><strong id="q-impact-value2">Consumo</strong></div></div><div class="q-impact-helio"><img src="./helio-mascot.svg" alt=""><div><strong>Helio te acompaña</strong><p id="q-impact-tip">Cada elección cambia la propuesta.</p></div></div><button class="q-impact-button" id="q-explore" type="button">Explorar el simulador de 24 horas ↓</button><p class="q-impact-disclaimer" id="q-impact-warning">Estimaciones educativas, no cotización definitiva.</p></aside></div>
    <div class="q-side">
     <details class="q-guided-scene" id="q-guided-scene"><summary><span><strong>Simulador visual · antes y después</strong><small>Abre la escena, mueve el reloj y explora el impacto de tus elecciones.</small></span></summary><div class="q-scene-card">
       <div class="solar-scene-head"><div><span class="solar-kicker">Experiencia interactiva · 24 horas</span><h3>El sol cambia. Tu energía también.</h3><p>Compara tu inmueble actual con la propuesta solar personalizada. Recorre las 24 horas y observa cómo cambia el origen de tu electricidad.</p></div><div class="solar-head-actions"><button type="button" id="solar-helio">Consejos de Helio</button><button type="button" class="solar-jump" id="solar-toquote">Ajustar mi cotización ↓</button></div></div>
@@ -1224,7 +1281,7 @@ body.quote-view #cotizador .q-guided{grid-template-columns:minmax(0,1.34fr) minm
 <script src="./solar-lab.js"></script>
 
 <script src="./solar-scenario.js"></script>
-<script src="./solar-cycle-v2.js?v=continuidad-1"></script>
+<script src="./solar-cycle-v2.js?v=impacto-2"></script>
 <script>
 (function(){
 "use strict";
@@ -1367,15 +1424,42 @@ if("IntersectionObserver" in window){
   if(!active){qs("q-cost-battery").value="0";qs("q-cost-converter").value="";}
   return active;
  }
+ var batteryPreviewResult=null;
+ function durationText(hours){
+  var minutes=Math.max(0,Math.round(hours*60)),whole=Math.floor(minutes/60),rest=minutes%60;
+  return (whole?fmt(whole,0)+" h":"")+(whole&&rest?" ":"")+(rest||!whole?fmt(rest,0)+" min":"");
+ }
+ function renderBatteryImpact(r){
+  batteryPreviewResult=r&&r.storage?r:null;
+  if(!batteryPreviewResult)return;
+  var b=r.storage,pct=Number(qs("q-store-charge").value),available=b.delivery*pct/100,hours=available/b.load,coverage=Math.min(100,hours/b.hours*100),meets=hours+1e-8>=b.hours;
+  label("q-store-percent",fmt(pct,0)+"%");
+  label("q-store-duration",durationText(hours));
+  label("q-store-impact","Con equipos que consumen "+fmt(b.load*1000,0)+" W en total, sin recargar.");
+  label("q-store-text",fmt(available,2)+" de "+fmt(b.delivery,2)+" kWh útiles disponibles.");
+  qs("q-store-charge").setAttribute("aria-valuetext",fmt(pct,0)+" por ciento de energía útil; "+durationText(hours));
+  qs("q-store-fill").style.height=pct+"%";
+  qs("q-store-goal").dataset.met=String(meets);qs("q-store-goal-fill").style.width=coverage+"%";
+  label("q-store-goal-title","Tu meta: "+durationText(b.hours)+" · "+fmt(coverage,0)+"% cubierto en energía");
+  label("q-store-goal-note",meets?"En este ejemplo, la energía alcanza para tu meta"+(hours-b.hours>=1/60?" y sobraría energía equivalente a "+durationText(hours-b.hours)+".":"."):"Faltaría energía equivalente a "+durationText(b.hours-hours)+" para alcanzar tu meta.");
+  var limit=r.scenario.chargeLimit;
+  qs("q-store-power").hidden=!(b.load>limit+1e-8);
+  label("q-store-power","El límite de potencia virtual ("+fmt(limit,2)+" kW) no alcanza la carga elegida; la duración solo representa una equivalencia de energía.");
+  label("q-store-daily",fmt(r.scenario.tot.discharge/30,2)+" kWh/día");
+ }
+ function missingCostNames(r){
+  var names=["Inversor","Módulos de batería","Montaje, protecciones, cableado e instalación","Conversión adicional para almacenamiento"];
+  return names.filter(function(_,i){return r.costs[i]===null});
+ }
  function renderStorage(r){
-  var b=r&&r.storage;qs("st-bank-info").hidden=!b;
+  var b=r&&r.storage;qs("st-bank-info").hidden=!b;renderBatteryImpact(r);
   if(!b){label("st-bank-tip","Sin batería, durante la noche no se produce energía solar. Activa un escenario virtual de almacenamiento para explorar la autonomía.");return}
   var chips=qs("st-bank-specs");chips.replaceChildren();[b.m.name,b.m.sku,"LiFePO₄",b.m.kwh+" kWh",b.m.v+" V",b.m.ah+" Ah","DoD "+b.m.dod*100+"%"].forEach(function(v){chips.append(element("span","",v))});
   label("st-bank-need",fmt(b.target,2)+" kWh");label("st-bank-count",b.count+" unidad(es)");label("st-bank-capacity",fmt(b.nominal,2)+" kWh");
   label("st-bank-usable",fmt(b.delivery,2)+" kWh");label("st-bank-autonomy",fmt(b.autonomy,1)+" h");label("st-bank-equivalent",b.m.v+" V · "+b.ah+" Ah");
   label("st-bank-price",inverterPrice({price:b.price}));label("st-bank-note",b.m.note+" "+(b.limited?"El límite didáctico de 20 módulos no alcanza la meta. ":"")+"Precio SYSCOM consultado 04/12/2026. El equivalente no valida compatibilidad entre unidades o inversores. Autonomía a carga completa: no garantiza autonomía real.");
   qs("st-bank-links").replaceChildren();eLink(qs("st-bank-links"),b.m.url,"Producto SYSCOM");eLink(qs("st-bank-links"),b.m.spec,"Ficha / datos del fabricante");
-  label("st-bank-tip","Con "+fmt(b.delivery,2)+" kWh entregables en el modelo, una carga prioritaria constante de "+fmt(b.load,2)+" kW tendría hasta "+fmt(b.autonomy,1)+" h teóricas si el banco está lleno. En el reloj, la carga disponible depende de los excedentes solares reales del modelo.");
+  label("st-bank-tip","¡Compara la batería llena con la mitad de carga! Si mantienes los mismos equipos, la mitad de la energía dura aproximadamente la mitad del tiempo. El reloj te muestra cuánta energía se consigue guardar durante el día simulado.");
  }
 
  var costIds=["q-cost-inverter","q-cost-battery","q-cost-install","q-cost-converter"];
@@ -1425,7 +1509,7 @@ if("IntersectionObserver" in window){
   var d=kinds[kind];
   qs("q-target").value=".85";qs("q-module").value="auto";qs("q-array").value="auto";qs("q-inverter").value="auto";qs("q-priority").value="cost";qs("q-tariff").value="3.00";
   qs("q-days").value=22;qs("q-area").value=d.area;qs("q-hsp").value=d.hsp;qs("q-bill").value="";
-  qs("q-basis").value="allocated";qs("q-iva").value=16;qs("q-share").value=100;qs("q-storage").value="none";qs("q-batt-load").value=".5";qs("q-batt-hours").value="4";qs("q-fx").value="";label("st-price-msg","No se supone un tipo de cambio ni se consulta una cotización automática.");
+  qs("q-basis").value="allocated";qs("q-iva").value=16;qs("q-share").value=100;qs("q-storage").value="none";qs("q-batt-load").value=".5";qs("q-batt-hours").value="4";qs("q-store-charge").value="100";qs("q-fx").value="";label("st-price-msg","No se supone un tipo de cambio ni se consulta una cotización automática.");
   costIds.forEach(function(id){qs(id).value=""});storageFields();
   qs("q-kwh").value=d.kwh;
   renderLoads();
@@ -1600,7 +1684,7 @@ if("IntersectionObserver" in window){
   label("q-budget-known",money(r.known));
   label("q-budget-total",r.investment===null?"Pendiente":money(r.investment));
   var pending=r.costs.filter(function(value){return value===null}).length;
-  label("q-budget-state",r.count===0?"No hay una instalación dimensionada.":r.investment===null?"Faltan "+pending+" importes. El subtotal no es el precio total de la instalación.":"Estimación total con los importes que introdujiste. No sustituye una cotización comercial ni valida la compatibilidad eléctrica.");
+  label("q-budget-state",r.count===0?"No hay una instalación dimensionada.":r.investment===null?"Por cotizar: "+missingCostNames(r).join(", ")+". El subtotal no es el precio total de la instalación.":"Estimación total con los importes que introdujiste. No sustituye una cotización comercial ni valida la compatibilidad eléctrica.");
   label("q-energy-offset",fmt(r.covered,2)+" kWh");
   label("q-energy-excess",fmt(r.excess,2)+" kWh");
   label("q-energy-remain",fmt(r.remaining,2)+" kWh");
@@ -1617,15 +1701,30 @@ if("IntersectionObserver" in window){
   var pct=Math.min(100,Math.max(0,100*r.covered/r.kwh));
   label("q-summary",r.count?(r.electrical&&r.electrical.failures?"Este escenario de "+place+" no cumple todos los filtros nominales. Puedes explorar sus resultados hipotéticos, pero no es una propuesta confirmada. ":"")+"Para "+place+", te presentamos una solución que aprovecha la luz del sol para reducir lo que compras a la red eléctrica. Así puedes entender qué equipos necesitarías, qué ahorro podría generar y cuánto costaría.":"Por ahora no encontramos espacio suficiente para los paneles en el área indicada. Ajusta tus datos y vuelve a comparar las alternativas.");
   label("cs-before",money(r.before));label("cs-after",money(r.after));label("cs-savings",money(r.savings));
+  label("cs-impact-grid",fmt(r.covered,1)+" kWh");label("cs-impact-grid-note","De "+fmt(r.kwh,1)+" kWh que usas actualmente al mes, quedaría por comprar "+fmt(r.remaining,1)+" kWh.");
+  label("cs-impact-year",money(r.annual));
+  var b=r.storage;
+  label("cs-impact-battery-label",b?"Energía para después del sol":"Cuando no hay sol");
+  label("cs-impact-battery",b?durationText(b.autonomy):"Desde la red");
+  label("cs-impact-battery-note",b?"Equivalencia con la batería llena y equipos que sumen "+fmt(b.load*1000,0)+" W continuos. "+(b.load>r.scenario.chargeLimit?"El límite de potencia virtual no cubre toda esa carga. ":"")+"Sin nuevas recargas, no garantiza suministro en apagones.":"Sin almacenamiento, la red cubre lo que los paneles no alcanzan a producir.");
+  label("cs-impact-daily",fmt(r.covered/30,2)+" kWh/día");
+  label("cs-impact-daily-note",fmt(r.scenario.tot.direct/30,2)+" kWh del sol directamente"+(b?" y "+fmt(r.scenario.tot.discharge/30,2)+" kWh de la batería":"")+", en promedio en el modelo.");
   label("cs-coverage",fmt(pct,1)+"%");qs("cs-coverage-fill").style.width=pct+"%";
   label("cs-energy","Tu consumo sigue siendo de "+fmt(r.kwh,1)+" kWh al mes. En esta simulación, "+fmt(r.covered,1)+" kWh podrían venir de la energía solar aprovechada"+(r.storage?" o almacenada":"")+", y "+fmt(r.remaining,1)+" kWh de la red. Los kWh son unidades de electricidad.");
   label("cs-panels",r.count?r.count+" paneles "+r.m.name+" de "+r.m.w+" W cada uno. Captan la luz solar para generar electricidad. El catálogo se basa en módulos disponibles en presentación pallet.":"Ningún panel dimensionado todavía.");
   label("cs-inverter",r.electrical?r.electrical.inv.name+". Es el equipo que convierte la electricidad de los paneles en una forma que puede usar el inmueble. Su compatibilidad requiere revisión.":"Todavía no hay un inversor evaluado.");
-  label("cs-storage",r.storage?r.storage.count+" módulo(s) de batería "+r.storage.m.name+" en el escenario virtual. Permitirían aprovechar parte del excedente solar más tarde, cuando no hay sol; requieren confirmar equipos compatibles.":"Sin baterías: por la noche, o si la energía solar no es suficiente, seguirías usando electricidad de la red.");
+  label("cs-storage",r.storage?r.storage.count+" módulo(s) de batería "+r.storage.m.name+" en el escenario virtual. Permitirían aprovechar parte del excedente solar más tarde. La autonomía depende de la energía guardada, del consumo y de los equipos compatibles; no garantiza respaldo en apagones.":"Sin baterías: por la noche, o si la energía solar no es suficiente, seguirías usando electricidad de la red.");
   label("cs-panelcost",money(r.panelCost));label("cs-known",money(r.known));
   label("cs-total",r.investment===null?"Pendiente":money(r.investment));label("cs-annual",money(r.annual));
   label("cs-payback",r.years===null?(r.investment===null?"Pendiente":"Sin ahorro para recuperarlo"):fmt(r.years,1)+" años");
-  label("cs-budgetnote",r.investment===null?"El subtotal de paneles no es el precio de la instalación. Faltan importes o validación de un sistema viable para calcular el total y su recuperación.":"El total usa los importes capturados en el cotizador. Los ahorros y el tiempo de recuperación son aproximados; no incluyen mantenimiento ni cambios de tarifa.");
+  var missing=missingCostNames(r),pending=r.investment===null;
+  qs("cs-pending").hidden=!pending;
+  qs("cs-pending-list").replaceChildren();
+  if(!r.count)qs("cs-pending-list").append(element("li","","No hay módulos dimensionados; revisa la superficie en el paso 3."));
+  missing.forEach(function(name){qs("cs-pending-list").append(element("li","",name+" · por cotizar"));});
+  qs("cs-complete-costs").textContent=r.count?"Completar costos pendientes →":"Revisar superficie y paneles →";
+  qs("cs-complete-costs").dataset.destination=r.count?"costs":"panels";
+  label("cs-budgetnote",pending?"Ya tienes un subtotal conocido. El precio total y el tiempo de recuperación solo se calculan al completar todos los costos necesarios; no se toman los pendientes como cero.":"El total usa los importes capturados en el cotizador. Los ahorros y el tiempo de recuperación son aproximados; no incluyen mantenimiento ni cambios de tarifa.");
   label("cs-review",(r.count?(r.count<r.needed?"El espacio indicado limita la cantidad de paneles y puede impedir alcanzar tu meta. ":"")+(r.electrical&&(r.electrical.failures||r.electrical.uncertain||r.electrical.clipping)?"El escenario eléctrico no está confirmado; los importes y ahorros son solo hipotéticos. ":""):"Aún no se ha dimensionado un sistema. ")+"Los resultados dependen de las condiciones reales de sol, consumo y tarifa; no garantizan un ahorro específico ni un recibo de cero pesos.");
  }
  function reviewState(r){
@@ -1641,11 +1740,9 @@ if("IntersectionObserver" in window){
   label("q-quick-panels",r?money(r.panelCost):"—");label("q-quick-total",r&&r.investment!==null?money(r.investment):"Pendiente");
   label("q-inv-cost-origin",state.referenceCosts["q-cost-inverter"]?"Origen: referencia convertida automáticamente.":qs("q-cost-inverter").value?"Origen: importe capturado por ti.":"Origen: pendiente.");
   label("q-batt-cost-origin",state.referenceCosts["q-cost-battery"]?"Origen: referencia convertida automáticamente.":qs("q-cost-battery").disabled?"Sin almacenamiento.":qs("q-cost-battery").value?"Origen: importe capturado por ti.":"Origen: pendiente.");
-  label("q-cost-review",state.costReview||(r&&r.investment===null?"Aún faltan importes; el total y el tiempo de recuperación no están disponibles.":""));
+  label("q-cost-review",state.costReview||(r&&r.investment===null?"Aún falta: "+(r.count?missingCostNames(r).join(", "):"dimensionar módulos")+". El total y el tiempo de recuperación quedan pendientes.":""));
   var b=r&&r.storage;
-  label("q-store-text",b?fmt(b.delivery,2)+" kWh útiles":"—");
-  label("q-store-impact",b?"Hasta "+fmt(b.autonomy,1)+" h teóricas si está llena. La energía real disponible cambia durante el día.":"");
-  qs("q-store-fill").style.height=b?(100*b.delivery/b.nominal)+"%":"0%";
+  // La tarjeta se actualiza en renderBatteryImpact sin modificar la propuesta.
   var loc={casa:["Hogar","antes-casa.webp"],negocio:["Negocio","antes-negocio.webp"],aula:["Escuela","antes-escuela.webp"]}[state.kind];
   ["q-impact-picture","q-mobile-picture"].forEach(function(id){var picture=qs(id);if(picture.getAttribute("src")!=="./"+loc[1])picture.src="./"+loc[1];});
   var content;
@@ -1653,7 +1750,7 @@ if("IntersectionObserver" in window){
   else if(step===2)content=["¿Cuánta energía necesitas?","Tu consumo determina la escala de la propuesta.","Consumo del mes",r?fmt(r.kwh,2)+" kWh":"—","Gasto previo estimado",r?money(r.before):"—","Si tienes un recibo bimestral, convierte su consumo a un promedio mensual antes de capturarlo."];
   else if(step===3&&part===0)content=["La energía que podrías generar","El número de paneles responde al consumo, las horas solares pico y el espacio.","Paneles propuestos",r?String(r.count):"—","Producción mensual modelada",r?fmt(r.generation,1)+" kWh":"—","Más sol o espacio puede favorecer la producción, pero no toda generación se convierte en ahorro."];
   else if(step===3&&part===1)content=["El inversor da sentido a la energía",review.title,"Equipo evaluado",r&&r.electrical?r.electrical.inv.name.replace("Growatt ",""):"—","Filtros nominales",review.count+" / 7","El inversor transforma la electricidad solar al tipo de energía que utiliza el inmueble. La comparación es preliminar."];
-  else if(step===3)content=["¿Qué ocurre cuando cae el sol?","Puedes explorar la energía que se guarda durante el día.","Energía útil",b?fmt(b.delivery,2)+" kWh":"Sin batería","Autonomía teórica",b?fmt(b.autonomy,1)+" h":"Red eléctrica","El reloj muestra el almacenamiento y la demanda del escenario virtual. No garantiza respaldo en un apagón."];
+  else if(step===3)content=["¿Qué ocurre cuando cae el sol?","Puedes explorar la energía que se guarda durante el día.","Energía útil",b?fmt(b.delivery,2)+" kWh":"Sin batería","Tiempo estimado con batería llena",b?durationText(b.autonomy):"Red eléctrica","El reloj muestra el almacenamiento y la demanda del escenario virtual. No garantiza respaldo en un apagón."];
   else if(part===0)content=["Entiende tus costos","Los importes capturados o de referencia se distinguen de los que faltan.","Subtotal conocido",r?money(r.known):"—","Total estimado",r&&r.investment!==null?money(r.investment):"Pendiente","Ingresa solo referencias o presupuestos que conozcas; si cambias equipos, revisaremos los costos."];
   else if(part===1)content=["Compara tu gasto","El ahorro depende de cuánto consumo se sustituye por energía solar.","Antes / mes",r?money(r.before):"—","Ahorro potencial / mes",r?money(r.savings):"—","La electricidad consumida no desaparece: cambia su origen."];
   else content=["Tu propuesta en pocas palabras","Consulta los equipos, ahorro y costos que acabas de explorar.","Cobertura modelada",r?fmt(r.covered/r.kwh*100,1)+"%":"—","Inversión calculada",r&&r.investment!==null?money(r.investment):"Pendiente","Puedes guardar el resumen en PDF y revisar la simulación antes de terminar."];
@@ -1727,7 +1824,7 @@ if("IntersectionObserver" in window){
  }
  inverterCatalog.forEach(function(inv){var opt=element("option","",inv.name+" · "+fmt(inv.ac/1000,1)+" kW");opt.value=inv.id;qs("q-inverter").append(opt)});
  ["q-array","q-inverter","q-storage"].forEach(function(id){qs(id).addEventListener("change",function(){
-  if(id==="q-storage"){state.referenceCosts["q-cost-battery"]=qs("q-storage").value!=="none"&&!!state.referenceCosts["q-cost-inverter"];qs("q-cost-battery").value=qs("q-storage").value==="none"?"0":"";qs("q-cost-converter").value="";}
+  if(id==="q-storage"){qs("q-store-charge").value="100";state.referenceCosts["q-cost-battery"]=qs("q-storage").value!=="none"&&!!state.referenceCosts["q-cost-inverter"];qs("q-cost-battery").value=qs("q-storage").value==="none"?"0":"";qs("q-cost-converter").value="";}
   refresh();
  })});
  catalog.forEach(function(m){var option=element("option","",m.name+" · "+m.w+" W");option.value=m.id;qs("q-module").append(option)});
@@ -1748,6 +1845,10 @@ if("IntersectionObserver" in window){
  qs("q-mode-client").addEventListener("click",function(){setGuideMode("client")});
  qs("q-mode-tech").addEventListener("click",function(){setGuideMode("technical")});
  qs("q-explore").addEventListener("click",function(){qs("q-guided-scene").open=true;if(state.step>=3&&!qs("st-after").disabled)qs("st-after").click();qs("q-guided-scene").scrollIntoView({behavior:"instant",block:"start"});});
+ qs("q-store-charge").addEventListener("input",function(){renderBatteryImpact(batteryPreviewResult)});
+ qs("q-store-night").addEventListener("click",function(){qs("q-explore").click();document.querySelector('[data-solartime="21"]').click();});
+ qs("cs-impact-explore").addEventListener("click",function(){qs("q-explore").click()});
+ qs("cs-complete-costs").addEventListener("click",function(){var panels=this.dataset.destination==="panels";step(panels?3:4,0);focusGuide();});
  renderAudit();
  ["q-kwh","q-bill","q-hsp","q-area","q-target","q-tariff","q-days","q-priority","q-module","q-basis","q-iva","q-share","q-batt-load","q-batt-hours"].concat(costIds).forEach(function(id){
   qs(id).addEventListener("input",function(){

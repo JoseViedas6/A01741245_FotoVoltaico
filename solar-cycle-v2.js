@@ -151,7 +151,9 @@ function displayFlow(daytime){
  if(b&&p){
   const socPct=100*(p.soc+(b.nominal-b.usable))/b.nominal;
   out("st-live-soc",num(socPct,1)+"%");$("st-soc-fill").style.width=Math.min(100,Math.max(0,socPct))+"%";
-  out("st-soc-detail",kwh(p.soc)+" disponibles sobre la reserva del modelo · conversión adicional compatible pendiente");
+  const deliverable=Math.max(0,p.soc*SolarScenario.eta),minutes=Math.max(0,Math.round(deliverable/b.load*60)),whole=Math.floor(minutes/60),rest=minutes%60;
+   const duration=(whole?num(whole,0)+" h":"")+(whole&&rest?" ":"")+(rest||!whole?num(rest,0)+" min":"");
+   out("st-soc-detail",kwh(deliverable)+" útiles para los equipos · equivalen a "+duration+" de consumo constante de "+num(b.load*1000,0)+" W sin recarga. "+(b.load>result.scenario.chargeLimit?"El límite de potencia virtual no cubre toda esa carga. ":"")+"Conversión adicional por confirmar; no garantiza suministro en un apagón.");
  }
  out("st-day-use",p?kwh(p.accum.load):"—");out("st-day-grid",p?kwh(active?p.accum.grid:p.accum.load):"—");out("st-day-excess",p?kwh(active?p.accum.excess:0):"—");
  out("solar-power",p?kw(pv):"—");out("solar-energy",p?kwh(active?p.accum.pv:0):"—");
