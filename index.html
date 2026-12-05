@@ -540,14 +540,15 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
 /* Reporte técnico-comercial: diseño compartido entre vista previa y PDF. */
 @page{size:A4;margin:12mm}
 .q-report{font:10pt/1.5 Poppins,Arial,sans-serif;color:#172536;-webkit-print-color-adjust:exact;print-color-adjust:exact}
- .q-report[open]{display:block;position:fixed;inset:0;margin:auto;width:min(210mm,calc(100vw - 24px));max-width:none;max-height:92vh;padding:8mm 10mm 12mm;border:0;border-radius:14px;overflow:auto;background:#fff;box-shadow:0 24px 90px #0B1F3A80}
- .q-report::backdrop{background:#0B1F3AB8}
- .q-report .q-print-preview-tools{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding:3mm 0;border-bottom:1px solid #D4E0EA;margin-bottom:5mm}
- .q-report .q-print-preview-tools button{border:0;background:#0B1F3A;color:#fff;border-radius:8px;padding:9px 12px;font:600 10pt Poppins,Arial,sans-serif;cursor:pointer}
- .q-report .q-print-preview-tools button:first-of-type{background:#F5A623;color:#0B1F3A}
- .q-report[open] .q-print-exec,.q-report[open] .q-print-detail{margin-top:8mm;padding-top:4mm;border-top:1px solid #D4E0EA}
- .q-report .q-print-preview-tools strong{font:700 10pt Montserrat,Arial,sans-serif;color:#0B1F3A}
- .q-report .q-print-preview-tools>div{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+ .q-preview-shell[open]{display:block;position:fixed;inset:0;margin:auto;width:min(210mm,calc(100vw - 24px));max-width:none;max-height:92vh;padding:8mm 10mm 12mm;border:0;border-radius:14px;overflow:auto;background:#fff;box-shadow:0 24px 90px #0B1F3A80}
+ .q-preview-shell::backdrop{background:#0B1F3AB8}
+ .q-preview-shell .q-report{display:block;}
+ .q-preview-shell .q-print-preview-tools{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:12px;background:#fff;padding:3mm 0;border-bottom:1px solid #D4E0EA;margin-bottom:5mm}
+ .q-preview-shell .q-print-preview-tools button{border:0;background:#0B1F3A;color:#fff;border-radius:8px;padding:9px 12px;font:600 10pt Poppins,Arial,sans-serif;cursor:pointer}
+ .q-preview-shell .q-print-preview-tools button:first-of-type{background:#F5A623;color:#0B1F3A}
+ .q-preview-shell .q-print-exec,.q-preview-shell .q-print-detail{margin-top:8mm;padding-top:4mm;border-top:1px solid #D4E0EA}
+ .q-preview-shell .q-print-preview-tools strong{font:700 10pt Montserrat,Arial,sans-serif;color:#0B1F3A}
+ .q-preview-shell .q-print-preview-tools>div{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
  .q-report table{width:100%;border-collapse:collapse;margin:10px 0}
  .q-report th,.q-report td{border:1px solid #CCD6E1;text-align:left}
 
@@ -605,13 +606,13 @@ body.home-helio-visible #helioGuide{visibility:hidden;pointer-events:none}
  .q-report .qe-print-source{overflow-wrap:anywhere}
  @media print{
    body{margin:0!important;background:white!important}
-   .q-report,.q-report[open]{display:block!important;position:static!important;width:auto!important;max-width:none!important;max-height:none!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:white!important;font:10pt/1.5 Poppins,Arial,sans-serif!important}
-   .q-report::backdrop{display:none!important}
-   .q-report .q-print-preview-tools{display:none!important}
-   .q-report[open] .q-print-exec,.q-report[open] .q-print-detail{margin:0;padding:0;border:0}
+   .q-report{display:block!important;position:static!important;width:auto!important;max-width:none!important;max-height:none!important;height:auto!important;overflow:visible!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:white!important;font:10pt/1.5 Poppins,Arial,sans-serif!important}
+   .q-preview-shell,.q-preview-shell::backdrop{display:none!important}
+   .q-preview-shell .q-print-preview-tools{display:none!important}
+   .q-preview-shell .q-print-exec,.q-preview-shell .q-print-detail{margin:0;padding:0;border:0}
  }
  @media screen and (max-width:620px){
-  .q-report[open]{padding:12px}
+  .q-preview-shell[open]{padding:12px}
   .q-report .q-print-cover{min-height:0;padding:20px}
   .q-report .q-print-cover h1{font-size:27pt}
   .q-report .q-print-cover-photo img{height:54mm}
@@ -1477,8 +1478,11 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
  <div class="helio-msg" id="helioMessage" role="status"><strong>Helio · tu asesor solar</strong><small class="helio-topic" id="helioTopic">Tu guía solar</small><p id="helioTip">¡Bienvenido! Soy Helio. Si deseas una propuesta para casa, negocio o aula, empecemos con tu consumo.</p><a id="helioSource" href="#" target="_blank" rel="noopener noreferrer" hidden>Consultar fuente</a><div class="helio-actions"><button id="helioNext" type="button">Otro dato</button><button id="helioQuote" type="button">Ir al cotizador</button><button id="helioClose" type="button">Ocultar consejos</button></div></div>
  <button type="button" class="helio-face" id="helioToggle" aria-label="Ocultar o mostrar a Helio" aria-expanded="true"><img src="helio-mascot.svg" alt="Helio, mascota con forma de panel solar"></button>
 </aside>
-<dialog id="q-print-report" class="q-report" aria-label="Vista previa de la propuesta técnico-comercial">
+<dialog id="q-preview-shell" class="q-preview-shell" aria-label="Vista previa de la propuesta técnico-comercial">
  <div class="q-print-preview-tools"><strong>Vista previa del PDF</strong><div><button type="button" id="q-preview-print">Imprimir / Guardar PDF</button><button type="button" id="q-preview-close">Cerrar</button></div></div>
+ <div id="q-preview-body" class="q-report"></div>
+</dialog>
+<div id="q-print-report" class="q-report" aria-label="Propuesta técnico-comercial para imprimir">
  <section class="q-print-cover" aria-label="Portada de la propuesta">
   <div class="q-print-brand"><div class="q-print-brandmark"><img src="a01741245-logo.svg" alt="Logotipo A01741245"><div><strong>A01741245</strong><small>SOLUCIONES FOTOVOLTAICAS</small></div></div><span class="q-print-edition">PROPUESTA<br>TÉCNICO-COMERCIAL</span></div>
   <div class="q-print-gold-rule"></div>
@@ -1512,7 +1516,7 @@ body.quote-view #cotizador .q-guided{grid-template-areas:"guide guide" "workspac
   <p id="q-print-source" class="qe-print-source"></p>
  <p id="q-print-note"></p>
  </section>
-</dialog>
+</div>
 
 <footer class="footer"><div class="container footer-inner"><div><strong>A01741245</strong><br>SOLUCIONES FOTOVOLTAICAS</div><div>Profesional · Confiable · Tecnológico · Sostenible</div></div></footer>
 
@@ -2474,16 +2478,22 @@ scene.addEventListener("pointerup",function(){active=false});scene.addEventListe
   // Espera la imagen y las fuentes para que la primera impresión conserve su identidad.
   var image=qs("q-print-cover-image");
   await Promise.race([Promise.allSettled([image.decode?image.decode():Promise.resolve(),document.fonts?document.fonts.ready:Promise.resolve()]),new Promise(function(resolve){setTimeout(resolve,2200)})]);
+  if(qs("q-preview-shell").open)qs("q-preview-shell").close();
   window.print();
  }
  qs("q-print").addEventListener("click",printReport);
- qs("q-report-preview").addEventListener("click",function(){if(prepareReport()){var dialog=qs("q-print-report");dialog.showModal();dialog.scrollTop=0;}});
+ qs("q-report-preview").addEventListener("click",function(){
+  if(!prepareReport())return;
+  var dialog=qs("q-preview-shell"),preview=qs("q-preview-body"),report=qs("q-print-report");
+  preview.replaceChildren(...Array.from(report.children,function(n){var copy=n.cloneNode(true);copy.querySelectorAll("[id]").forEach(function(e){e.removeAttribute("id")});copy.querySelectorAll("[aria-labelledby]").forEach(function(e){e.removeAttribute("aria-labelledby")});copy.removeAttribute("aria-labelledby");return copy;}));
+  dialog.showModal();dialog.scrollTop=0;
+ });
  qs("q-preview-print").addEventListener("click",printReport);
- qs("q-preview-close").addEventListener("click",function(){qs("q-print-report").close();});
+ qs("q-preview-close").addEventListener("click",function(){qs("q-preview-shell").close();});
 setKind("casa");step(1);rotate();
 })();
 </script>
 
 </body>
-<!-- Revision de experiencia interactiva: reporte-portada-resumen-08 -->
+<!-- Revision de experiencia interactiva: reporte-portada-resumen-08b -->
 </html>
